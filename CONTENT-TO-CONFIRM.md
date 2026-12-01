@@ -27,7 +27,7 @@ items still need the owner's confirmation or input before launch.
   small model, made at full size in the workshop, finished by hand); confirm that holds for every
   work. Then tell us how each was made (carved, cast, welded, fabricated…) so it gets its own
   steps: Figure in flight, Twisted ribbon form, Leaning figure with a silver mane, Stylised
-  Ganesha, Runner around a column, Embracing couple, Figure at the spinning wheel, Reclining
+  Ganesha, Runner around a column, Embracing couple, Reclining
   Ganesha, Figure with kites, Buddha head, Leaping figure, Saraswati with veena, Sliced
   figures on a rock, Columns of climbing figures, Wall of climbing figures, Abstract ring form,
   Tall standing figure.
@@ -50,6 +50,10 @@ items still need the owner's confirmation or input before launch.
   photograph: the copy received ("Serene Stone Goddess Fountain Garden.png") has been through an
   enhancement tool, and the faces and surfaces of the figures look smoothed. More photographs (all
   nine figures, close views, the making) would make it the strongest page on the site.
+- **The Dapoli text (House of Abhinandan Lodha)** was sent for the Column of mirrored cubes, but that
+  photograph shows a city office forecourt, while the text describes a project entrance at Dapoli among
+  nature, "freedom and serenity". It is on the **Running figure** page instead (laterite circle, open
+  country, a figure running free), which is also on the home page now. Confirm which work it is.
 - **Running figure** (2 photographs, 2026-12-01): a welded steel-mesh runner on a laterite circle,
   now a work (/works/sculpture/running-figure), third among the works. Wanted: its real title, where
   it stands, year, material and size, and for whom it was made.
@@ -63,6 +67,10 @@ items still need the owner's confirmation or input before launch.
   reads NECO, and the page says NECO. Confirm. Also: the year, the size, and that NECO and Ar. Ritwik
   Ranjan Pathare may be named. The page keeps its old address; /art-of-fluidity and /neco lead to it.
 - **Statue of Freedom of Press** is the confirmed title (2026-12-01); his text now uses it too.
+- **Gossip** (Yavatmal House, Nagpur, for Mr. Vijay Darda; 2026-12-01): his text word for word, on
+  its page and in "Selected works" on the home page (in place of "Expectant couple", which is still
+  among the works). Wanted: the year and size, and the original photograph: the copy received
+  ("Chrome Loops in the Garden.png") has been through an enhancement tool.
 - **The unveiling of the Statue of Freedom of Press** (two photographs, 2026-12-01): the garlanded
   statue at Butibori is the last step of its making timeline ("The unveiling"), and the stage
   photograph (a memento of the statue presented, under the Lokmat Media banner) is among its views.
@@ -239,8 +247,8 @@ The site is presented under Kiran Adate's name, with Invent Fine Art as the stud
   Seated Buddha, Buddha head, Statue of Freedom of Press.
 - **Material, size, year and site** are known for almost no work. Each work page shows only the
   fields that are filled in (`medium`, `dimensions`, `year`, `location`), so add them as they arrive.
-- **Same piece, several photos**: works that share a piece are merged (for example the four photos
-  of the figure at the spinning wheel). Check the merges.
+- **Same piece, several photos**: works that share a piece are merged (for example the two photos
+  of the large figure at the spinning wheel). Check the merges.
 - **FRP works** marked `provisional: true` are photos that look fibre-made, used until the studio
   sends real FRP photographs.
 - **Subject groups** (Figures & portraits, Devotional, Animals & birds, Abstract & contemporary,

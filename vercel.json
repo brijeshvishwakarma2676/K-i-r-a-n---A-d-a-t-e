@@ -83,6 +83,16 @@
       "permanent": true
     },
     {
+      "source": "/gossip",
+      "destination": "/works/sculpture/gossip",
+      "permanent": true
+    },
+    {
+      "source": "/GOSSIP",
+      "destination": "/works/sculpture/gossip",
+      "permanent": true
+    },
+    {
       "source": "/freedom",
       "destination": "/works/sculpture/freedom",
       "permanent": true
@@ -580,56 +590,6 @@
     {
       "source": "/IFA-SC-022",
       "destination": "/works/sculpture/embracing-couple",
-      "permanent": true
-    },
-    {
-      "source": "/figure-at-the-spinning-wheel",
-      "destination": "/works/sculpture/figure-at-the-spinning-wheel",
-      "permanent": true
-    },
-    {
-      "source": "/FIGURE-AT-THE-SPINNING-WHEEL",
-      "destination": "/works/sculpture/figure-at-the-spinning-wheel",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-037",
-      "destination": "/works/sculpture/figure-at-the-spinning-wheel",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-037",
-      "destination": "/works/sculpture/figure-at-the-spinning-wheel",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-038",
-      "destination": "/works/sculpture/figure-at-the-spinning-wheel",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-038",
-      "destination": "/works/sculpture/figure-at-the-spinning-wheel",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-039",
-      "destination": "/works/sculpture/figure-at-the-spinning-wheel",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-039",
-      "destination": "/works/sculpture/figure-at-the-spinning-wheel",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-040",
-      "destination": "/works/sculpture/figure-at-the-spinning-wheel",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-040",
-      "destination": "/works/sculpture/figure-at-the-spinning-wheel",
       "permanent": true
     },
     {

@@ -112,8 +112,11 @@ export const artist = {
   vision:
     'My current artistic vision centres on stainless steel as a medium of contemporary expression. Inspired by the evolving character of urban spaces and modern material culture, I explore reflective surfaces, fluid geometries, and figurative sculptural forms that interact with their surroundings. I aspire to create artworks that engage viewers through light, reflection, proportion, and spatial experience, bringing together material innovation, artistic sensitivity, and the enduring spirit of sculpture.',
 
+  // The About page opens with his own first sentence from the profile's artist statement.
+  lead: 'My artistic journey has evolved through a continuous exploration of form, material, texture, and space.',
+  // A short factual line (home page's artist section, portfolio), kept to two sentences.
   shortBio:
-    'Kiran Adate is a contemporary sculptor in Mumbai, from Parali Vaijnath in Beed district, Maharashtra, trained in sculpture and modelling at the Sir J.J. School of Art. The work began in stone and bronze, with public statues such as the Statue of Freedom of Press and the Sculpture of Hawker in Nagpur, and has moved more and more into stainless steel, in abstract and figurative forms for galleries and buildings. Every piece is made in the workshop of Invent Fine Art, the studio Kiran Adate leads.',
+    'Sculptor and designer in Mumbai, founder of Invent Fine Art. Trained at the Sir J.J. School of Art, he began in stone and now works mostly in stainless steel.',
 
   // Kiran Adate's own words, from his text on the Statue of Freedom of Press (sent 2026-12-01), shown
   // on the home page under the statue. His words on the Sculpture of Hawker (Lokmat Times, 7 January
@@ -131,6 +134,15 @@ export const artist = {
     { year: 2015, title: 'श्रम को सलाम', outlet: 'Lokmat Samachar, Nagpur, 7 January 2015, front page', image: 'kiran/press-lokmat-samachar-front', work: 'sculpture-of-hawker' },
     { year: 2015, title: 'समर्पण का शिल्प बनाना चुनौतीपूर्ण', outlet: 'Lokmat Samachar, Nagpur, January 2015', image: 'kiran/press-lokmat-samachar-inside', work: 'sculpture-of-hawker' },
     { year: 2015, title: 'कष्टाला सलाम, त्यागाचा गौरव', outlet: 'Lokmat, Nagpur, 7 January 2015', image: 'kiran/press-lokmat-marathi', work: 'sculpture-of-hawker' },
+  ],
+  // His major commissions, each with his own text on its page (sent 2026-12-01); year '' where not yet known.
+  majorCommissions: [
+    { year: 2023, slug: 'soaring-higher', place: 'SBI Capital Markets Limited, with The Good Edge' },
+    { year: 2018, slug: 'nine-sacred-rivers', place: 'Prerna Sthal, Nagpur, for Shri Vijay Darda' },
+    { year: '', slug: 'ribbon-in-a-reception-lobby', place: 'NECO corporate office, Nagpur' },
+    { year: '', slug: 'gossip', place: 'Yavatmal House, Nagpur, for Mr. Vijay Darda' },
+    { year: '', slug: 'running-figure', place: 'House of Abhinandan Lodha, Dapoli' },
+    { year: 2007, slug: 'statue-of-freedom-of-press', place: 'Lokmat Media, Butibori, Nagpur' },
   ],
   publicWorks: [
     // lat/lon place each work on the chart on the About page (town level, not exact); `map` opens

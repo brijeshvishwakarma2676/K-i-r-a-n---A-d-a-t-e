@@ -180,7 +180,6 @@ const RAW = [
   { slug: 'gandhi-statue', process: 'cast', code: 'IFA-SC-032', codes: ['IFA-SC-032', 'IFA-SC-033', 'IFA-SC-045'], title: 'Gandhi statue', discipline: 'sculpture', group: 'figures', views: ['Gandhi statue', 'Gandhi statue, front view', 'Gandhi statue, in the workshop'], images: ['gallery/sculptures/40', 'gallery/sculptures/41', 'gallery/sculptures/54'] },
   { slug: 'figure-in-a-wall-niche', code: 'IFA-SC-034', title: 'Figure in a wall niche', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/43'] },
   { slug: 'figure-with-kites', code: 'IFA-SC-035', codes: ['IFA-SC-035', 'IFA-SC-036'], title: 'Figure with kites', discipline: 'sculpture', group: 'figures', views: ['Figure with kites', 'Figure with kites, side view'], images: ['gallery/sculptures/44', 'gallery/sculptures/45'] },
-  { slug: 'figure-at-the-spinning-wheel', code: 'IFA-SC-037', codes: ['IFA-SC-037', 'IFA-SC-038', 'IFA-SC-039', 'IFA-SC-040'], title: 'Figure at the spinning wheel', discipline: 'sculpture', group: 'figures', views: ['Figure at the spinning wheel', 'Figure at the spinning wheel, side view', 'Figure at the spinning wheel, detail', 'Figure at the spinning wheel, rear view'], images: ['gallery/sculptures/46', 'gallery/sculptures/47', 'gallery/sculptures/48', 'gallery/sculptures/49'] },
   { slug: 'sculpture-of-hawker', process: 'metal', code: 'IFA-SC-041', title: 'Sculpture of Hawker', discipline: 'sculpture', group: 'figures', year: '2007–08', location: 'Samvidhan Square, Nagpur', featured: true,
     views: ['Sculpture of Hawker', 'Sculpture of Hawker, detail', 'Sculpture of Hawker, side view', 'Sculpture of Hawker, from behind'],
     images: ['kiran/hawker-front', 'kiran/hawker-detail', 'kiran/hawker-side', 'kiran/hawker-back'],
@@ -205,11 +204,13 @@ const RAW = [
   { slug: 'reclining-ganesha', code: 'IFA-SC-047', title: 'Reclining Ganesha', discipline: 'sculpture', group: 'devotional', images: ['gallery/sculptures/56'] },
   { slug: 'leaning-figure-with-a-silver-mane', code: 'IFA-SC-048', codes: ['IFA-SC-048', 'IFA-SC-049', 'IFA-SC-050'], title: 'Leaning figure with a silver mane', discipline: 'sculpture', group: 'abstract', views: ['Leaning figure with a silver mane', 'Leaning figure with a silver mane, side view', 'Leaning figure with a silver mane, front view'], images: ['gallery/sculptures/57', 'gallery/sculptures/58', 'gallery/sculptures/59'], featured: true },
   { slug: 'relief-figure-on-a-rock', code: 'IFA-SC-051', title: 'Relief figure on a rock', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/60'] },
-  // Sent 2026-12-01; working title (see CONTENT-TO-CONFIRM.md). The welded mesh is unmistakable, as in Freedom.
-  { slug: 'running-figure', process: 'metal', title: 'Running figure', discipline: 'sculpture', group: 'figures',
+  // Sent 2026-12-01; working title. Kiran Adate's Dapoli text (House of Abhinandan Lodha), word for word: sent
+  // for the Column of mirrored cubes, but it describes this work's setting (laterite, open country); to confirm.
+  { slug: 'running-figure', process: 'metal', title: 'Running figure', discipline: 'sculpture', group: 'figures', medium: 'Stainless steel', location: 'House of Abhinandan Lodha, Dapoli, Maharashtra',
     views: ['Running figure', 'Running figure, from the front'], images: ['kiran/running-figure', 'kiran/running-figure-front'],
     description: [
-      'A figure in full stride, one foot just touching the ground, the other leg flung back and the arms swinging, made of a welded lattice of steel so open that the sky shows through it. It stands on a circle of grass ringed in laterite, at the centre of a paved round, and seems to run around it.',
+      "This sculpture is crafted in Stainless Steel and was created for the House of Abhinandan Lodha Group. It is located at Dapoli, Maharashtra, and positioned at the main entrance of the project.",
+      "Through this sculpture, I wanted to express the dignity, elegance, and harmony of the project with its natural surroundings. The artwork reflects the relationship between nature, freedom, and serenity, creating a strong visual identity for the project entrance. My intention was to capture the essence and character of the development through this sculptural installation.",
     ] },
   // Sent 2026-12-01 as "fruit scrap": workshop photographs, working titles (see CONTENT-TO-CONFIRM.md).
   { slug: 'fruits-from-scrap-metal', process: 'metal', title: 'Fruits from scrap metal', discipline: 'sculpture', group: 'nature', medium: 'Scrap metal',
@@ -218,6 +219,14 @@ const RAW = [
     description: [
       'Fruit at many times its natural size, welded in the workshop from scrap metal. A bunch of grapes nearly as long as a man is tall, every grape a shell of small steel rings, with wire tendrils and leaves of fine rod; a pineapple drawn in arcs of wire under a crown of leaves; a star fruit standing whole beside a star-shaped slice of itself; and a fruit cut open to show its inside, the cut face a sunburst of rods.',
       'What was thrown away comes back as something to eat, at a size that makes it a landmark.',
+    ] },
+  // Kiran Adate's own text, word for word (sent 2026-12-01).
+  { slug: 'gossip', process: 'steel', title: 'Gossip', discipline: 'sculpture', group: 'abstract', medium: 'Stainless steel 316', location: 'Yavatmal House, Nagpur',
+    views: ['Gossip, at Yavatmal House, Nagpur'], images: ['kiran/gossip'],
+    description: [
+      "An Artistic Interpretation of Conversation.",
+      "Gossip is a playful and contemporary sculpture inspired by the everyday safety pin, reimagined on a monumental scale. Featuring two oversized safety pins positioned face-to-face, the artwork symbolises conversation, interaction and the exchange of thoughts — capturing the timeless human tendency to connect, communicate and, of course, gossip.",
+      "Commissioned for Mr. Vijay Darda, Chairman of Lokmat, the sculpture is installed at Yavatmal House, Nagpur. Crafted in Stainless Steel 316, it transforms an ordinary everyday object into an engaging piece of contemporary art.",
     ] },
   // Kiran Adate's own highlight, with his own account (sent 2026-12-01): see CONTENT-TO-CONFIRM.md.
   { slug: 'nine-sacred-rivers', title: 'Nine Sacred Rivers', discipline: 'sculpture', group: 'devotional', year: 2018, location: 'Prerna Sthal, Nagpur', featured: true,
@@ -394,6 +403,7 @@ const RAW = [
 const PORTFOLIO = [
   // Sculpture: Kiran Adate's own works from his profile first, then the public works and stone pieces
   'nine-sacred-rivers',
+  'gossip',
   'freedom',
   'running-figure',
   'fruits-from-scrap-metal',
@@ -430,7 +440,6 @@ const PORTFOLIO = [
   'stylised-ganesha',
   'runner-around-a-column',
   'embracing-couple',
-  'figure-at-the-spinning-wheel',
   'reclining-ganesha',
   'figure-with-kites',
   'buddha-head',
@@ -493,7 +502,6 @@ const DESCRIBED = {
   'stylised-ganesha': 'Ganesha reduced to a few soft, flowing forms in pale stone, on a marble plinth: known by the shape alone, without detail.',
   'runner-around-a-column': 'A faceted red figure runs around a white column in a glazed atrium, half hidden behind it, half emerging.',
   'embracing-couple': 'Two figures in a close embrace, their surfaces cut in fine ribs, in a warm terracotta colour.',
-  'figure-at-the-spinning-wheel': 'A seated figure spins thread at a wheel. The body is built of bands with open gaps between them, in a dark metallic finish.',
   'reclining-ganesha': 'Ganesha reclines at ease, one knee raised, in a polished reddish-brown finish.',
   'figure-with-kites': 'A slender figure in dark metal flies kites on long wires, from a free-form base.',
   'buddha-head': 'A large head of the Buddha, with curled hair and lowered eyes, in a bronze finish.',

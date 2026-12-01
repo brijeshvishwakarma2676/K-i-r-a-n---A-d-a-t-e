@@ -16,6 +16,24 @@ import { preloadSavedLanguage } from './i18n'
 
 preloadSavedLanguage()
 
+/*
+  A new version of the site renames its code files (the names change with their content). A page
+  opened before the update then asks for files that are gone, and the next page or the search
+  fails to open. Reload once to pick up the new version (pages always come fresh from the server:
+  scripts/sw.js); at most once a minute, so a real outage shows its error instead of looping.
+*/
+window.addEventListener('vite:preloadError', (event) => {
+  try {
+    const last = Number(sessionStorage.getItem('reloadedForNewVersion')) || 0
+    if (Date.now() - last < 60_000) return
+    sessionStorage.setItem('reloadedForNewVersion', String(Date.now()))
+  } catch {
+    return // no storage: cannot tell a first try from a loop, so leave the error as it is
+  }
+  event.preventDefault()
+  window.location.reload()
+})
+
 // VITE_MEMORY_ROUTER=true builds a single-file preview that keeps routes in memory.
 const router =
   import.meta.env.VITE_MEMORY_ROUTER === 'true' ? createMemoryRouter(routes) : createBrowserRouter(routes)

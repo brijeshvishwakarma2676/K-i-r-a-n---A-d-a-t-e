@@ -15,7 +15,7 @@ import { useT } from '../i18n'
 const layout = [
   { slug: 'freedom', ratio: '4/5', cls: 'md:col-span-7' },
   { slug: 'nine-sacred-rivers', ratio: '4/3', cls: 'md:col-span-5 md:col-start-8 md:mt-[38%]' },
-  { slug: 'expectant-couple', ratio: '4/5', cls: 'md:col-span-4 md:col-start-2' },
+  { slug: 'gossip', ratio: '4/5', position: '50% 42%', cls: 'md:col-span-4 md:col-start-2' },
   { slug: 'eternal-orbit', ratio: '3/4', cls: 'md:col-span-4 md:col-start-7 md:mt-[18%]' },
 ]
 
@@ -28,9 +28,10 @@ export default function SelectedWorks() {
         <Link to="/works" className="text-link text-[0.95rem]">{t('All works')}</Link>
       </div>
       <div className="mt-16 grid grid-cols-1 gap-x-6 gap-y-16 md:mt-24 md:grid-cols-12 md:gap-y-24">
-        {layout.map(({ slug, view = 0, ratio, cls }) => {
+        {layout.map(({ slug, view = 0, ratio, position, cls }) => {
           const p = projectBySlug[slug]
-          return <ProjectCard key={slug} project={p} image={[p.cover, ...p.gallery][view]} ratio={ratio} className={cls} sizes="(min-width: 768px) 50vw, 100vw" />
+          const image = [p.cover, ...p.gallery][view]
+          return <ProjectCard key={slug} project={p} image={position ? { ...image, position } : image} ratio={ratio} className={cls} sizes="(min-width: 768px) 50vw, 100vw" />
         })}
       </div>
       <Link to="/works" className="arrow-link mt-16 flex w-fit md:mt-24">{t('See the works')}</Link>

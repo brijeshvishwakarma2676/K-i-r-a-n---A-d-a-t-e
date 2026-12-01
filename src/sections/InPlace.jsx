@@ -15,6 +15,7 @@ import { useT } from '../i18n'
 const sited = [
   ['ribbon-in-a-reception-lobby', 0],
   ['soaring-higher', 0], // in the second place, a wide frame (every third card from here is wide)
+  ['running-figure', 0],
   ['runner-around-a-column', 0],
   ['columns-of-climbing-figures', 0],
   ['carved-relief-wall-full-length', 0],

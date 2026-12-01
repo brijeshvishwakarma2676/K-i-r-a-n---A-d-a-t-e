@@ -17,7 +17,7 @@ export default function ArtistIntro() {
           <figcaption className="caption mt-3">{t(artist.portrait.alt)}</figcaption>
         </figure>
         <div className="col-span-12 self-end md:col-span-5 md:col-start-7 lg:col-span-4 lg:col-start-8">
-          <p className="caption mb-3">{t(site.role)}</p>
+          <p className="caption mb-3">{t(site.heroRole)}</p>
           <SplitText as="h2" id="artist-title" className="display text-[clamp(2.6rem,1.6rem+3vw,4.4rem)] leading-none" text={site.name} />
           <p className="caption mt-3">{t(site.basedIn)}</p>
           <Reveal>

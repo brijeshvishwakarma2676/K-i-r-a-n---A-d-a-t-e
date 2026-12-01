@@ -31,7 +31,7 @@ export default function About() {
 
       <header className="wrap grid grid-cols-12 gap-x-6 gap-y-12 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
         <div className="col-span-12 flex flex-col md:col-span-7">
-          <p className="caption mb-4">{t(site.role)}</p>
+          <p className="caption mb-4">{t(site.heroRole)}</p>
           <SplitText
             as="h1"
             className="display text-[clamp(3.6rem,1.8rem+7.4vw,9.5rem)] font-light leading-[0.84]"
@@ -41,9 +41,12 @@ export default function About() {
             step={0.12}
           />
           <p className="caption mt-4">
-            {t('Mumbai. Studio: {studio}, since {year}.', { studio: site.studio, year: site.since })}
+            {t('Founder of {studio}, Mumbai, since {year}.', { studio: site.studio, year: site.since })}
           </p>
-          <Reveal as="p" delay={0.6} className="lede mt-auto max-w-[32ch] pt-12">{t(artist.shortBio)}</Reveal>
+          <Reveal as="figure" delay={0.6} className="mt-auto max-w-[32ch] pt-12">
+            <blockquote className="lede">“{t(artist.lead)}”</blockquote>
+            <figcaption className="caption mt-4">{t(artist.statementSource)}</figcaption>
+          </Reveal>
         </div>
         <figure className="col-span-10 col-start-3 sm:col-span-7 sm:col-start-6 md:col-span-4 md:col-start-9">
           <ArtImage image={artist.portrait} ratio="3/4" priority sizes="(min-width: 768px) 33vw, 85vw" />
@@ -153,6 +156,17 @@ export default function About() {
           </div>
           <div className="col-span-12 space-y-16 md:col-span-7 md:col-start-6">
             <CvList title={t('Education')} rows={[{ year: artist.education.year, text: `${t(artist.education.course)}, ${t(artist.education.school)}` }]} />
+            <CvList
+              title={t('Major commissions')}
+              rows={artist.majorCommissions.map((w) => ({
+                year: w.year,
+                text: (
+                  <>
+                    <Link to={workPath(projectBySlug[w.slug])} className="label-title text-[1.14em] hover:text-geru">{t(projectBySlug[w.slug].title)}</Link>, {t(w.place)}
+                  </>
+                ),
+              }))}
+            />
             <CvList
               title={t('Public works')}
               rows={artist.publicWorks.map((w) => ({
