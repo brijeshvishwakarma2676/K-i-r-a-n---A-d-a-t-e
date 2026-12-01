@@ -290,6 +290,17 @@ const RAW = [
 
   // MURALS & WALL FEATURES
   // From the client's photographs (2026), with working titles.
+  // Kiran Adate's own text, word for word (sent 2026-12-01 with four photographs).
+  { slug: 'soaring-higher', process: 'steel', title: 'Soaring Higher', discipline: 'murals', group: 'murals', year: 2023,
+    medium: 'Stainless steel, 1,733 handcrafted elements', dimensions: '74 ft long', location: 'SBI Capital Markets Limited (SBICAPS)',
+    views: ['Soaring Higher, the whole wall', 'Soaring Higher, the soaring bird', 'Soaring Higher, the lettering and the flock', 'Soaring Higher, its plaque: The Good Edge × Invent Fine Art, 2023'],
+    images: ['kiran/soaring-higher', 'kiran/soaring-higher-bird', 'kiran/soaring-higher-letters', 'kiran/soaring-higher-plaque'],
+    description: [
+      "“Soaring Higher” is a kinetic wall installation conceptualised to transform a large, centrally located server-room wall within SBI’s office into a dynamic expression of movement, creativity and collective progress.",
+      "Inspired by the mesmerising formations of birds in flight, the artwork brings together hundreds of individually crafted stainless-steel elements, incorporating SBI’s signature brand motifs. These elements gradually flow and evolve into the magnificent form of a soaring bird, symbolising ambition, unity and the spirit of moving forward.",
+      "Executed in stainless steel, the 74-foot-long installation comprises 1,733 meticulously handcrafted elements. Designed to respond to subtle air currents, the individual components create a constantly changing interplay of movement, light and reflections, bringing the entire wall to life.",
+      "Developed in collaboration with The Good Edge, this project demonstrates how kinetic art can transform an otherwise functional architectural space into an inspiring visual experience, celebrating the power of collective vision and the aspiration to always soar higher.",
+    ] },
   { slug: 'flowing-wall-installation', process: 'relief', title: 'Flowing wall installation', discipline: 'murals', group: 'wall-features',
     views: ['Flowing wall installation', 'Flowing wall installation, in a bedroom', 'Flowing wall installation, closer'],
     images: ['kiran/flowing-wall', 'kiran/flowing-wall-room', 'kiran/flowing-wall-detail'] },
@@ -433,6 +444,7 @@ const PORTFOLIO = [
   'abstract-ring-form',
   'tall-standing-figure',
   // Murals
+  'soaring-higher',
   'flowing-wall-installation',
   'lit-relief-in-a-lounge',
   'gold-and-black-relief-wall',

@@ -17,7 +17,10 @@ export const site = {
   short: 'Sculptor, Mumbai',
   studio: 'Invent Fine Art',
   studioRole: 'Studio of sculptors, painters and designers',
-  tagline: 'Contemporary sculptor. Stone, bronze, stainless steel.', // from the profile's title page
+  tagline: 'Contemporary sculptor. Stone, bronze, stainless steel.', // from the profile's title page (portfolio cover)
+  // The home page's opening line (asked for 2026-12-01, in place of the tagline and the workshop line).
+  heroLine: 'Contemporary sculptor & Founder of Invent Fine Art.',
+  heroRole: 'Sculptor', // the small line over the name in the opening
   basedIn: 'Mumbai',
   since: 2008, // the studio's founding year. CONFIRM: the old home page says 2008, the old about page 2009
   url: 'https://www.inventfineart.com',
@@ -79,7 +82,7 @@ export const site = {
 
   social: [{ label: 'YouTube', href: 'https://www.youtube.com/watch?v=cVt-3vbENOQ' }], // the film linked from the old home page
 
-  credit: { label: 'Website by', name: 'Brijesh Vishwakarma', url: 'https://brijesh-dev-portfolio.vercel.app/' },
+  credit: null, // no website credit in the footer (removed 2026-12-01)
 }
 
 export const nav = [

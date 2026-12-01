@@ -162,10 +162,7 @@ export default function Hero() {
 
       <div className="wrap relative z-20 grid grid-cols-12 gap-x-6 pt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1.5rem)] md:pt-[calc(var(--header-h)+4rem)]">
         <div className="enter-fade col-span-12 sm:col-span-8 md:col-span-5 lg:col-span-4" style={{ '--enter-delay': '0.9s' }}>
-          <p className="lede max-w-[18ch]">{t(site.tagline)}</p>
-          <p className="caption mt-4 max-w-[34ch] md:mt-5 md:max-w-[30ch] [@media(max-height:700px)_and_(max-width:767px)]:hidden">
-            {t('Carved, cast and welded in the studio’s own workshop near Mumbai.')}
-          </p>
+          <p className="lede max-w-[18ch]">{t(site.heroLine)}</p>
           {show && showStatus !== 'past' && (
             <Link to="/exhibitions" className="group mt-7 block max-w-[30ch]">
               <span className="caption block">{t(showStatus === 'current' ? 'Now showing' : 'Opening soon')}</span>
@@ -334,8 +331,8 @@ export default function Hero() {
         className="display latin relative z-0 mt-auto px-[var(--gutter)] pb-[3svh] font-light leading-[0.82] tracking-[-0.03em] md:z-20 md:pb-[2svh]"
       >
         <span className="sr-only">{t('Sculptor {name}, {city}', { name: t(site.name), city: t(site.basedIn) })}</span>
-        <span aria-hidden="true" className={`caption enter-fade mb-[0.6em] block text-[0.85rem] tracking-[0.22em] md:text-[0.95rem] ${isWork ? 'md:text-center' : ''}`} style={{ '--enter-delay': '0.35s' }}>
-          {t(site.role)}
+        <span aria-hidden="true" className={`caption enter-fade mb-[0.6em] block text-[1.275rem] tracking-[0.22em] md:text-[1.425rem] ${isWork ? 'md:text-center' : ''}`} style={{ '--enter-delay': '0.35s' }}>
+          {t(site.heroRole)}
         </span>
         <span
           aria-hidden="true"

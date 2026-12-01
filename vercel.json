@@ -913,6 +913,16 @@
       "permanent": true
     },
     {
+      "source": "/soaring-higher",
+      "destination": "/works/murals/soaring-higher",
+      "permanent": true
+    },
+    {
+      "source": "/SOARING-HIGHER",
+      "destination": "/works/murals/soaring-higher",
+      "permanent": true
+    },
+    {
       "source": "/flowing-wall-installation",
       "destination": "/works/murals/flowing-wall-installation",
       "permanent": true

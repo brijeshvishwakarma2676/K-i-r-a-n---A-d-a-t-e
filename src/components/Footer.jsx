@@ -82,7 +82,6 @@ export default function Footer() {
           <p className="caption">© {year} {site.name}</p>
           {site.credit && (
             <p className="caption">
-              {t(site.credit.label)}{' '}
               <a href={site.credit.url} target="_blank" rel="noreferrer" className="underline decoration-bone/30 underline-offset-4 hover:text-bone">
                 {site.credit.name}
               </a>
