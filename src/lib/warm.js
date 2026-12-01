@@ -1,7 +1,7 @@
 import { images } from '../data/images'
 import { projectBySlug } from '../data/projects'
 import { pick } from '../components/AmbientVideo'
-import { heroSlug } from '../sections/Hero'
+import { heroSlug, SHOW_WORK } from '../sections/Hero'
 
 /*
   The site's service worker (scripts/sw.js) keeps files on the visitor's device. Once the first
@@ -24,7 +24,8 @@ function photoFor(id, share) {
 export function importantMedia() {
   const work = projectBySlug[heroSlug]
   const share = innerWidth >= 768 ? 0.3 : 0.7 // the hero frame's `sizes`
-  const stages = [...(work?.ownMaking ? work.making : []).map((m) => m.id), work?.cover?.id].filter(Boolean)
+  // Only while the hero shows the work's scene (Hero.jsx SHOW_WORK).
+  const stages = SHOW_WORK ? [...(work?.ownMaking ? work.making : []).map((m) => m.id), work?.cover?.id].filter(Boolean) : []
   return [
     ...stages.map((id) => photoFor(id, share)),
     ...HOME_CLIPS.flatMap((n) => [`/ambient/${n}.webp`, pick(`/ambient/${n}.mp4`)]),

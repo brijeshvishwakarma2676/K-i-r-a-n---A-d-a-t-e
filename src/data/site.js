@@ -112,10 +112,12 @@ export const artist = {
   shortBio:
     'Kiran Adate is a contemporary sculptor in Mumbai, from Parali Vaijnath in Beed district, Maharashtra, trained in sculpture and modelling at the Sir J.J. School of Art. The work began in stone and bronze, with public statues such as the Statue of Freedom of Press and the Sculpture of Hawker in Nagpur, and has moved more and more into stainless steel, in abstract and figurative forms for galleries and buildings. Every piece is made in the workshop of Invent Fine Art, the studio Kiran Adate leads.',
 
-  // Kiran Adate's own words, as printed in Lokmat Times, Nagpur, 7 January 2015 (client's clipping).
+  // Kiran Adate's own words, from his text on the Statue of Freedom of Press (sent 2026-12-01), shown
+  // on the home page under the statue. His words on the Sculpture of Hawker (Lokmat Times, 7 January
+  // 2015) stay on that work's page.
   quote: {
-    text: 'Capturing the laborious devotion and commitment of the hawker, who, irrespective of seasons – rainy, summer or winter, carries out his task, was a challenge. It was this challenge that strengthened my conviction, and this is how I could create the Sculpture of Hawker.',
-    source: 'Lokmat Times, January 2015',
+    text: 'The Statue of Freedom of Press is more than a representation of a daily ritual; it is a tribute to freedom of expression, the power of information and the essential role of journalism in a democratic society.',
+    work: 'Statue of Freedom of Press',
   },
 
   // Facts reported in the same article: home village, art school, and how the two Nagpur works began.

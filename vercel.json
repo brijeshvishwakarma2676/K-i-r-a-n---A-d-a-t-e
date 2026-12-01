@@ -73,6 +73,16 @@
       "permanent": true
     },
     {
+      "source": "/nine-sacred-rivers",
+      "destination": "/works/sculpture/nine-sacred-rivers",
+      "permanent": true
+    },
+    {
+      "source": "/NINE-SACRED-RIVERS",
+      "destination": "/works/sculpture/nine-sacred-rivers",
+      "permanent": true
+    },
+    {
       "source": "/freedom",
       "destination": "/works/sculpture/freedom",
       "permanent": true
@@ -80,6 +90,26 @@
     {
       "source": "/FREEDOM",
       "destination": "/works/sculpture/freedom",
+      "permanent": true
+    },
+    {
+      "source": "/running-figure",
+      "destination": "/works/sculpture/running-figure",
+      "permanent": true
+    },
+    {
+      "source": "/RUNNING-FIGURE",
+      "destination": "/works/sculpture/running-figure",
+      "permanent": true
+    },
+    {
+      "source": "/fruits-from-scrap-metal",
+      "destination": "/works/sculpture/fruits-from-scrap-metal",
+      "permanent": true
+    },
+    {
+      "source": "/FRUITS-FROM-SCRAP-METAL",
+      "destination": "/works/sculpture/fruits-from-scrap-metal",
       "permanent": true
     },
     {
@@ -273,16 +303,6 @@
       "permanent": true
     },
     {
-      "source": "/folded-steel-form",
-      "destination": "/works/sculpture/folded-steel-form",
-      "permanent": true
-    },
-    {
-      "source": "/FOLDED-STEEL-FORM",
-      "destination": "/works/sculpture/folded-steel-form",
-      "permanent": true
-    },
-    {
       "source": "/tall-twisting-form",
       "destination": "/works/sculpture/tall-twisting-form",
       "permanent": true
@@ -340,16 +360,6 @@
     {
       "source": "/STANDING-COUPLE",
       "destination": "/works/sculpture/standing-couple",
-      "permanent": true
-    },
-    {
-      "source": "/reclining-couple",
-      "destination": "/works/sculpture/reclining-couple",
-      "permanent": true
-    },
-    {
-      "source": "/RECLINING-COUPLE",
-      "destination": "/works/sculpture/reclining-couple",
       "permanent": true
     },
     {
@@ -643,26 +653,6 @@
       "permanent": true
     },
     {
-      "source": "/cellist",
-      "destination": "/works/sculpture/cellist",
-      "permanent": true
-    },
-    {
-      "source": "/CELLIST",
-      "destination": "/works/sculpture/cellist",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-030",
-      "destination": "/works/sculpture/cellist",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-030",
-      "destination": "/works/sculpture/cellist",
-      "permanent": true
-    },
-    {
       "source": "/figure-with-kites",
       "destination": "/works/sculpture/figure-with-kites",
       "permanent": true
@@ -923,16 +913,6 @@
       "permanent": true
     },
     {
-      "source": "/soaring-higher",
-      "destination": "/works/murals/soaring-higher",
-      "permanent": true
-    },
-    {
-      "source": "/SOARING-HIGHER",
-      "destination": "/works/murals/soaring-higher",
-      "permanent": true
-    },
-    {
       "source": "/flowing-wall-installation",
       "destination": "/works/murals/flowing-wall-installation",
       "permanent": true
@@ -960,26 +940,6 @@
     {
       "source": "/GOLD-AND-BLACK-RELIEF-WALL",
       "destination": "/works/murals/gold-and-black-relief-wall",
-      "permanent": true
-    },
-    {
-      "source": "/dancers-relief-lobby-wall",
-      "destination": "/works/murals/dancers-relief-lobby-wall",
-      "permanent": true
-    },
-    {
-      "source": "/DANCERS-RELIEF-LOBBY-WALL",
-      "destination": "/works/murals/dancers-relief-lobby-wall",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-mu-030",
-      "destination": "/works/murals/dancers-relief-lobby-wall",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-MU-030",
-      "destination": "/works/murals/dancers-relief-lobby-wall",
       "permanent": true
     },
     {
@@ -1140,6 +1100,46 @@
     {
       "source": "/SARASWATI",
       "destination": "/works/sculpture/saraswati-with-veena",
+      "permanent": true
+    },
+    {
+      "source": "/nine-rivers",
+      "destination": "/works/sculpture/nine-sacred-rivers",
+      "permanent": true
+    },
+    {
+      "source": "/NINE-RIVERS",
+      "destination": "/works/sculpture/nine-sacred-rivers",
+      "permanent": true
+    },
+    {
+      "source": "/art-of-fluidity",
+      "destination": "/works/sculpture/ribbon-in-a-reception-lobby",
+      "permanent": true
+    },
+    {
+      "source": "/ART-OF-FLUIDITY",
+      "destination": "/works/sculpture/ribbon-in-a-reception-lobby",
+      "permanent": true
+    },
+    {
+      "source": "/neco",
+      "destination": "/works/sculpture/ribbon-in-a-reception-lobby",
+      "permanent": true
+    },
+    {
+      "source": "/NECO",
+      "destination": "/works/sculpture/ribbon-in-a-reception-lobby",
+      "permanent": true
+    },
+    {
+      "source": "/prerna-sthal",
+      "destination": "/works/sculpture/nine-sacred-rivers",
+      "permanent": true
+    },
+    {
+      "source": "/PRERNA-STHAL",
+      "destination": "/works/sculpture/nine-sacred-rivers",
       "permanent": true
     }
   ]

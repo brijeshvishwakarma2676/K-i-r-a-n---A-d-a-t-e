@@ -9,7 +9,6 @@ import Monument from '../sections/Monument'
 import SelectedWorks from '../sections/SelectedWorks'
 import InStone from '../sections/InStone'
 import RecentExhibition from '../sections/RecentExhibition'
-import DisciplineIndex from '../sections/DisciplineIndex'
 import Studio from '../sections/Studio'
 import PressBand from '../sections/PressBand'
 import InPlace from '../sections/InPlace'
@@ -25,13 +24,13 @@ export default function Home() {
       <Seo jsonLd={jsonLd} />
       <Hero />
       <div className="cv-auto room-dark">
-        <Statement />
+        {/* The monument first, then his words under it (asked for by Kiran Adate, 2026-12-01) */}
         <Monument />
+        <Statement />
       </div>
       <div className="cv-auto"><InStone /></div>
       <div className="cv-auto"><SelectedWorks /></div>
       <div className="cv-auto"><RecentExhibition /></div>
-      <div className="cv-auto"><DisciplineIndex /></div>
       <div className="cv-auto"><Studio /></div>
       <div className="cv-auto"><PressBand /></div>
       <div className="cv-auto"><InPlace /></div>

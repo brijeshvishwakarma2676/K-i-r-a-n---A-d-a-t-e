@@ -28,7 +28,7 @@ const PAIRS = [
   ['hugging', 'spectator'],
   ['couple', 'kinetic-equilibrium'],
   ['expectant-couple', 'standing-couple'],
-  ['reclining-couple', 'two-torsos'],
+  ['two-torsos', 'stone-column'],
 ]
 // His works from the profile carry his concept text on their sheet, word for word.
 const PROFILE = new Set(['freedom', 'beyond-boundaries', 'extraction-of-negative-energy', 'eternal-orbit', 'hugging', 'spectator', 'couple', 'kinetic-equilibrium'])
@@ -77,7 +77,7 @@ export default function Portfolio() {
           <p className="mt-5 text-[10.5pt] leading-relaxed">{artist.shortBio}</p>
           <blockquote className="display mt-6 border-l-2 border-geru pl-5 text-[14pt] italic leading-snug">
             “{artist.quote.text}”
-            <footer className="caption mt-2 not-italic">{site.name}, {artist.quote.source}</footer>
+            <footer className="caption mt-2 not-italic">{site.name}, on the {artist.quote.work}</footer>
           </blockquote>
           <div className="mt-auto pt-6"><ArtImage image={artist.portrait} ratio="16/9" priority sizes="120mm" /></div>
         </div>

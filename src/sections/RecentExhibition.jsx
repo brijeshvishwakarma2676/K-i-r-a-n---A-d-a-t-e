@@ -52,7 +52,8 @@ export default function RecentExhibition() {
               </ul>
             </div>
           )}
-          <Link to="/exhibitions" className="text-link mt-10 self-start text-[0.95rem]">{t('All exhibitions')}</Link>
+          <Link to={`/exhibitions/${x.slug}`} className="arrow-link mt-10 flex w-fit">{t('About the exhibition')}</Link>
+          <Link to="/exhibitions" className="text-link mt-6 self-start text-[0.95rem]">{t('All exhibitions')}</Link>
         </div>
       </div>
     </section>

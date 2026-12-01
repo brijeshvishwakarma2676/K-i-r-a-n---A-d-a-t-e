@@ -46,11 +46,16 @@ const SCENE_MS = [8000, 12000] // the artist; the work (its life, then the finis
 const STAGE_MS = 1600
 const FIRST_STAGE_MS = 2600 // the first stage also waits for the scene's reveal to lift
 export const heroSlug = 'sculpture-of-hawker'
+// Scene 02 ("The work") is switched off (2026-12-01): the opening shows the artist alone, with no
+// scene buttons. Set to true to bring the work's scene, its timer and the buttons back.
+export const SHOW_WORK = false
 // Where each making photograph is cropped to the hero's 3:4 frame, so the work stays in view.
 const STAGE_POSITION = { 'kiran/hawker-welding': '30% 50%', 'kiran/hawker-unveiling': '50% 45%' }
 
-// Scene 01's cut-out portrait, from images.js like every other photo.
-const portrait = { ...images['portrait/kiran-adate'], alt: `Portrait of ${site.name}` }
+// Scene 01's cut-out portrait, from images.js like every other photo: Kiran Adate, arms folded,
+// cut out from the photograph (December 2026) and cropped half length, at the waist, so the
+// figure runs off the hero's floor.
+const portrait = { ...images['portrait/kiran-adate-seated'], alt: `Portrait of ${site.name}` }
 
 export default function Hero() {
   const t = useT()
@@ -60,7 +65,7 @@ export default function Hero() {
   const inView = useInView(ref, { amount: 0.35 })
   const work = projectBySlug[heroSlug]
   const isWorkPage = work.listed !== false
-  const SCENES = [t('The artist'), t(isWorkPage ? 'The work' : 'The portrait')]
+  const SCENES = SHOW_WORK ? [t('The artist'), t(isWorkPage ? 'The work' : 'The portrait')] : [t('The artist')]
   // The work's life: its dated making photographs, then the finished work.
   const stages = [
     ...((work.ownMaking && work.making) || []).filter((m) => m.image).map((m) => ({
@@ -78,7 +83,7 @@ export default function Hero() {
   const [stage, setStage] = useState(0)
   const firstScene = useRef(true)
   const progress = useMotionValue(0)
-  const running = !paused && !reduce && inView
+  const running = SHOW_WORK && !paused && !reduce && inView
   useAnimationFrame((_, delta) => {
     if (!running) return
     const next = progress.get() + delta / SCENE_MS[scene]
@@ -146,7 +151,7 @@ export default function Hero() {
       data-live={inView ? 'true' : 'false'}
       className="relative isolate flex h-[100svh] min-h-[640px] flex-col overflow-hidden"
       aria-labelledby="hero-title"
-      aria-roledescription="carousel"
+      aria-roledescription={SHOW_WORK ? 'carousel' : undefined}
     >
       {/* Gallery light falling across the wall, drifting after the pointer */}
       <motion.div
@@ -172,7 +177,7 @@ export default function Hero() {
           )}
 
           {/* Scene controls: choose a scene, watch its time run out, or pause the change */}
-          <div role="group" aria-label={t('Opening views')} className="mt-6 flex items-end gap-5 md:mt-9">
+          {SHOW_WORK && <div role="group" aria-label={t('Opening views')} className="mt-6 flex items-end gap-5 md:mt-9">
             {SCENES.map((label, i) => (
               <button
                 key={label}
@@ -203,7 +208,7 @@ export default function Hero() {
                 {paused ? <Play size={13} strokeWidth={1.5} /> : <Pause size={13} strokeWidth={1.5} />}
               </button>
             )}
-          </div>
+          </div>}
         </div>
       </div>
 
@@ -213,8 +218,8 @@ export default function Hero() {
           {scene === 0 ? (
             <motion.figure
               key="artist"
-              aria-roledescription="slide"
-              aria-label={t('{n} of {total}, {name}', { n: 1, total: 2, name: SCENES[0] })}
+              aria-roledescription={SHOW_WORK ? 'slide' : undefined}
+              aria-label={SHOW_WORK ? t('{n} of {total}, {name}', { n: 1, total: 2, name: SCENES[0] }) : undefined}
               style={reduce ? undefined : { x: figureX, y: wide ? sinkY : nameY }}
               className="absolute inset-0 md:inset-auto md:bottom-0 md:right-[5vw] md:h-[min(90svh,62vw)] lg:right-[7vw]"
               exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.8, ease } }}

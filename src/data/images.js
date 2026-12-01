@@ -3,7 +3,7 @@
 // To add a photo: put WebP files in public/img and add an entry here, then use its id in projects.js.
 // The client's own photographs (ids kiran/…) come from clientImages.js, made by scripts/import-client-images.py.
 import { clientImages } from './clientImages.js'
-const studioImages = {"portrait/kiran-adate":{"w":1074,"h":1465,"color":"#ECE9E3","files":{"480":"/img/portrait/kiran-adate-480.webp","800":"/img/portrait/kiran-adate-800.webp","1074":"/img/portrait/kiran-adate-1074.webp"}},
+const studioImages = {"portrait/kiran-adate-seated":{"w":1340,"h":1700,"color":"#ECE9E3","files":{"480":"/img/portrait/kiran-adate-seated-480.webp","800":"/img/portrait/kiran-adate-seated-800.webp","1340":"/img/portrait/kiran-adate-seated-1340.webp"}},"portrait/kiran-adate":{"w":1074,"h":1465,"color":"#ECE9E3","files":{"480":"/img/portrait/kiran-adate-480.webp","800":"/img/portrait/kiran-adate-800.webp","1074":"/img/portrait/kiran-adate-1074.webp"}},
   "gallery/sculptures/67":{"w":966,"h":1288,"color":"#586868","files":{"480":"/img/gallery/sculptures/67-480.14264204.webp","960":"/img/gallery/sculptures/67-960.14264204.webp"}},
   "gallery/sculptures/68":{"w":966,"h":1288,"color":"#a8a8a8","files":{"480":"/img/gallery/sculptures/68-480.ca6dc708.webp","960":"/img/gallery/sculptures/68-960.ca6dc708.webp"}},
   "gallery/sculptures/69":{"w":966,"h":1288,"color":"#586878","files":{"480":"/img/gallery/sculptures/69-480.7bc4df2d.webp","960":"/img/gallery/sculptures/69-960.7bc4df2d.webp"}},
@@ -23,7 +23,6 @@ const studioImages = {"portrait/kiran-adate":{"w":1074,"h":1465,"color":"#ECE9E3
   "gallery/sculptures/28":{"w":1326,"h":2018,"color":"#984848","files":{"480":"/img/gallery/sculptures/28-480.99b24fd8.webp","960":"/img/gallery/sculptures/28-960.99b24fd8.webp","1326":"/img/gallery/sculptures/28-1326.99b24fd8.webp"}},
   "gallery/sculptures/35":{"w":2592,"h":1552,"color":"#d8d8d8","files":{"480":"/img/gallery/sculptures/35-480.f60598cf.webp","960":"/img/gallery/sculptures/35-960.f60598cf.webp","1600":"/img/gallery/sculptures/35-1600.f60598cf.webp"}},
   "gallery/sculptures/36":{"w":2592,"h":1552,"color":"#989898","files":{"480":"/img/gallery/sculptures/36-480.1d82e145.webp","960":"/img/gallery/sculptures/36-960.1d82e145.webp","1600":"/img/gallery/sculptures/36-1600.1d82e145.webp"}},
-  "gallery/sculptures/38":{"w":1552,"h":2592,"color":"#181818","files":{"480":"/img/gallery/sculptures/38-480.24311dc4.webp","960":"/img/gallery/sculptures/38-960.24311dc4.webp","1552":"/img/gallery/sculptures/38-1552.24311dc4.webp"}},
   "gallery/sculptures/40":{"w":1216,"h":2048,"color":"#f8f8f8","files":{"480":"/img/gallery/sculptures/40-480.9cbdd7db.webp","960":"/img/gallery/sculptures/40-960.9cbdd7db.webp","1200":"/img/gallery/sculptures/40-1200.9cbdd7db.webp"}},
   "gallery/sculptures/41":{"w":1216,"h":2048,"color":"#f8f8f8","files":{"480":"/img/gallery/sculptures/41-480.62822a92.webp","960":"/img/gallery/sculptures/41-960.62822a92.webp","1200":"/img/gallery/sculptures/41-1200.62822a92.webp"}},
   "gallery/sculptures/44":{"w":1552,"h":2592,"color":"#f8f8f8","files":{"480":"/img/gallery/sculptures/44-480.25ded1a3.webp","960":"/img/gallery/sculptures/44-960.25ded1a3.webp","1552":"/img/gallery/sculptures/44-1552.25ded1a3.webp"}},
@@ -48,7 +47,6 @@ const studioImages = {"portrait/kiran-adate":{"w":1074,"h":1465,"color":"#ECE9E3
   "gallery/sculptures/9":{"w":1080,"h":1440,"color":"#f8f8f8","files":{"480":"/img/gallery/sculptures/9-480.99539827.webp","960":"/img/gallery/sculptures/9-960.99539827.webp"}},
   "gallery/wall_murals/26":{"w":900,"h":1600,"color":"#888878","files":{"480":"/img/gallery/wall_murals/26-480.ef9a5b8f.webp","900":"/img/gallery/wall_murals/26-900.ef9a5b8f.webp"}},
   "gallery/wall_murals/28":{"w":640,"h":480,"color":"#787878","files":{"480":"/img/gallery/wall_murals/28-480.95f2409e.webp","640":"/img/gallery/wall_murals/28-640.95f2409e.webp"}},
-  "gallery/wall_murals/33":{"w":2048,"h":1360,"color":"#181818","files":{"480":"/img/gallery/wall_murals/33-480.63fca64a.webp","960":"/img/gallery/wall_murals/33-960.63fca64a.webp","1600":"/img/gallery/wall_murals/33-1600.63fca64a.webp"}},
   "gallery/wall_murals/34":{"w":1600,"h":1205,"color":"#a86838","files":{"480":"/img/gallery/wall_murals/34-480.4623e3d9.webp","960":"/img/gallery/wall_murals/34-960.4623e3d9.webp","1600":"/img/gallery/wall_murals/34-1600.4623e3d9.webp"}},
   "gallery/wall_murals/9":{"w":2048,"h":1536,"color":"#785838","files":{"480":"/img/gallery/wall_murals/9-480.80429f57.webp","960":"/img/gallery/wall_murals/9-960.80429f57.webp","1600":"/img/gallery/wall_murals/9-1600.80429f57.webp"}},
   "gallery/water_fountains/16":{"w":1600,"h":900,"color":"#f8f8f8","files":{"480":"/img/gallery/water_fountains/16-480.ad944333.webp","960":"/img/gallery/water_fountains/16-960.ad944333.webp","1600":"/img/gallery/water_fountains/16-1600.ad944333.webp"}},

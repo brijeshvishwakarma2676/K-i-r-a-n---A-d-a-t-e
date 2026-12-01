@@ -7,13 +7,14 @@ import { useT } from '../i18n'
 // Hand-placed rather than a uniform grid: each work gets a size and position of its own.
 // This is the first look at the work, so only the strongest, sharpest photographs go here (large
 // files, clean backgrounds, nothing in the way). Kiran Adate's own recent pieces lead.
-// Four works, one of each kind (a steel figure, a lit relief, a stone figure, an abstract steel
-// form), so the home page stays short; the rest are one click away in Works.
+// Four works, one of each kind (a steel figure, a public commission with water, a stone figure, an
+// abstract steel form), so the home page stays short; the rest are one click away in Works.
+// Nine Sacred Rivers is Kiran Adate's own highlight (2026-12-01).
 // Ratios follow each photograph's own orientation so nothing important is cropped away.
 // `view` picks another of the work's photographs (0 = its cover).
 const layout = [
   { slug: 'freedom', ratio: '4/5', cls: 'md:col-span-7' },
-  { slug: 'lit-relief-in-a-lounge', ratio: '4/3', cls: 'md:col-span-5 md:col-start-8 md:mt-[38%]' },
+  { slug: 'nine-sacred-rivers', ratio: '4/3', cls: 'md:col-span-5 md:col-start-8 md:mt-[38%]' },
   { slug: 'expectant-couple', ratio: '4/5', cls: 'md:col-span-4 md:col-start-2' },
   { slug: 'eternal-orbit', ratio: '3/4', cls: 'md:col-span-4 md:col-start-7 md:mt-[18%]' },
 ]

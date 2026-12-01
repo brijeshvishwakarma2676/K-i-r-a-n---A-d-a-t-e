@@ -25,6 +25,7 @@
     images      photo ids from images.js; the first is the cover. A client photo still waiting
                 for its enhanced copy (status "fix" in scripts/client-images.json) is skipped
                 until it is imported, then appears by itself
+    quote       optional words of the artist about the work: { text, by }, shown under the description
     making      optional dated steps of how the work was made: { date, label, note, id? }, shown
                 as a timeline on the work's page (`makingIntro` introduces it)
     process     how the work was made, only where certain: a key of PROCESSES in process.js (stone,
@@ -55,7 +56,7 @@ const RAW = [
   // SCULPTURE
   // Kiran Adate's own works, from his profile (2026): titles, sizes, materials and texts are his.
   { slug: 'freedom', process: 'metal', title: 'Freedom', discipline: 'sculpture', group: 'figures', medium: 'Stainless steel 316', dimensions: 'H 102 × W 78 × L 36 in',
-    views: ['Freedom', 'Freedom, in the gallery'], images: ['kiran/freedom', 'kiran/freedom-gallery'],
+    views: ['Freedom', 'Freedom, in the gallery', 'Freedom on show, with Couple and Eternal Orbit behind'], images: ['kiran/freedom', 'kiran/freedom-gallery', 'kiran/freedom-on-show'],
     description: [
       'Freedom is the expression of liberation, hope, and the courage to rise beyond limitations. The human figure, with its arms extended towards the sky, embodies openness, confidence, and an unrestrained spirit. The intricate wire structure symbolizes the complexity of human experiences, while the upward-reaching gesture reflects the desire to break boundaries and embrace endless possibilities.',
     ] },
@@ -126,9 +127,18 @@ const RAW = [
   { slug: 'polished-oval-with-an-opening', process: 'steel', title: 'Polished oval with an opening', discipline: 'sculpture', group: 'abstract',
     views: ['Polished oval with an opening', 'Polished oval with an opening, at the entrance', 'Polished oval with an opening, from the side'],
     images: ['kiran/polished-oval', 'kiran/polished-oval-entrance', 'kiran/polished-oval-side'] },
-  { slug: 'ribbon-in-a-reception-lobby', process: 'steel', title: 'Ribbon in a reception lobby', discipline: 'sculpture', group: 'abstract',
-    views: ['Ribbon in a reception lobby', 'Ribbon in a reception lobby, from the side', 'Ribbon in a reception lobby, with the reception desk'],
-    images: ['kiran/lobby-ribbon', 'kiran/lobby-ribbon-side', 'kiran/lobby-ribbon-wide'] },
+  // Kiran Adate's own text (sent 2026-12-01), word for word except NECO, which he wrote "NICO": the
+  // logo in the lobby reads NECO (to confirm, CONTENT-TO-CONFIRM.md). The page keeps its address.
+  { slug: 'ribbon-in-a-reception-lobby', process: 'steel', title: 'The Art of Fluidity', discipline: 'sculpture', group: 'abstract',
+    medium: 'Stainless steel SS 316, graphite PVD finish', location: 'NECO corporate office, Nagpur',
+    views: ['The Art of Fluidity, in the NECO lobby', 'The Art of Fluidity, from the side', 'The Art of Fluidity, with the reception desk'],
+    images: ['kiran/lobby-ribbon', 'kiran/lobby-ribbon-side', 'kiran/lobby-ribbon-wide'],
+    description: [
+      "Commissioned for the new corporate office of NECO, Nagpur, one of India’s leading steel manufacturers, this abstract sculpture celebrates fluidity, movement and transformation.",
+      "Its flowing, interwoven forms symbolise progress, innovation and creative expression, creating a striking visual statement that reflects the strength of steel through elegant organic forms.",
+      "The NECO corporate office was designed by Ar. Ritwik Ranjan Pathare, under whose architectural vision and supervision the sculpture was conceptualised, created and installed, complementing the overall design of the space.",
+      "Crafted in SS 316 Stainless Steel with a sophisticated Graphite PVD finish, the sculpture brings together strength, elegance and contemporary design.",
+    ] },
   { slug: 'column-of-mirrored-cubes', process: 'steel', title: 'Column of mirrored cubes', discipline: 'sculpture', group: 'abstract',
     views: ['Column of mirrored cubes', 'Column of mirrored cubes, being installed'], images: ['kiran/cube-column', 'kiran/cube-column-installing'] },
   { slug: 'twisted-form-on-a-terrace', process: 'steel', title: 'Twisted form on a terrace', discipline: 'sculpture', group: 'abstract',
@@ -136,8 +146,6 @@ const RAW = [
     images: ['kiran/terrace-twist', 'kiran/terrace-twist-side', 'kiran/terrace-twist-view'] },
   { slug: 'interlocking-rings', process: 'steel', title: 'Interlocking rings', discipline: 'sculpture', group: 'abstract',
     views: ['Interlocking rings, in the workshop', 'Interlocking rings, in the workshop, another view'], images: ['kiran/interlocking-rings', 'kiran/interlocking-rings-side'] },
-  { slug: 'folded-steel-form', process: 'steel', title: 'Folded steel form', discipline: 'sculpture', group: 'abstract',
-    views: ['Folded steel form', 'Folded steel form, another view'], images: ['kiran/folded-form', 'kiran/folded-form-side'] },
   { slug: 'tall-twisting-form', process: 'steel', title: 'Tall twisting form', discipline: 'sculpture', group: 'abstract', images: ['kiran/tall-twisting-form'] },
   { slug: 'steel-arch', process: 'steel', title: 'Steel arch', discipline: 'sculpture', group: 'abstract', images: ['kiran/steel-arch'] },
   { slug: 'rings-of-steel-rod-in-a-garden', process: 'steel', title: 'Rings of steel rod in a garden', discipline: 'sculpture', group: 'abstract', images: ['kiran/garden-rings'] },
@@ -169,7 +177,6 @@ const RAW = [
   { slug: 'couple-on-a-boulder', code: 'IFA-SC-025', codes: ['IFA-SC-025', 'IFA-SC-026'], title: 'Couple on a boulder', discipline: 'sculpture', group: 'figures', views: ['Couple on a boulder', 'Couple on a boulder, garden view'], images: ['gallery/sculptures/32', 'gallery/sculptures/33'] },
   { slug: 'rhinoceros-in-metal-mesh', process: 'metal', code: 'IFA-SC-027', codes: ['IFA-SC-027', 'IFA-SC-028'], title: 'Rhinoceros in metal mesh', discipline: 'sculpture', group: 'animals', views: ['Rhinoceros in metal mesh', 'Rhinoceros in metal mesh, on display'], images: ['gallery/sculptures/35', 'gallery/sculptures/36'] },
   { slug: 'statue-of-liberty-replica', code: 'IFA-SC-029', codes: ['IFA-SC-029', 'IFA-SC-031'], title: 'Statue of Liberty replica', discipline: 'sculpture', group: 'figures', views: ['Statue of Liberty replica', 'Statue of Liberty replica on a plinth'], images: ['gallery/sculptures/37', 'gallery/sculptures/39'] },
-  { slug: 'cellist', code: 'IFA-SC-030', title: 'Cellist', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/38'] },
   { slug: 'gandhi-statue', process: 'cast', code: 'IFA-SC-032', codes: ['IFA-SC-032', 'IFA-SC-033', 'IFA-SC-045'], title: 'Gandhi statue', discipline: 'sculpture', group: 'figures', views: ['Gandhi statue', 'Gandhi statue, front view', 'Gandhi statue, in the workshop'], images: ['gallery/sculptures/40', 'gallery/sculptures/41', 'gallery/sculptures/54'] },
   { slug: 'figure-in-a-wall-niche', code: 'IFA-SC-034', title: 'Figure in a wall niche', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/43'] },
   { slug: 'figure-with-kites', code: 'IFA-SC-035', codes: ['IFA-SC-035', 'IFA-SC-036'], title: 'Figure with kites', discipline: 'sculpture', group: 'figures', views: ['Figure with kites', 'Figure with kites, side view'], images: ['gallery/sculptures/44', 'gallery/sculptures/45'] },
@@ -198,27 +205,59 @@ const RAW = [
   { slug: 'reclining-ganesha', code: 'IFA-SC-047', title: 'Reclining Ganesha', discipline: 'sculpture', group: 'devotional', images: ['gallery/sculptures/56'] },
   { slug: 'leaning-figure-with-a-silver-mane', code: 'IFA-SC-048', codes: ['IFA-SC-048', 'IFA-SC-049', 'IFA-SC-050'], title: 'Leaning figure with a silver mane', discipline: 'sculpture', group: 'abstract', views: ['Leaning figure with a silver mane', 'Leaning figure with a silver mane, side view', 'Leaning figure with a silver mane, front view'], images: ['gallery/sculptures/57', 'gallery/sculptures/58', 'gallery/sculptures/59'], featured: true },
   { slug: 'relief-figure-on-a-rock', code: 'IFA-SC-051', title: 'Relief figure on a rock', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/60'] },
-  { slug: 'statue-of-freedom-of-press', process: 'stone', code: 'IFA-SC-052', title: 'Statue of Freedom of Press', discipline: 'sculpture', group: 'figures', medium: 'Stone', year: 2007, location: 'Lokmat Media printing press, Butibori, Nagpur', featured: true,
-    views: ['Statue of Freedom of Press, at night', 'Statue of Freedom of Press, detail', 'Statue of Freedom of Press, by day, with its plaque'],
-    images: ['kiran/freedom-of-press-night', 'kiran/freedom-of-press-night-close', 'kiran/freedom-of-press-day'],
+  // Sent 2026-12-01; working title (see CONTENT-TO-CONFIRM.md). The welded mesh is unmistakable, as in Freedom.
+  { slug: 'running-figure', process: 'metal', title: 'Running figure', discipline: 'sculpture', group: 'figures',
+    views: ['Running figure', 'Running figure, from the front'], images: ['kiran/running-figure', 'kiran/running-figure-front'],
+    description: [
+      'A figure in full stride, one foot just touching the ground, the other leg flung back and the arms swinging, made of a welded lattice of steel so open that the sky shows through it. It stands on a circle of grass ringed in laterite, at the centre of a paved round, and seems to run around it.',
+    ] },
+  // Sent 2026-12-01 as "fruit scrap": workshop photographs, working titles (see CONTENT-TO-CONFIRM.md).
+  { slug: 'fruits-from-scrap-metal', process: 'metal', title: 'Fruits from scrap metal', discipline: 'sculpture', group: 'nature', medium: 'Scrap metal',
+    views: ['Grapes, in the workshop', 'Grapes, the whole bunch', 'Grapes, beside a person for scale', 'Star fruit, whole and sliced', 'A fruit, whole and cut in half', 'The cut half, closer', 'Pineapple'],
+    images: ['kiran/fruit-grapes', 'kiran/fruit-grapes-bunch', 'kiran/fruit-grapes-scale', 'kiran/fruit-star-fruit', 'kiran/fruit-halved', 'kiran/fruit-halved-close', 'kiran/fruit-pineapple'],
+    description: [
+      'Fruit at many times its natural size, welded in the workshop from scrap metal. A bunch of grapes nearly as long as a man is tall, every grape a shell of small steel rings, with wire tendrils and leaves of fine rod; a pineapple drawn in arcs of wire under a crown of leaves; a star fruit standing whole beside a star-shaped slice of itself; and a fruit cut open to show its inside, the cut face a sunburst of rods.',
+      'What was thrown away comes back as something to eat, at a size that makes it a landmark.',
+    ] },
+  // Kiran Adate's own highlight, with his own account (sent 2026-12-01): see CONTENT-TO-CONFIRM.md.
+  { slug: 'nine-sacred-rivers', title: 'Nine Sacred Rivers', discipline: 'sculpture', group: 'devotional', year: 2018, location: 'Prerna Sthal, Nagpur', featured: true,
+    views: ['Nine Sacred Rivers, at Prerna Sthal, Nagpur', 'Nine Sacred Rivers, another view, against the stone wall'], images: ['kiran/nine-sacred-rivers', 'kiran/nine-sacred-rivers-wall'],
+    description: [
+      'Nine women stand in a long pool, each on a lotus, each holding a matka, and from every pot a stream of water falls into the water below. They are the nine sacred rivers of India, given a human form: the rivers as the source of life, pouring out what they carry.',
+      'The figures are tall and still, their garments drawn in the fine horizontal lines that run through Kiran Adate’s figures, from Spectator to the Statue of Freedom of Press, so that the light moves down them the way water does. The work is a fountain as much as a sculpture: the falling water, and its sound, are part of it.',
+      'It was commissioned by Shri Vijay Darda for Prerna Sthal in Nagpur, the memorial garden he created in loving memory of his parents, and made in 2018.',
+    ],
+    quote: {
+      text: 'This is one of the most memorable projects of my artistic journey. I had the privilege of executing this sculpture, and it remains one of the most meaningful and memorable projects in my artistic career.',
+      by: 'Kiran Adate',
+    } },
+  { slug: 'statue-of-freedom-of-press', process: 'stone', code: 'IFA-SC-052', title: 'Statue of Freedom of Press', discipline: 'sculpture', group: 'figures', medium: 'Black marble, one monolithic block from Bhainslana, Rajasthan', dimensions: 'About 10 ft tall, nearly 9 tonnes', year: 2007, location: 'Lokmat Media printing press, Butibori, Nagpur', featured: true,
+    views: ['Statue of Freedom of Press, at night', 'Statue of Freedom of Press, detail', 'Statue of Freedom of Press, by day, with its plaque', 'At the unveiling: a memento of the statue is presented on stage'],
+    images: ['kiran/freedom-of-press-night', 'kiran/freedom-of-press-night-close', 'kiran/freedom-of-press-day', 'kiran/freedom-of-press-memento'],
     beforeAfter: { before: { id: 'kiran/freedom-of-press-team', label: 'Roughing out, 2006' }, after: { id: 'kiran/freedom-of-press-in-the-yard', label: 'Finished, 2007' } },
-    makingIntro: 'From the raw block in November 2006 to the statue at Butibori in April 2007. Dates are from the photographs taken along the way.',
+    makingIntro: 'Almost six months, from the block Kiran Adate chose himself at the mines in Bhainslana, Rajasthan, to the statue at Butibori in April 2007. Dates are from the photographs taken along the way.',
     making: [
-      { date: 'November 2006', label: 'The block', note: 'The block is split to size in the stone yard.', id: 'kiran/freedom-of-press-block' },
+      { date: 'November 2006', label: 'The block', note: 'The block of black marble, chosen at the mines in Bhainslana for its character and texture, is split to size in the stone yard.', id: 'kiran/freedom-of-press-block' },
       { date: 'November 2006', label: 'Roughing out', note: 'The block is cut down to the rough shape of the two figures.', id: 'kiran/freedom-of-press-team' },
       { date: 'December 2006', label: 'Carving', note: 'The forms are carved, in a cloud of stone dust.', id: 'kiran/freedom-of-press-dust' },
       { date: 'December 2006', label: 'The figures', note: 'The two figures, and the newspaper across their laps, take shape.', id: 'kiran/freedom-of-press-carving' },
       { date: 'March 2007', label: 'Finished', note: 'The finished statue in the stone yard, before it leaves for Nagpur.', id: 'kiran/freedom-of-press-in-the-yard' },
       { date: 'April 2007', label: 'Installed', note: 'Installed at Lokmat Media’s printing press in Butibori, Nagpur.' },
+      // The ceremony's date is not in the photographs (told 2026-12-01; see CONTENT-TO-CONFIRM.md).
+      { date: '', label: 'The unveiling', note: 'Garlanded with marigolds, the statue is unveiled at Butibori by Lokmat Media.', id: 'kiran/freedom-of-press-unveiling' },
     ],
+    // Kiran Adate's own text, word for word (sent 2026-12-01).
     description: [
-      'Two figures sit side by side, reading the newspaper that lies across their laps. The idea came from Vijay Darda, chairman of the Editorial Board of Lokmat Media; the statue stands at Lokmat Media’s printing press in Butibori, Nagpur.',
-      'Carved from a block of stone between November 2006 and March 2007, and installed in April 2007.',
+      "Created for Lokmat, Nagpur, the Statue of Freedom of Press is one of my most significant stone sculpture projects and my first major work in stone.",
+      "Carved from a single monolithic block of Black Marble sourced from Bhainslana village in Rajasthan, the sculpture stands approximately 10 feet tall and weighs nearly 9 tonnes.",
+      "The journey of creating this artwork took almost six months. I personally travelled to the stone mines at Bhainslana to select the perfect block, considering its natural character, texture and suitability for the sculpture. From selecting the raw stone to transforming it into the finished artwork, every stage was a deeply personal and challenging creative experience.",
+      "The concept celebrates the everyday relationship between people and the power of the press. It portrays a husband and wife sharing their morning newspaper, reading, discussing and engaging with the world around them. Through this simple yet meaningful moment, the sculpture captures how newspapers become an integral part of everyday life, shaping opinions, spreading awareness and connecting people with the world.",
+      "The Statue of Freedom of Press is more than a representation of a daily ritual; it is a tribute to freedom of expression, the power of information and the essential role of journalism in a democratic society.",
+      "Dedicated to the press and journalists across the world, this monumental artwork stands as a lasting tribute to the spirit of a free, informed and democratic society.",
     ] },
   // Kiran Adate's own stone works, from the client's photographs (titles are working titles: see CONTENT-TO-CONFIRM.md)
   { slug: 'expectant-couple', process: 'stone', title: 'Expectant couple', discipline: 'sculpture', group: 'figures', medium: 'Stone', year: 2007, views: ['Expectant couple', 'Expectant couple, in the stone yard', 'Expectant couple, from the side'], images: ['kiran/expectant-couple', 'kiran/expectant-couple-front', 'kiran/expectant-couple-side'] },
   { slug: 'standing-couple', process: 'stone', title: 'Standing couple', discipline: 'sculpture', group: 'figures', medium: 'Stone', year: 2012, views: ['Standing couple', 'Standing couple, in the stone yard'], images: ['kiran/standing-couple', 'kiran/standing-couple-in-the-yard'] },
-  { slug: 'reclining-couple', process: 'stone', title: 'Reclining couple', discipline: 'sculpture', group: 'figures', medium: 'Stone', year: 2012, views: ['Reclining couple', 'Reclining couple, from above'], images: ['kiran/reclining-couple', 'kiran/reclining-couple-above'] },
   { slug: 'two-torsos', process: 'stone', title: 'Two torsos', discipline: 'sculpture', group: 'figures', medium: 'Stone', year: 2012, images: ['kiran/two-torsos'] },
   { slug: 'stone-column', process: 'stone', title: 'Stone column', discipline: 'sculpture', group: 'abstract', medium: 'Stone', images: ['kiran/stone-column'] },
   { slug: 'standing-portrait-statue', code: 'IFA-SC-053', title: 'Standing portrait statue', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/62'] },
@@ -250,13 +289,7 @@ const RAW = [
   { slug: 'fountain-sculpture', code: 'IFA-SC-076', title: 'Fountain sculpture', discipline: 'sculpture', group: 'nature', images: ['gallery/sculptures/90'] },
 
   // MURALS & WALL FEATURES
-  // From the client's photographs (2026). Soaring Higher is named on its plaque; the others have working titles.
-  { slug: 'soaring-higher', process: 'steel', title: 'Soaring Higher', discipline: 'murals', group: 'murals', year: 2023, medium: 'Stainless steel, 1,733 handmade pieces', dimensions: '74 ft wall',
-    images: ['kiran/soaring-higher'],
-    description: [
-      'A kinetic wall installation for SBICAPS, made in 2023 by The Good Edge with Invent Fine Art. It is inspired by murmuration, when great flocks of birds make shifting, synchronised waves across the sky.',
-      'Across a 74-foot wall, 1,733 handmade stainless steel pieces stir with the slightest air current, as the birds turn into the “seeds of progress” of the SBICAPS emblem and back again, in the brand’s own colours.',
-    ] },
+  // From the client's photographs (2026), with working titles.
   { slug: 'flowing-wall-installation', process: 'relief', title: 'Flowing wall installation', discipline: 'murals', group: 'wall-features',
     views: ['Flowing wall installation', 'Flowing wall installation, in a bedroom', 'Flowing wall installation, closer'],
     images: ['kiran/flowing-wall', 'kiran/flowing-wall-room', 'kiran/flowing-wall-detail'] },
@@ -295,7 +328,6 @@ const RAW = [
   { slug: 'lit-leaf-wall-light', code: 'IFA-MU-027', title: 'Lit leaf wall light', discipline: 'murals', group: 'wall-features', images: ['gallery/wall_murals/30'] },
   { slug: 'tiled-art-panel-lobby', code: 'IFA-MU-028', title: 'Tiled art panel, lobby', discipline: 'murals', group: 'wall-features', images: ['gallery/wall_murals/31'] },
   { slug: 'carved-relief-wall', code: 'IFA-MU-029', title: 'Carved relief wall', discipline: 'murals', group: 'murals', images: ['gallery/wall_murals/32'], featured: true },
-  { slug: 'dancers-relief-lobby-wall', process: 'relief', code: 'IFA-MU-030', title: 'Dancers relief, lobby wall', discipline: 'murals', group: 'murals', images: ['gallery/wall_murals/33'], featured: true },
   { slug: 'carved-relief-wall-full-length', process: 'relief', code: 'IFA-MU-031', title: 'Carved relief wall, full length', discipline: 'murals', group: 'murals', images: ['gallery/wall_murals/34'] },
   { slug: 'illuminated-leaf-wall-lights', code: 'IFA-MU-032', title: 'Illuminated leaf wall lights', discipline: 'murals', group: 'wall-features', images: ['gallery/wall_murals/35'] },
 
@@ -350,7 +382,10 @@ const RAW = [
 // murals, without watermarks, date stamps, replicas or decor pieces. Add a slug here to show it.
 const PORTFOLIO = [
   // Sculpture: Kiran Adate's own works from his profile first, then the public works and stone pieces
+  'nine-sacred-rivers',
   'freedom',
+  'running-figure',
+  'fruits-from-scrap-metal',
   'beyond-boundaries',
   'extraction-of-negative-energy',
   'eternal-orbit',
@@ -368,14 +403,12 @@ const PORTFOLIO = [
   'column-of-mirrored-cubes',
   'twisted-form-on-a-terrace',
   'interlocking-rings',
-  'folded-steel-form',
   'tall-twisting-form',
   'steel-arch',
   'rings-of-steel-rod-in-a-garden',
   'pierced-steel-lanterns',
   'expectant-couple',
   'standing-couple',
-  'reclining-couple',
   'two-torsos',
   'stone-column',
   'twisted-ribbon-form',
@@ -388,7 +421,6 @@ const PORTFOLIO = [
   'embracing-couple',
   'figure-at-the-spinning-wheel',
   'reclining-ganesha',
-  'cellist',
   'figure-with-kites',
   'buddha-head',
   'leaping-figure',
@@ -401,11 +433,9 @@ const PORTFOLIO = [
   'abstract-ring-form',
   'tall-standing-figure',
   // Murals
-  'soaring-higher',
   'flowing-wall-installation',
   'lit-relief-in-a-lounge',
   'gold-and-black-relief-wall',
-  'dancers-relief-lobby-wall',
   'carved-relief-wall-full-length',
   'metal-leaf-wall-installation',
   'figurative-relief-panel',
@@ -435,14 +465,12 @@ const DESCRIBED = {
   'column-of-mirrored-cubes': 'A column of mirror-finished cubes, each turned a little from the one below, seems to tumble upwards in front of a glass office building. Sky, glass and street break up across its facets.',
   'twisted-form-on-a-terrace': 'Folded, pointed planes of polished steel twist upwards from a dark stone plinth on an open terrace.',
   'interlocking-rings': 'Two large rings of polished steel tube lean into one another. The photographs show the work in the workshop, before it left for its site.',
-  'folded-steel-form': 'Sharp, folded planes of steel rise from a white plinth, like leaves or blades caught in the wind.',
   'tall-twisting-form': 'A tall, slender form in stainless steel that turns on itself as it rises, so that its outline changes with every step around it.',
   'steel-arch': 'Two broad bands of steel lean together into an arch, on a planted bed beside the road: a simple form, sized to be read at the speed of traffic.',
   'rings-of-steel-rod-in-a-garden': 'Thin steel rods sweep up into large open rings across a garden lawn, drawing lines in the air.',
   'pierced-steel-lanterns': 'Faceted lanterns of pierced steel on a bed of dark pebbles. Lit from within, they throw patterns of light across the stones around them.',
   'expectant-couple': 'Two figures carved in stone: a woman expecting a child, held close by the man behind her. Ribbed and smooth surfaces set the two apart.',
   'standing-couple': 'A man and a woman stand side by side in stone, one surface ribbed, the other smooth, the two joined at the shoulder.',
-  'reclining-couple': 'Two figures lie together in stone, folded into one compact mass that never leaves the shape of the block. The photographs show the work in the stone yard.',
   'two-torsos': 'Two torsos carved in stone stand side by side: one rubbed smooth, one ribbed with fine lines, the same form told in two surfaces.',
   'stone-column': 'A tall column of pale stone, cut into stepped planes that read as an abstract standing figure.',
   'twisted-ribbon-form': 'Ribbons of dark and copper-coloured metal spiral around one another above a wooden base.',
@@ -455,7 +483,6 @@ const DESCRIBED = {
   'embracing-couple': 'Two figures in a close embrace, their surfaces cut in fine ribs, in a warm terracotta colour.',
   'figure-at-the-spinning-wheel': 'A seated figure spins thread at a wheel. The body is built of bands with open gaps between them, in a dark metallic finish.',
   'reclining-ganesha': 'Ganesha reclines at ease, one knee raised, in a polished reddish-brown finish.',
-  'cellist': 'A figure in dark metal plays the cello, on a wooden base.',
   'figure-with-kites': 'A slender figure in dark metal flies kites on long wires, from a free-form base.',
   'buddha-head': 'A large head of the Buddha, with curled hair and lowered eyes, in a bronze finish.',
   'leaping-figure': 'A slender metal figure leaps across a garden, arms and legs flung wide, held up on a single support.',
@@ -469,7 +496,6 @@ const DESCRIBED = {
   'flowing-wall-installation': 'Clusters of polished metal discs flow across a panelled bedroom wall, as if carried by water.',
   'lit-relief-in-a-lounge': 'A metal relief of sweeping curves and circles above a band of glowing glass, along the wall of a lounge.',
   'gold-and-black-relief-wall': 'A relief wall of gold and black panels with patterned, geometric detail, behind a long sofa.',
-  'dancers-relief-lobby-wall': 'Two dancing figures in white relief against a dark, textured wall, in a lobby.',
   'carved-relief-wall-full-length': 'A long wall carved in low relief with figures, plants and birds, in a warm sand colour.',
   'metal-leaf-wall-installation': 'Large metal leaves in silver and gold spread across a living-room wall.',
   'figurative-relief-panel': 'Relief panels in GRC with figures among trees and flowers, around the walls of a rooftop room.',

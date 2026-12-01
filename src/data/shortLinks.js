@@ -21,6 +21,10 @@ const ALIASES = {
   'freedom-of-press': 'statue-of-freedom-of-press',
   gandhi: 'gandhi-statue',
   saraswati: 'saraswati-with-veena',
+  'nine-rivers': 'nine-sacred-rivers',
+  'art-of-fluidity': 'ribbon-in-a-reception-lobby',
+  neco: 'ribbon-in-a-reception-lobby',
+  'prerna-sthal': 'nine-sacred-rivers',
 }
 
 // The site's own top-level pages: a short link may never take one of these names.

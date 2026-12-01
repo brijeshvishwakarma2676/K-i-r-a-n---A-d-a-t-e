@@ -49,9 +49,7 @@ facts come from the Lokmat Times clipping of 7 January 2015 (`english.jpg`, `eng
 | `07.JPG` | kiran/expectant-couple-side | Expectant couple page |
 | `DSC02065.jpg` | kiran/standing-couple | Standing couple: cover; Home: Selected works |
 | `DSC02064.JPG` | kiran/standing-couple-in-the-yard | Standing couple page |
-| `DSC02063.JPG` | kiran/reclining-couple | Reclining couple: cover; Home: Selected works |
-| `DSC02062.jpg` | kiran/reclining-couple-above | Reclining couple page |
-| `DSC02061.jpg` | kiran/two-torsos | Two torsos: cover; Sculpture (body of work): cover; Home: Bodies of work |
+| `DSC02061.jpg` | kiran/two-torsos | Two torsos: cover; Sculpture (body of work): cover |
 | `DSC02055.JPG` | kiran/carving-with-a-pointing-machine | Home: artist section; About |
 | `english.jpg` | kiran/press-lokmat-times-front | About › Press; Hawker page › In the press |
 | `english.jpg1.jpg` | kiran/press-lokmat-times-adate | About › Press; Hawker page › In the press |
@@ -139,9 +137,6 @@ These are on the site now. A `fix-` version replaces the original automatically 
 ### `DSC02064.JPG` → `fix-DSC02064.JPG`
 > Photograph of a stone sculpture of a couple standing on sand in an open-air stone yard. Remove the black power cable and the power tool on the sand and the stone block in the bottom-left corner; keep the sand, the hills and the garden behind. Neutral white balance, slight shadow lift. Do not change the sculpture.
 
-### `DSC02063.JPG` → `fix-DSC02063.JPG`
-> Top-down photograph of a white stone sculpture of a reclining couple lying on sand. Remove the sandal at the top right, the scraps of paper and loose stone chips around it, leaving clean, even sand. Even out the light, neutral white, keep the fine chisel texture of the stone. Do not change the sculpture.
-
 ---
 
 ## 4. Not used (and why)
@@ -226,7 +221,6 @@ From the folder (768×1024 or similar), with the work each belongs to:
 
 | Original | Work |
 |---|---|
-| `66C84A94-9619-4567-B057-91A3F3575E6F_1_105_c.jpeg` | Soaring Higher (home page). Its only photo is a close-up, and the mirror bird reflects the photographer's face: a photo of the whole wall is wanted |
 | `AB2395F5-FA54-490E-AF17-09903E569501.jpeg` | Lit relief in a lounge (home page) |
 | `7D1FB97C-3B86-44C9-93B3-E98B3483C31C_1_105_c.jpeg` | Pierced steel lanterns (home page) |
 | `C8B93FF1-9066-43BD-B8B5-F8C5D8791213_1_105_c.jpeg` | Sliced figures on a rock (home page) |
@@ -234,7 +228,6 @@ From the folder (768×1024 or similar), with the work each belongs to:
 | `D1ACAA60-…_1_105_c.jpeg`, `276EA6F8-…_1_105_c.jpeg`, `63470D65-…_1_105_c.jpeg` | Polished oval with an opening |
 | `62C3A6FC-D07D-47BF-A455-02D0EFB05A25_1_201_a.jpeg` | Column of mirrored cubes |
 | `1EE6134E-AE04-4FC8-BDDF-0FA7412264C0_1_105_c.jpeg` | Figure in flight |
-| `9D5BBE63-BD5C-4606-9CA0-D743257E3E26.jpeg`, `5A5BB8DB-…_1_105_c.jpeg` | Folded steel form |
 | `C123B869-…_1_105_c.jpeg`, `7F975FE0-…_1_105_c.jpeg`, `D3F29C00-…_1_105_c.jpeg` | Flowing wall installation |
 
 The full list of files and the work each is used for is in `scripts/client-images.json`.
@@ -251,6 +244,5 @@ The full list of files and the work each is used for is in `scripts/client-image
 | `781DFD1F-…`, `852FB3AF-…` (`_4_5005_c`) | Twisted steel helix at a building entrance | Originals or fixes; name |
 | `9ECE2953-9779-44C5-9DF1-9283745B3393.jpeg`, `F13019A7-…_1_105_c.jpeg` | Lion of machine parts (gold, and red) | Is it the lion already on the site, repainted, or another one? |
 | `3FEC3DC4-…`, `42F31E41-…`, `5EE0E9A3-…` (`_4_5005_c`) | Rings at night; wire string forms | Originals or fixes; names |
-| `0BE8E9D5-8BE5-4B6F-81F3-290A98BE6555.jpeg` | Plaque of Soaring Higher (used for its facts) | Nothing: kept as the source of the text |
 | `WhatsApp Image 2026-11-21 at 1.47.35 PM.jpeg`, `…1.47.48 PM.jpeg` | Portrait (full size, 3024×4032) | Confirm it is Kiran Adate and that it may be used; could replace the About portrait |
 | profile PDF page 1 (`client-sources/profile-pdf/kiran-adate-portrait.jpg`) | Kiran Adate's portrait from the profile | Could be used on About or in the portfolio PDF |

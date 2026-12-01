@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
-import Seo, { breadcrumbLd, ids } from '../components/Seo'
-import { site } from '../data/site'
+import Seo, { breadcrumbLd, exhibitionLd } from '../components/Seo'
 import ArtImage from '../components/ArtImage'
 import { ClipReveal, SplitText } from '../components/Motion'
 import Invitation from '../sections/Invitation'
@@ -10,21 +9,6 @@ import { useLang, useT } from '../i18n'
 import { useToday } from '../lib/useToday'
 
 const LABEL = { current: 'Now showing', upcoming: 'Upcoming' }
-
-// Each show as an event for search engines: what, when, where, and whose work.
-const exhibitionLd = (x) => ({
-  '@context': 'https://schema.org',
-  '@type': 'ExhibitionEvent',
-  name: x.title,
-  description: x.text || `${x.kind}, ${x.venue}, ${x.city}`,
-  startDate: x.start,
-  ...(x.end && { endDate: x.end }),
-  eventStatus: 'https://schema.org/EventScheduled',
-  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  location: { '@type': 'Place', name: x.venue, address: { '@type': 'PostalAddress', addressLocality: x.city, addressCountry: 'IN' } },
-  performer: { '@id': ids.person },
-  url: `${site.url}/exhibitions`,
-})
 
 export default function Exhibitions() {
   const t = useT()
@@ -80,6 +64,7 @@ export default function Exhibitions() {
               </p>
               <p className="mt-6 max-w-[40ch] text-ink-soft">{t(x.text)}</p>
               <ShownWorks x={x} />
+              <Link to={`/exhibitions/${x.slug}`} className="arrow-link mt-6 flex w-fit">{t('About the exhibition')}</Link>
             </div>
           </div>
         </section>
@@ -95,17 +80,20 @@ export default function Exhibitions() {
                 <li key={x.slug} className="grid grid-cols-12 gap-x-6 gap-y-5">
                   <div className="col-span-12 md:col-span-6">
                     <p className="caption">{t(x.kind)}</p>
-                    <h3 className="label-title mt-1 text-[clamp(1.7rem,1.3rem+1.2vw,2.4rem)] leading-tight">{t(x.title)}</h3>
+                    <h3 className="label-title mt-1 text-[clamp(1.7rem,1.3rem+1.2vw,2.4rem)] leading-tight">
+                      <Link to={`/exhibitions/${x.slug}`} className="hover:text-geru">{t(x.title)}</Link>
+                    </h3>
                     <p className="mt-2 text-[0.98rem]">
                       {t(x.venue)}, {t(x.city)}. <span className="text-ink-soft">{dateRange(x, lang)}</span>
                     </p>
                     <p className="mt-3 max-w-[48ch] text-[0.95rem] text-ink-soft">{t(x.text)}</p>
                     <ShownWorks x={x} />
+                    <Link to={`/exhibitions/${x.slug}`} className="arrow-link mt-6 flex w-fit text-[1.1rem]">{t('The opening day')}</Link>
                   </div>
                   {x.image && (
-                    <div className="col-span-8 sm:col-span-6 md:col-span-4 md:col-start-9">
+                    <Link to={`/exhibitions/${x.slug}`} className="col-span-8 block sm:col-span-6 md:col-span-4 md:col-start-9" aria-label={t('{title}: the opening day', { title: t(x.title) })}>
                       <ArtImage image={x.image} ratio="4/3" sizes="(min-width: 768px) 25vw, 66vw" />
-                    </div>
+                    </Link>
                   )}
                 </li>
               ))}

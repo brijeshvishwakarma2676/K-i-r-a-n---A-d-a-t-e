@@ -53,6 +53,16 @@
    "status": "fix"
   },
   {
+   "src": "/home/brijesh/Downloads/WhatsApp Image 2026-12-01 at 8.37.07 PM.jpeg",
+   "id": "kiran/freedom-of-press-unveiling",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/WhatsApp Image 2026-12-01 at 8.52.17 PM.jpeg",
+   "id": "kiran/freedom-of-press-memento",
+   "status": "ready"
+  },
+  {
    "src": "IMG_1090.jpg",
    "id": "kiran/hawker-front",
    "status": "ready"
@@ -138,16 +148,6 @@
    "status": "ready"
   },
   {
-   "src": "DSC02063.JPG",
-   "id": "kiran/reclining-couple",
-   "status": "ready"
-  },
-  {
-   "src": "DSC02062.jpg",
-   "id": "kiran/reclining-couple-above",
-   "status": "ready"
-  },
-  {
    "src": "DSC02061.jpg",
    "id": "kiran/two-torsos",
    "status": "ready"
@@ -162,6 +162,12 @@
    "id": "kiran/exhibition-2012",
    "status": "fix",
    "fix": "/home/brijesh/Documents/Kiran Adate/fix-DSC05062.png"
+  },
+  {
+   "src": "DSC05064.JPG",
+   "id": "kiran/exhibition-2012-couple",
+   "status": "fix",
+   "fix": "/home/brijesh/Downloads/Portraits and Sculpture in a Gallery.png"
   },
   {
    "src": "000 (1).JPG",
@@ -207,6 +213,66 @@
   {
    "src": "/home/brijesh/Documents/Kiran Adate/0C5913E2-76C6-4E21-9D1D-44887396FFB5_1_105_c.jpeg",
    "id": "kiran/freedom-gallery",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/WhatsApp Image 2026-12-01 at 8.10.11 PM.jpeg",
+   "id": "kiran/freedom-on-show",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/Serene Stone Goddess Fountain Garden.png",
+   "id": "kiran/nine-sacred-rivers",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/Four Stone Statues Fountain Garden.png",
+   "id": "kiran/nine-sacred-rivers-wall",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/WhatsApp Unknown 2026-12-01 at 9.33.25 PM/WhatsApp Image 2026-12-01 at 9.23.09 PM.jpeg",
+   "id": "kiran/running-figure",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/WhatsApp Unknown 2026-12-01 at 9.33.25 PM/WhatsApp Image 2026-12-01 at 9.23.10 PM.jpeg",
+   "id": "kiran/running-figure-front",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/fruit scrap/WhatsApp Image 2026-12-01 at 9.25.44 PM.jpeg",
+   "id": "kiran/fruit-grapes",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/fruit scrap/WhatsApp Image 2026-12-01 at 9.25.53 PM.jpeg",
+   "id": "kiran/fruit-grapes-bunch",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/fruit scrap/WhatsApp Image 2026-12-01 at 9.26.10 PM.jpeg",
+   "id": "kiran/fruit-grapes-scale",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/fruit scrap/WhatsApp Image 2026-12-01 at 9.26.17 PM.jpeg",
+   "id": "kiran/fruit-star-fruit",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/fruit scrap/WhatsApp Image 2026-12-01 at 9.26.35 PM.jpeg",
+   "id": "kiran/fruit-halved",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/fruit scrap/WhatsApp Image 2026-12-01 at 9.26.41 PM.jpeg",
+   "id": "kiran/fruit-halved-close",
+   "status": "ready"
+  },
+  {
+   "src": "/home/brijesh/Downloads/fruit scrap/WhatsApp Image 2026-12-01 at 9.26.47 PM.jpeg",
+   "id": "kiran/fruit-pineapple",
    "status": "ready"
   },
   {
@@ -295,12 +361,7 @@
    "status": "ready"
   },
   {
-   "src": "/home/brijesh/Documents/Kiran Adate/66C84A94-9619-4567-B057-91A3F3575E6F_1_105_c.jpeg",
-   "id": "kiran/soaring-higher",
-   "status": "ready"
-  },
-  {
-   "src": "/home/brijesh/Documents/Kiran Adate/FCB5C23B-05B1-4D44-B79D-90BFDAA85905_1_105_c.jpeg",
+   "src": "/home/brijesh/Downloads/WhatsApp Image 2026-12-01 at 10.28.14 PM.jpeg",
    "id": "kiran/lobby-ribbon",
    "status": "ready"
   },
@@ -412,16 +473,6 @@
   {
    "src": "/home/brijesh/Documents/Kiran Adate/1EE6134E-AE04-4FC8-BDDF-0FA7412264C0_1_105_c.jpeg",
    "id": "kiran/figure-in-flight",
-   "status": "ready"
-  },
-  {
-   "src": "/home/brijesh/Documents/Kiran Adate/9D5BBE63-BD5C-4606-9CA0-D743257E3E26.jpeg",
-   "id": "kiran/folded-form",
-   "status": "ready"
-  },
-  {
-   "src": "/home/brijesh/Documents/Kiran Adate/5A5BB8DB-4002-4216-9EE4-5C56F17EF1CD_1_105_c.jpeg",
-   "id": "kiran/folded-form-side",
    "status": "ready"
   },
   {

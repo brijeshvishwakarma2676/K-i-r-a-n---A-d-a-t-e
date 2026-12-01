@@ -1,9 +1,81 @@
-  # Content to confirm with Kiran Adate (Invent Fine Art)
+# Content to confirm with Kiran Adate (Invent Fine Art)
 
 All content on this site comes from the studio's old website (inventfineart.com, archived in
 `../Mine-site/VernoraTech Projects/inventfineart/old data`) and the catalogue prepared for
 site-v4 (`site-v4/app/data`, `site-v4/CONTENT-GAPS.md`). Nothing has been invented. These
 items still need the owner's confirmation or input before launch.
+
+## First, the most urgent (2026-12-01)
+
+- **The December event is this week.** The owner said Kiran Adate is one of 16 artists chosen for
+  an event on 3 to 6 December (Delhi or Gujarat). Send its name, venue and dates today and it goes
+  on the home page and the Exhibitions page as "Upcoming", with its own page.
+
+## Added 2026-11-27 to 2026-12-01
+
+- **The new portrait** on the home page (Kiran Adate seated, arms folded; cut out of the
+  photograph and shown half length): confirm it is Kiran Adate and may be used. The printable
+  portfolio and its PDF still use the earlier studio portrait (navy suit); change them too?
+- **His artist profile PDF** is offered for download on About and Contact beside the site's own
+  portfolio PDF (a lighter copy, 3.4 MB, text and look unchanged). Confirm it may be shared.
+- **"In stone"** on the home page shows Hugging, Spectator and Standing couple, with this text:
+  "Stone is where the work began. Figures carved by hand: in black marble, each from a single
+  block, and couples worked out of the stone with the marks of the tools left in the surface."
+  Confirm, or send his own sentence. The Works page has an "In stone" filter (8 works).
+- **How 18 works were made.** Every work page now has a making timeline. Where the technique is not
+  known, the page shows the studio's general way of working ("From drawing to work": drawing,
+  small model, made at full size in the workshop, finished by hand); confirm that holds for every
+  work. Then tell us how each was made (carved, cast, welded, fabricated…) so it gets its own
+  steps: Figure in flight, Twisted ribbon form, Leaning figure with a silver mane, Stylised
+  Ganesha, Runner around a column, Embracing couple, Figure at the spinning wheel, Reclining
+  Ganesha, Figure with kites, Buddha head, Leaping figure, Saraswati with veena, Sliced
+  figures on a rock, Columns of climbing figures, Wall of climbing figures, Abstract ring form,
+  Tall standing figure.
+- **Each exhibition now has its own page** telling the opening day (/exhibitions/vision-of-art).
+  Vision of Art's page is SAMPLE content for now (placeholder pictures, "Name to come", sample
+  text, kept out of search engines); only the dates, times, place and chief guest are from the
+  invitation. Wanted: photographs of the opening, the guests' names and roles, which works were
+  shown, notes from the visitors' book or press.
+- **A recent exhibition photograph** (`WhatsApp Image 2026-12-01 at 8.10.11 PM.jpeg`): Freedom,
+  Couple and Eternal Orbit in a gallery with four people. Which exhibition (name, venue, dates),
+  who are the four, and are the black-and-ribbed stone figure (left) and the grey sliced figures
+  his? It gets its own exhibition page once known.
+- **Nine Sacred Rivers** (Kiran Adate's highlight, 2026-12-01): its own page
+  (/works/sculpture/nine-sacred-rivers, short links /nine-rivers and /prerna-sthal), first among the
+  works and in "Selected works" on the home page, with his own account quoted. From him: Prerna
+  Sthal, Nagpur; nine sacred rivers of India, each figure with a matka; commissioned by Shri Vijay
+  Darda in memory of his parents; 2018. Still wanted: the title as he wants it written (the page uses
+  "Nine Sacred Rivers"), the material and size, how it was made (for its timeline), whether Prerna
+  Sthal is open to visitors (then it goes on the chart of public works), and the original
+  photograph: the copy received ("Serene Stone Goddess Fountain Garden.png") has been through an
+  enhancement tool, and the faces and surfaces of the figures look smoothed. More photographs (all
+  nine figures, close views, the making) would make it the strongest page on the site.
+- **Running figure** (2 photographs, 2026-12-01): a welded steel-mesh runner on a laterite circle,
+  now a work (/works/sculpture/running-figure), third among the works. Wanted: its real title, where
+  it stands, year, material and size, and for whom it was made.
+- **Fruits from scrap metal** (7 workshop photographs, folder "fruit scrap", 2026-12-01): one work
+  for now (/works/sculpture/fruits-from-scrap-metal) with grapes, a pineapple, a star fruit and a
+  fruit shown whole and cut in half. Which fruit is that one (apple? strawberry?), and what are the
+  rings (washers?) and the metal? Real title; one work or four separate works; where they stand
+  now, for whom, year and sizes. A photograph of them installed would be the best addition.
+- **The Art of Fluidity** (was "Ribbon in a reception lobby", 2026-12-01): Kiran Adate's text is on its
+  page word for word, except the company's name: he wrote "NICO", the logo in the lobby photograph
+  reads NECO, and the page says NECO. Confirm. Also: the year, the size, and that NECO and Ar. Ritwik
+  Ranjan Pathare may be named. The page keeps its old address; /art-of-fluidity and /neco lead to it.
+- **Statue of Freedom of Press** is the confirmed title (2026-12-01); his text now uses it too.
+- **The unveiling of the Statue of Freedom of Press** (two photographs, 2026-12-01): the garlanded
+  statue at Butibori is the last step of its making timeline ("The unveiling"), and the stage
+  photograph (a memento of the statue presented, under the Lokmat Media banner) is among its views.
+  Wanted: the date of the ceremony, who unveiled it (the banner is cut off), and the names of the
+  people on stage, so the captions can name them.
+- **The press clippings** can now be zoomed, but the originals are only about 860 px wide, so the
+  small print stays soft. Larger scans or photos of those newspaper pages would make them readable.
+- **Material and light** (/material): the ambient clips are AI-generated and say so in a note on
+  the page. Confirm the note's wording.
+- **Enquiry form**: it opens an email to the studio for now. To receive enquiries directly, choose
+  a form service (Web3Forms or Formspree, free) and the address they should go to.
+- **Short links** for cards and print work already: /hawker, /freedom, /gandhi, /saraswati, every
+  work's own name, and the catalogue codes (e.g. /IFA-SC-041). Ask if other names are wanted.
 
 ## The profile's wording, used word for word (added 2026-11-24)
 
@@ -25,12 +97,9 @@ texts, sizes and materials. Only these slips were corrected; please confirm:
   sizes, materials and texts: Freedom, Beyond Boundaries, Extraction of Negative Energy, Eternal
   Orbit, Kinetic Equilibrium, Hugging, Spectator, Couple. Since 2026-11-24 the texts are his,
   word for word (see above). Please give a year and a place for each if they can be shown.
-- **Soaring Higher** (murals): facts from its plaque: SBICAPS, 2023, The Good Edge with Invent Fine
-  Art, 74-foot wall, 1,733 stainless steel pieces. Confirm the credit wording and that SBICAPS may
-  be named.
 - **Working titles** for installations from the folder (describing what the photos show, no
   places named): Figure in flight; Polished oval with an opening; Ribbon in a reception lobby;
-  Column of mirrored cubes; Twisted form on a terrace; Interlocking rings; Folded steel form; Tall
+  Column of mirrored cubes; Twisted form on a terrace; Interlocking rings; Tall
   twisting form; Steel arch; Rings of steel rod in a garden; Pierced steel lanterns; Flowing wall
   installation; Lit relief in a lounge; Gold and black relief wall. Replace with the real names,
   and add material, year and client where they may be published.
@@ -53,8 +122,8 @@ texts, sizes and materials. Only these slips were corrected; please confirm:
     more): `DESCRIBED` in `src/data/projects.js`. Kiran's own text replaces them.
   - **Technique** (carved stone, welded metal, fabricated stainless steel, modelled and cast,
     relief) is set only where it is certain (Kiran's own facts, or unmistakable in the photos):
-    40 works. The other 18 (e.g. Runner around a column, Embracing couple, Saraswati, Cellist)
-    show no technique or making section until the studio says how they were made.
+    40 works. The other 18 show no technique and, since 2026-11-28, the studio's general
+    "From drawing to work" steps (see the top of this list).
   - **"How it is made"** lists the technique's steps as text and shows only the work's own photo:
     a page never shows another work's photographs (the build stops if one does). Best of all is
     each work's own dated story with process photos, like the Statue of Freedom of Press: ask for
@@ -108,13 +177,14 @@ coverage. See `CLIENT-IMAGES.md` for every file, what is used where, and the fix
   country's first sculpture of a hawker; the quote on the home page. Confirm these read correctly.
 - **Dates** for the Statue (carved Nov 2006 to Mar 2007, installed Apr 2007) and the Hawker (made
   2007, on site Jan 2008) come from the camera dates of the photographs.
-- **Working titles** for four stone pieces: "Expectant couple" (2007), "Standing couple",
-  "Reclining couple" and "Two torsos" (2012). Ask for their real titles, sizes and where they are.
+- **Working titles** for three stone pieces: "Expectant couple" (2007), "Standing couple"
+  and "Two torsos" (2012). Ask for their real titles, sizes and where they are.
 - **Materials**: the Statue is given as "Stone"; the Hawker has no material yet (it looks like
   welded steel wire). Ask for both.
 - **People**: `01102007542-002.jpg` is a black-and-white portrait of a man (2007). If it is Kiran
   Adate, it would suit the About page. The 2012 exhibition photos (`DSC05062.JPG`) need the
   exhibition's name and venue, and permission for the people shown.
+  - 2012 exhibition photo (`DSC05062.JPG`, camera date 21 April 2012): now on its own page, /exhibitions/jehangir-art-gallery-2012 (2026-12-01): a solo exhibition at the Jehangir Art Gallery, around April 2012, with Dr. Vijaypat Singhania, former Chairman of the Raymond Group (both told by Brijesh). Still to confirm: the exhibition's title (the page uses "Jehangir Art Gallery, 2012" for now) and dates, whether the man on the left is Kiran Adate, which hall, and the sculpture's title. The page stays out of search engines until then. A second frame of the same evening (`DSC05064.JPG`, 9:31 pm; the enhanced copy "Portraits and Sculpture in a Gallery.png") is under "Moments": the same two men beside another stone sculpture, two figures in an embrace (a grey figure and a ribbed one). Which work is it? Both photographs on this page are enhanced copies (rotated, colour-corrected, enlarged): check the faces read true.
 
 ## The portfolio (changed 2026-11-06)
 
@@ -144,8 +214,8 @@ The site is presented under Kiran Adate's name, with Invent Fine Art as the stud
   and add it to `src/data/exhibitions.js`; the home page will then announce it.
 - **Biography**: training, how long Kiran Adate has worked as a sculptor, and a short statement in
   the artist's own words. The statement now on the site is the studio's.
-- **Portrait**: the home page now opens with Kiran Adate's studio portrait (navy suit), cut out of its
-  white background. The artist section and the About page still use the workshop photo; a photo of
+- **Portrait**: since 2026-12-01 the home page opens with the new seated photograph (see the top of
+  this list); the printable portfolio still uses the studio portrait (navy suit). The artist section and the About page still use the workshop photo; a photo of
   Kiran Adate at work would suit those best.
 - **Domain and email**: kiranadate.com or kiranadate.in was discussed. `site.url` still points to
   inventfineart.com, and the contact email is still the studio's.
@@ -178,9 +248,13 @@ The site is presented under Kiran Adate's name, with Invent Fine Art as the stud
 
 ## Exhibitions (`src/data/exhibitions.js`)
 
-- Only one exhibition is known: **Vision of Art**, the group show of paintings and sculpture at
-  Jehangir Art Gallery, Mumbai, 17 to 23 May 2016, from the poster on the old site. Ask which works
-  were shown, and for any other exhibitions, art camps or fairs.
+- Only one exhibition is on the site: **Vision of Art**, the group show of paintings and sculpture at
+  Jehangir Art Gallery, Mumbai, 17 to 23 May 2016, from the poster on the old site. Its own page
+  holds sample content until the opening's photographs and guests arrive (see the top of this
+  list). The April 2012 solo exhibition at the Jehangir Art Gallery now has its own page too (title and
+  dates to confirm, below, "People"). Still waiting for its name and venue: the recent show with
+  Freedom and Eternal Orbit. Ask for any other exhibitions, art camps or
+  fairs.
 
 ## Text
 

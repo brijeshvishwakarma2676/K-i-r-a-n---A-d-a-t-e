@@ -178,3 +178,30 @@ export function collectionLd({ name, description, path, works }) {
     },
   }
 }
+
+// An exhibition as an event for search engines: what, when, where, and whose work.
+export const exhibitionLd = (x) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ExhibitionEvent',
+  name: x.title,
+  description: x.text || `${x.kind}, ${x.venue}, ${x.city}`,
+  startDate: x.opening?.time ? `${x.start}T${to24(x.opening.time)}+05:30` : x.start,
+  ...(x.end && { endDate: x.end }),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: x.venue,
+    address: { '@type': 'PostalAddress', ...(x.address && { streetAddress: x.address }), addressLocality: x.city, addressCountry: 'IN' },
+  },
+  performer: { '@id': ids.person },
+  url: `${site.url}/exhibitions/${x.slug}`,
+})
+
+// "4:00 pm" -> "16:00"
+function to24(time) {
+  const m = /(\d+):(\d+)\s*(am|pm)/i.exec(time)
+  if (!m) return '00:00'
+  const h = (Number(m[1]) % 12) + (m[3].toLowerCase() === 'pm' ? 12 : 0)
+  return `${String(h).padStart(2, '0')}:${m[2]}`
+}

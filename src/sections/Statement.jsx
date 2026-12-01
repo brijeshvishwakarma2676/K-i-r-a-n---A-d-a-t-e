@@ -23,7 +23,7 @@ export default function Statement() {
             <ScrollWords key={t(artist.quote.text)} text={artist.quote.text} />
           </blockquote>
           <Reveal as="figcaption" className="mt-10 flex flex-wrap items-baseline justify-between gap-6">
-            <span className="caption">{t('{name}, on the Sculpture of Hawker. {source}', { name: site.name, source: artist.quote.source })}</span>
+            <span className="caption">{t('{name}, on the {work}', { name: site.name, work: t(artist.quote.work) })}</span>
             <Link to="/about" className="text-link text-[0.95rem]">{t('About {name}', { name: site.name })}</Link>
           </Reveal>
         </figure>

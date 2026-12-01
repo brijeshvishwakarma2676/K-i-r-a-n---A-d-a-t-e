@@ -3,6 +3,7 @@ import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'r
 import { routes } from './routes'
 import { HeadContext } from './components/Seo'
 import { projects, workPath } from './data/projects'
+import { exhibitions } from './data/exhibitions'
 import { disciplines } from './data/disciplines'
 export { shortLinks } from './data/shortLinks'
 
@@ -32,6 +33,7 @@ export const paths = [
   ...disciplines.map((d) => `/works/${d.slug}`),
   ...projects.map(workPath),
   '/exhibitions',
+  ...exhibitions.map((x) => `/exhibitions/${x.slug}`),
   '/material',
   '/about',
   '/contact',

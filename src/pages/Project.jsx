@@ -162,13 +162,20 @@ export default function Project() {
             </div>
           ) : null}
 
+          {p.quote && (
+            <figure className="mt-10 border-l-2 border-geru pl-6">
+              <blockquote className="display text-[clamp(1.35rem,1.1rem+0.8vw,1.8rem)] italic leading-[1.3]">“{t(p.quote.text)}”</blockquote>
+              <figcaption className="caption mt-3">{t(p.quote.by)}</figcaption>
+            </figure>
+          )}
+
           {shownIn.length > 0 && (
             <div className="mt-8">
               <h2 className="caption">{t('Exhibited')}</h2>
               <ul className="mt-2 text-[0.95rem]">
                 {shownIn.map((x) => (
                   <li key={x.slug} className="border-b border-stone py-2">
-                    <Link to="/exhibitions" className="hover:text-geru">
+                    <Link to={`/exhibitions/${x.slug}`} className="hover:text-geru">
                       <span className="label-title text-[1.14em]">{t(x.title)}</span>, {t(x.venue)}, {t(x.city)}, {yearOf(x)}
                     </Link>
                   </li>

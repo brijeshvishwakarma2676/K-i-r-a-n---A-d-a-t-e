@@ -25,6 +25,7 @@ export const routes = [
       { path: 'works/:slug', lazy: page(() => import('./pages/Discipline')) },
       { path: 'works/:slug/:work', lazy: page(() => import('./pages/Project')) },
       { path: 'exhibitions', lazy: page(() => import('./pages/Exhibitions')) },
+      { path: 'exhibitions/:slug', lazy: page(() => import('./pages/Exhibition')) },
       { path: 'material', lazy: page(() => import('./pages/Material')) },
       { path: 'about', lazy: page(() => import('./pages/About')) },
       { path: 'contact', lazy: page(() => import('./pages/Contact')) },

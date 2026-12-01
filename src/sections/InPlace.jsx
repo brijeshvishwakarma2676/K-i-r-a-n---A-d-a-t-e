@@ -15,7 +15,6 @@ import { useT } from '../i18n'
 const sited = [
   ['ribbon-in-a-reception-lobby', 0],
   ['runner-around-a-column', 0],
-  ['dancers-relief-lobby-wall', 0],
   ['columns-of-climbing-figures', 0],
   ['carved-relief-wall-full-length', 0],
   ['polished-oval-with-an-opening', 0],

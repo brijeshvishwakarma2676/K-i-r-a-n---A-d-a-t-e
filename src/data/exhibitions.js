@@ -9,9 +9,63 @@
   kind     - 'Solo exhibition' | 'Group exhibition' | 'Sculpture camp' | 'Residency' | 'Art fair'
   works    - slugs from projects.js that were shown (none recorded yet)
   image    - a poster or installation view
+
+  Each exhibition has its own page (/exhibitions/<slug>) telling the story of the opening, like the
+  coverage of an occasion. Optional, as far as they are known:
+  opening  - { date, time } of the opening or inauguration
+  hours    - opening hours while the show runs
+  address  - the venue's street address; `map` a directions link
+  show     - what was shown ('Paintings and sculpture')
+  guests   - [{ name, role, chief?, sample? }]: the chief guest (chief: true) first
+  story    - the day itself:
+               intro    a paragraph
+               day      [{ time?, label, note, image?, sample? }], in order, shown as a timeline
+               moments  [{ image, caption }], the photographs of the day
+               words    [{ text, by }], from the visitors' book or the press
+  approx   - true when only the month is known: dates read "April 2012"
+  imageCaption - the caption under the header picture (else "The invitation")
+  sampleNote   - what the note above the story says is still sample or unconfirmed
+  sample   - true while any of it is SAMPLE content (placeholder pictures, made-up wording, "name
+             to come"), waiting for the studio's photographs and names. The page then says so
+             above the story, marks each sample part, and is kept out of search engines (noindex,
+             not in the sitemap). Replace the sample parts and remove `sample` when the real
+             material arrives; a part marked `sample: true` on its own is sample even then.
 */
 
+// A placeholder picture (ArtImage draws it, labelled "Placeholder image") until the photograph exists.
+const placeholder = (alt, kind, material, seed, variant, ratio = '3/2') => ({ alt, ratio, plate: { kind, material, seed, variant } })
+
 export const exhibitions = [
+  {
+    // A solo exhibition at the Jehangir Art Gallery, around April 2012 (told by Brijesh, 1 Dec 2026);
+    // the photograph is dated 21 April 2012 by the camera. Title and exact dates to come.
+    slug: 'jehangir-art-gallery-2012',
+    title: 'Jehangir Art Gallery, 2012',
+    kind: 'Solo exhibition',
+    venue: 'Jehangir Art Gallery',
+    city: 'Mumbai',
+    start: '2012-04-21',
+    end: '2012-04-21',
+    approx: true,
+    address: '161 M.G. Road, Kala Ghoda, Mumbai 400 023',
+    map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
+    show: 'Sculpture',
+    text: 'A solo exhibition of Kiran Adate’s sculpture at the Jehangir Art Gallery, Mumbai, in April 2012.',
+    works: [],
+    image: { id: 'kiran/exhibition-2012', position: '50% 28%', alt: 'Dr. Vijaypat Singhania beside a stone sculpture by Kiran Adate at the Jehangir Art Gallery, April 2012' },
+    imageCaption: 'Dr. Vijaypat Singhania, former Chairman of the Raymond Group, beside a stone sculpture by Kiran Adate at the exhibition, 21 April 2012.',
+    guests: [{ name: 'Dr. Vijaypat Singhania', role: 'Former Chairman of the Raymond Group' }],
+    story: {
+      moments: [
+        {
+          image: { id: 'kiran/exhibition-2012-couple', alt: 'Dr. Vijaypat Singhania beside a stone sculpture of two figures in an embrace by Kiran Adate, April 2012' },
+          caption: 'Dr. Vijaypat Singhania with a second stone sculpture by Kiran Adate: two figures in an embrace, 21 April 2012.',
+        },
+      ],
+    },
+    sample: true,
+    sampleNote: 'The exhibition’s title and exact dates are still to be confirmed; the photograph is dated 21 April 2012.',
+  },
   {
     slug: 'vision-of-art',
     title: 'Vision of Art',
@@ -23,6 +77,43 @@ export const exhibitions = [
     text: 'A group show of paintings and sculpture, opened on 17 May 2016 by the chief guest, Devendra Darda, Managing Director of Lokmat.',
     works: [],
     image: { id: 'gallery/other_products/10', alt: 'Poster for Vision of Art, a paintings and sculpture group show at Jehangir Art Gallery, Mumbai, 17 to 23 May 2016', fit: 'contain' },
+    // From the poster: the opening, the chief guest, the hours and the address.
+    opening: { date: '2016-05-17', time: '4:00 pm' },
+    hours: '11:00 am to 7:00 pm',
+    address: '161 M.G. Road, Kala Ghoda, Mumbai 400 023',
+    map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
+    show: 'Paintings and sculpture',
+    // SAMPLE CONTENT below (marked `sample`), until the studio sends the photographs of the day and
+    // the names of the guests. Only the chief guest, the dates, times and place are from the poster.
+    sample: true,
+    guests: [
+      { name: 'Devendra Darda', role: 'Chief guest, Managing Director of Lokmat', chief: true },
+      { name: 'Name to come', role: 'Guest of honour', sample: true },
+      { name: 'Name to come', role: 'Participating artist', sample: true },
+      { name: 'Name to come', role: 'Participating artist', sample: true },
+    ],
+    story: {
+      intro: 'At four in the afternoon of 17 May 2016 the Auditorium Hall of the Jehangir Art Gallery opened on Vision of Art, a group show of paintings and sculpture. Kiran Adate’s sculpture stood among the paintings, and the hall filled with artists, collectors, family and friends for the inauguration.',
+      day: [
+        { time: '4:00 pm', label: 'The doors open', note: 'Guests arrive at the Auditorium Hall, where the works have been hung and placed the day before.', image: placeholder('Guests arriving at the Auditorium Hall', 'studio', 'stone', 11), sample: true },
+        { label: 'The inauguration', note: 'The chief guest, Devendra Darda, Managing Director of Lokmat, lights the lamp and declares the exhibition open.', image: placeholder('The chief guest lighting the lamp', 'portrait', 'bronze', 12), sample: true },
+        { label: 'Through the hall', note: 'The chief guest walks through the show with the artists, stopping at each work; Kiran Adate speaks about his sculpture and how it was made.', image: placeholder('The chief guest with Kiran Adate at his sculpture', 'sculpture', 'bronze', 13), sample: true },
+        { label: 'The evening', note: 'Conversations, photographs and the first notes in the visitors’ book, until the gallery closes.', image: placeholder('Guests talking in the hall in the evening', 'studio', 'steel', 14), sample: true },
+        { label: 'The week', note: 'The exhibition stays open every day until 23 May, from 11:00 am to 7:00 pm.' },
+      ],
+      moments: [
+        { image: placeholder('The lamp, lit', 'texture', 'bronze', 21, 'bronze'), caption: 'The lamp, lit for the inauguration' },
+        { image: placeholder('Kiran Adate with the chief guest', 'portrait', 'stone', 22), caption: 'Kiran Adate with the chief guest' },
+        { image: placeholder('A sculpture under the gallery lights', 'sculpture', 'steel', 23), caption: 'A sculpture under the gallery lights' },
+        { image: placeholder('Guests in the Auditorium Hall', 'studio', 'stone', 24), caption: 'Guests in the Auditorium Hall' },
+        { image: placeholder('The artists together', 'portrait', 'bronze', 25), caption: 'The artists of the show together' },
+        { image: placeholder('The visitors’ book', 'texture', 'stone', 26, 'stone'), caption: 'The visitors’ book' },
+      ],
+      words: [
+        { text: 'A show where the sculpture holds its own among the paintings.', by: 'From the visitors’ book' },
+        { text: 'The sculpture stays with you after you leave the hall.', by: 'From the visitors’ book' },
+      ],
+    },
   },
 ]
 
@@ -53,6 +144,7 @@ function fmt(iso, opts, lang = 'en') {
 
 // "17 to 23 May 2016", "16 October to 20 December 2026", or with both years across a new year
 export function dateRange(x, lang = 'en') {
+  if (x.approx) return fmt(x.start, { month: 'long', year: 'numeric' }, lang)
   const [ys, ms] = [x.start.slice(0, 4), x.start.slice(5, 7)]
   const [ye, me] = [x.end.slice(0, 4), x.end.slice(5, 7)]
   const to = TO[lang] || TO.en
@@ -61,6 +153,9 @@ export function dateRange(x, lang = 'en') {
   if (ms !== me) return `${fmt(x.start, { day: 'numeric', month: 'long' }, lang)}${to}${b}`
   return `${fmt(x.start, { day: 'numeric' }, lang)}${to}${b}`
 }
+
+// One day: "17 May 2016"
+export const dateOf = (iso, lang = 'en') => fmt(iso, { day: 'numeric', month: 'long', year: 'numeric' }, lang)
 
 export const yearOf = (x) => Number(x.start.slice(0, 4))
 

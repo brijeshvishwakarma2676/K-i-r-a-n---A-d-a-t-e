@@ -15,7 +15,7 @@ export default function Monument({ slug = 'statue-of-freedom-of-press', view = 2
   const image = { ...([p.cover, ...p.gallery][view] || p.cover), position }
   const d = disciplineBySlug[p.discipline]
   return (
-    <section aria-labelledby="monument-title" className="pb-28 md:pb-40">
+    <section aria-labelledby="monument-title" className="pt-28 md:pt-40">
       <ClipReveal className="mx-auto max-w-[76rem] md:px-[var(--gutter)]">
         <Parallax amount={1.5} className={aspect}>
           <ArtImage image={image} fill sizes="(min-width: 76rem) 76rem, 100vw" />
@@ -29,7 +29,7 @@ export default function Monument({ slug = 'statue-of-freedom-of-press', view = 2
           </p>
         </div>
         <Reveal as="p" delay={0.15} className="col-span-12 max-w-[46ch] text-[0.98rem] md:col-span-4 md:col-start-8">
-          {t(text || 'Two figures reading the newspaper, carved in stone in 2006–07. The statue stands at Lokmat Media’s printing press in Butibori, Nagpur; its page follows it from the raw block to the finished work.')}
+          {t(text || 'A husband and wife sharing their morning newspaper, carved from a single block of black marble from Bhainslana, Rajasthan: about 10 feet tall and nearly 9 tonnes. A tribute to the free press, at Lokmat Media’s printing press in Butibori, Nagpur.')}
         </Reveal>
         <div className="col-span-12 md:col-span-1 md:col-start-12 md:justify-self-end">
           <Link to={workPath(p)} className="text-link whitespace-nowrap text-[0.95rem]">

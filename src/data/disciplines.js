@@ -65,7 +65,7 @@ export const allDisciplines = [
       { slug: 'wall-features', name: 'Wall features' },
     ],
     cover: pic('gallery/wall_murals/34', 'Carved relief wall, full length, by Kiran Adate'),
-    context: pic('gallery/wall_murals/33', 'Dancers relief on a lobby wall, by Kiran Adate'),
+    context: pic('gallery/wall_murals/9', 'Metal leaf wall installation, by Kiran Adate'),
   },
   {
     slug: 'planters',

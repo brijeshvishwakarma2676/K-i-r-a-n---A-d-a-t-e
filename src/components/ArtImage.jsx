@@ -12,7 +12,7 @@ import { images } from '../data/images'
   when the page starts is marked data-wait (hidden, see global.css) and fades in when it arrives;
   that is done on the element itself, so no image re-renders the page.
 
-  `ratio` is "w/h", or "natural" for the photo's own proportions. Pass `fill` to stretch into
+  `ratio` is "w/h", or "natural" for the photo's own proportions (a placeholder's `image.ratio`). Pass `fill` to stretch into
   a positioned parent instead. `image.position` sets object-position; `image.fit: 'contain'`
   shows the whole photo (for posters and documents).
 */
@@ -49,7 +49,7 @@ export default function ArtImage({
   const ref = useRef(null)
   const meta = photo(image)
   const natural = ratio === 'natural' && meta
-  const [w, h] = natural ? [meta.w, meta.h] : String(ratio === 'natural' ? '4/5' : ratio).split('/').map(Number)
+  const [w, h] = natural ? [meta.w, meta.h] : String(ratio === 'natural' ? image.ratio || '4/5' : ratio).split('/').map(Number)
   const [measured, setMeasured] = useState(null)
   const isPlate = image && !meta && !image.src
   const img = useRef(null)
@@ -106,7 +106,7 @@ export default function ArtImage({
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}
           decoding="async"
-          className={`art-img absolute inset-0 h-full w-full transition-[opacity,scale] duration-[1.1s] ease-gallery ${image.fit === 'contain' ? 'object-contain' : 'object-cover'}`}
+          className={`art-img absolute inset-0 h-full w-full transition-[opacity,scale] duration-[0.5s] ease-gallery ${image.fit === 'contain' ? 'object-contain' : 'object-cover'}`}
           style={image.position ? { objectPosition: image.position } : undefined}
         />
         </picture>

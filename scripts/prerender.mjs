@@ -75,7 +75,8 @@ for (const p of paths) {
   fs.writeFileSync(file, page(html, head))
   // A work's photographs go into the sitemap with its page, for image search.
   const artwork = ld.find((x) => x['@type'] === 'VisualArtwork')
-  urls.push({ loc: head.url, images: artwork ? [].concat(artwork.image || []) : [] })
+  // Pages kept out of search engines (sample content) are left out of the sitemap too.
+  if (!head.noindex) urls.push({ loc: head.url, images: artwork ? [].concat(artwork.image || []) : [] })
 }
 
 // The not-found page, for the host to serve on unknown addresses.
@@ -125,4 +126,4 @@ fs.writeFileSync(
 )
 
 fs.rmSync(server, { recursive: true, force: true })
-console.log(`Pre-rendered ${urls.length} pages, 404.html, sitemap.xml, ${Object.keys(shortLinks).length} short links, and sw.js (${code.length} files)`)
+console.log(`Pre-rendered ${paths.length} pages (${urls.length} in sitemap.xml), 404.html, ${Object.keys(shortLinks).length} short links, and sw.js (${code.length} files)`)
