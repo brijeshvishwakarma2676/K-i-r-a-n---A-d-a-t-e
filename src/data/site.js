@@ -19,7 +19,7 @@ export const site = {
   studioRole: 'Studio of sculptors, painters and designers',
   tagline: 'Contemporary sculptor. Stone, bronze, stainless steel.', // from the profile's title page (portfolio cover)
   // The home page's opening line (asked for 2026-12-01, in place of the tagline and the workshop line).
-  heroLine: 'Founder, Invent Fine Art', // beside the portrait in the opening (2026-12-02: a label, not a sentence)
+  heroLine: 'Founder of Invent Fine Art', // beside the portrait in the opening; Kiran Adate: no comma after Founder (2026-12-02)
   heroRole: 'Contemporary sculptor', // the small line over the name in the opening (also About and the home intro)
   basedIn: 'Mumbai',
   since: 2008, // the studio's founding year. CONFIRM: the old home page says 2008, the old about page 2009

@@ -30,9 +30,9 @@ const studioImages = {"materials/steel":{"w":320,"h":320,"color":"#8a8f93","file
   "gallery/sculptures/45":{"w":1552,"h":2592,"color":"#f8f8f8","files":{"480":"/img/gallery/sculptures/45-480.0b564faf.webp","960":"/img/gallery/sculptures/45-960.0b564faf.webp","1552":"/img/gallery/sculptures/45-1552.0b564faf.webp"}},
   "gallery/sculptures/54":{"w":1704,"h":2272,"color":"#887878","files":{"480":"/img/gallery/sculptures/54-480.a8f14e62.webp","960":"/img/gallery/sculptures/54-960.a8f14e62.webp","1600":"/img/gallery/sculptures/54-1600.a8f14e62.webp"}},
   "gallery/sculptures/56":{"w":3247,"h":3872,"color":"#c8a898","files":{"480":"/img/gallery/sculptures/56-480.f4b41e50.webp","960":"/img/gallery/sculptures/56-960.f4b41e50.webp","1600":"/img/gallery/sculptures/56-1600.f4b41e50.webp"}},
-  "gallery/sculptures/57":{"w":4160,"h":3120,"color":"#081818","files":{"480":"/img/gallery/sculptures/57-480.f29a4d24.webp","960":"/img/gallery/sculptures/57-960.f29a4d24.webp","1600":"/img/gallery/sculptures/57-1600.f29a4d24.webp"}},
-  "gallery/sculptures/58":{"w":3120,"h":4160,"color":"#080808","files":{"480":"/img/gallery/sculptures/58-480.06a252fa.webp","960":"/img/gallery/sculptures/58-960.06a252fa.webp","1600":"/img/gallery/sculptures/58-1600.06a252fa.webp"}},
-  "gallery/sculptures/59":{"w":3120,"h":4160,"color":"#c8b8a8","files":{"480":"/img/gallery/sculptures/59-480.e781c526.webp","960":"/img/gallery/sculptures/59-960.e781c526.webp","1600":"/img/gallery/sculptures/59-1600.e781c526.webp"}},
+  
+  
+  
   "gallery/sculptures/65":{"w":1280,"h":960,"color":"#282818","files":{"480":"/img/gallery/sculptures/65-480.fd840498.webp","960":"/img/gallery/sculptures/65-960.fd840498.webp","1200":"/img/gallery/sculptures/65-1200.fd840498.webp"}},
   "gallery/sculptures/75":{"w":1200,"h":1600,"color":"#584838","files":{"480":"/img/gallery/sculptures/75-480.d205455f.webp","960":"/img/gallery/sculptures/75-960.d205455f.webp","1200":"/img/gallery/sculptures/75-1200.d205455f.webp"}},
   "gallery/sculptures/77":{"w":853,"h":1280,"color":"#e8c888","files":{"480":"/img/gallery/sculptures/77-480.ba18f491.webp","853":"/img/gallery/sculptures/77-853.ba18f491.webp"}},

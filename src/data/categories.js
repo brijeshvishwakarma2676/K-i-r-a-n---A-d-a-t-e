@@ -62,12 +62,10 @@ const CATEGORY_OF = {
   'stone-column': 'stone',
   'stylised-ganesha': 'stone', // pale stone on a marble plinth (description and photograph)
   'nine-sacred-rivers': 'stone', // confirmed by the studio (2026-12-02)
-  // Placed in stone by the studio (2026-12-02)
-  couple: 'stone', // its material is written as Bronze (from the profile): to check
-  'portrait-statue': 'stone',
-  'leaning-figure-with-a-silver-mane': 'stone',
 
-  // Others: bronze and cast works
+  // Others: bronze and cast works (Couple and the Portrait statue: not stone, Kiran Adate, 2026-12-02)
+  couple: 'others',
+  'portrait-statue': 'others',
   'seated-buddha': 'others',
   'buddha-head': 'others',
   'gandhi-statue': 'others',

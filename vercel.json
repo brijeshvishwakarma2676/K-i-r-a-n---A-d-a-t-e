@@ -462,46 +462,6 @@
       "permanent": true
     },
     {
-      "source": "/leaning-figure-with-a-silver-mane",
-      "destination": "/works/sculpture/leaning-figure-with-a-silver-mane",
-      "permanent": true
-    },
-    {
-      "source": "/LEANING-FIGURE-WITH-A-SILVER-MANE",
-      "destination": "/works/sculpture/leaning-figure-with-a-silver-mane",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-048",
-      "destination": "/works/sculpture/leaning-figure-with-a-silver-mane",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-048",
-      "destination": "/works/sculpture/leaning-figure-with-a-silver-mane",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-049",
-      "destination": "/works/sculpture/leaning-figure-with-a-silver-mane",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-049",
-      "destination": "/works/sculpture/leaning-figure-with-a-silver-mane",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-050",
-      "destination": "/works/sculpture/leaning-figure-with-a-silver-mane",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-050",
-      "destination": "/works/sculpture/leaning-figure-with-a-silver-mane",
-      "permanent": true
-    },
-    {
       "source": "/seated-buddha",
       "destination": "/works/sculpture/seated-buddha",
       "permanent": true

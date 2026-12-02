@@ -26,7 +26,7 @@ items still need the owner's confirmation or input before launch.
   known, the page shows the studio's general way of working ("From drawing to work": drawing,
   small model, made at full size in the workshop, finished by hand); confirm that holds for every
   work. Then tell us how each was made (carved, cast, welded, fabricated…) so it gets its own
-  steps: Figure in flight, Twisted ribbon form, Leaning figure with a silver mane, Stylised
+  steps: Figure in flight, Twisted ribbon form, Stylised
   Ganesha, Runner around a column, Embracing couple, Reclining
   Ganesha, Figure with kites, Buddha head, Leaping figure, Saraswati with veena, Sliced
   figures on a rock, Columns of climbing figures, Wall of climbing figures, Abstract ring form,
@@ -34,6 +34,9 @@ items still need the owner's confirmation or input before launch.
 - **About → Mediums**: Stainless steel, Stone and Bronze now show close-ups cut from his own photographs
   (Spiral, Spectator, Couple). Mixed media, FRP and GRC still show drawn swatches: send a close-up photo
   of a work in each (and which work it is) to replace them.
+- **Removed at Kiran Adate's request (2026-12-02):** "Leaning figure with a silver mane" (the green
+  figure; IFA-SC-048 to 050) is not his work and is off the site, with its photographs. Couple (bronze)
+  and the Portrait statue (cast) are no longer under Stone sculpture on the Works page; they are in Others.
 - **From his two resumes (2026-12-02)**, now on the site: his own line "I am a freelance sculptor and the
   founder of Invent Fine Art, with over two decades of expertise…" (home and About), the awards
   (2003–2019, also one line on the home page), the collections, the project references (KRC Worli 2025,
@@ -142,7 +145,7 @@ texts, sizes and materials. Only these slips were corrected; please confirm:
   Twisted ribbon form, Columns of climbing figures, Wall of climbing figures, Reclining Ganesha,
   Embracing couple, Runner around a column, Tall standing figure.
   Placed in Stone sculpture on the studio's word (2026-12-02): Nine Sacred Rivers, Portrait statue,
-  Leaning figure with a silver mane, and Couple, whose material the profile gives as Bronze: which is right?
+  and Couple, whose material the profile gives as Bronze: which is right?
   Sorted from their photographs, also to confirm: Stylised Ganesha as stone; Figure in flight,
   Figure with kites, Leaping figure, Abstract ring form, Sculpture of Hawker, Lion of machine parts
   and Rhinoceros in metal mesh as steel. (The list is in src/data/categories.js.)

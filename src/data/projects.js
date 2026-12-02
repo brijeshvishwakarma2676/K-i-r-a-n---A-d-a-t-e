@@ -205,7 +205,6 @@ const RAW = [
   { slug: 'statue-of-liberty-replica-large', code: 'IFA-SC-044', title: 'Statue of Liberty replica, large', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/53'] },
   { slug: 'illuminated-hand-on-a-building', code: 'IFA-SC-046', title: 'Illuminated hand on a building', discipline: 'sculpture', group: 'abstract', images: ['gallery/sculptures/55'] },
   { slug: 'reclining-ganesha', code: 'IFA-SC-047', title: 'Reclining Ganesha', discipline: 'sculpture', group: 'devotional', images: ['gallery/sculptures/56'] },
-  { slug: 'leaning-figure-with-a-silver-mane', code: 'IFA-SC-048', codes: ['IFA-SC-048', 'IFA-SC-049', 'IFA-SC-050'], title: 'Leaning figure with a silver mane', discipline: 'sculpture', group: 'abstract', views: ['Leaning figure with a silver mane', 'Leaning figure with a silver mane, side view', 'Leaning figure with a silver mane, front view'], images: ['gallery/sculptures/57', 'gallery/sculptures/58', 'gallery/sculptures/59'], featured: true },
   { slug: 'relief-figure-on-a-rock', code: 'IFA-SC-051', title: 'Relief figure on a rock', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/60'] },
   // Sent 2026-12-01; working title. Kiran Adate's Dapoli text (House of Abhinandan Lodha), word for word: sent
   // for the Column of mirrored cubes, but it describes this work's setting (laterite, open country); to confirm.
@@ -455,7 +454,6 @@ const PORTFOLIO = [
   'stone-column',
   'twisted-ribbon-form',
   'lion-of-machine-parts',
-  'leaning-figure-with-a-silver-mane',
   'seated-buddha',
   'rhinoceros-in-metal-mesh',
   'stylised-ganesha',
@@ -517,7 +515,6 @@ const DESCRIBED = {
   'stone-column': 'A tall column of pale stone, cut into stepped planes that read as an abstract standing figure.',
   'twisted-ribbon-form': 'Ribbons of dark and copper-coloured metal spiral around one another above a wooden base.',
   'lion-of-machine-parts': 'A lion in full stride, welded from gears, chains and machine parts. Close to, the parts stay what they are; from a few steps back they become muscle and mane.',
-  'leaning-figure-with-a-silver-mane': 'A lean, four-legged figure bows its head over a black base; a mane of polished silver pours down its green, patinated back.',
   'seated-buddha': 'The Buddha seated in meditation, his robe falling in folds, in a gold finish.',
   'rhinoceros-in-metal-mesh': 'A rhinoceros made of a dark metal mesh of rings and openings, so that light passes through its body.',
   'stylised-ganesha': 'Ganesha reduced to a few soft, flowing forms in pale stone, on a marble plinth: known by the shape alone, without detail.',
