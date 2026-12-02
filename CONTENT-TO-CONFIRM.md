@@ -11,6 +11,18 @@ items still need the owner's confirmation or input before launch.
   an event on 3 to 6 December (Delhi or Gujarat). Send its name, venue and dates today and it goes
   on the home page and the Exhibitions page as "Upcoming", with its own page.
 
+## Dynamic Divine photographs (added 2026-12-02)
+
+- 19 photographs of the show and 3 press pages (Art Affairs, Art Blogazine, Art Gazette) are on
+  /exhibitions/dynamic-divine-2026. The show is now dated as over (25 to 31 August 2026).
+- **Who is in them?** No one is named yet. Send names (with Kiran Adate's own place in each) to
+  caption them.
+- **Whose works?** Named only where sure: Eternal Orbit and Emotions (Kiran Adate, from the press),
+  Dynamic Dancing (Sushma Walavalkar Adate). Who made the black marble with a grey carved figure, the
+  figure in a steel ring, the steel-mesh figure, the seated figures and the small bronze?
+- **Emotions** (black marble, two figures in an embrace) is not on the Works page yet. Add it, with
+  its size and year?
+
 ## Added 2026-11-27 to 2026-12-01
 
 - **The new portrait** on the home page (Kiran Adate seated, arms folded; cut out of the

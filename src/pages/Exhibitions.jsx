@@ -36,9 +36,10 @@ export default function Exhibitions() {
             immediate
             delay={0.3}
           />
-          <p className="col-span-12 max-w-[42ch] self-end text-[1.02rem] md:col-span-4">
-            {t('Solo and group exhibitions, sculpture camps and residencies.')}
-          </p>
+          <div className="col-span-12 self-end md:col-span-4">
+            <p className="max-w-[42ch] text-[1.02rem]">{t('Solo and group exhibitions, sculpture camps and residencies.')}</p>
+            <Link to="/gallery?show=exhibitions" className="arrow-link mt-5 flex w-fit">{t('All exhibition photographs')}</Link>
+          </div>
         </div>
       </header>
 
@@ -88,10 +89,10 @@ export default function Exhibitions() {
                     </p>
                     <p className="mt-3 max-w-[48ch] text-[0.95rem] text-ink-soft">{t(x.text)}</p>
                     <ShownWorks x={x} />
-                    <Link to={`/exhibitions/${x.slug}`} className="arrow-link mt-6 flex w-fit text-[1.1rem]">{t(hasStory(x) ? 'The opening day' : 'About the exhibition')}</Link>
+                    {!hasStory(x) && <Link to={`/exhibitions/${x.slug}`} className="arrow-link mt-6 flex w-fit text-[1.1rem]">{t('About the exhibition')}</Link>}
                   </div>
                   {x.image && (
-                    <Link to={`/exhibitions/${x.slug}`} className="col-span-8 block sm:col-span-6 md:col-span-4 md:col-start-9" aria-label={t('{title}: the opening day', { title: t(x.title) })}>
+                    <Link to={`/exhibitions/${x.slug}`} className="col-span-8 block sm:col-span-6 md:col-span-4 md:col-start-9" aria-label={t('{title}: photographs', { title: t(x.title) })}>
                       <ArtImage image={x.image} ratio="4/3" sizes="(min-width: 768px) 25vw, 66vw" />
                     </Link>
                   )}

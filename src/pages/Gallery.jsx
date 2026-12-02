@@ -41,6 +41,7 @@ function collect() {
     const to = `/exhibitions/${x.slug}`
     if (x.image) add(x.image, x.imageCaption || x.title, to, x.title, 'exhibitions')
     for (const m of x.story?.moments || []) add(m.image, m.caption, to, x.title, 'exhibitions')
+    for (const m of x.press || []) add(m.image, m.caption, to, x.title, 'exhibitions')
   }
   return items
 }

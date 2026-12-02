@@ -52,13 +52,17 @@ export default function Exhibition() {
   const day = shown.day
   const moments = shown.moments
   const guests = shown.guests
+  const press = x.press || []
+  const many = moments.length > MOMENT_LAYOUT.length
   const works = x.works.map((s) => projectBySlug[s]).filter(Boolean)
-  // The viewer shows the header picture, then the photographs of the day: the timeline's, then the moments.
+  // The viewer shows the header picture, then the photographs of the day (the timeline's, then the
+  // moments), then the press pages.
   const lead = x.image ? [{ ...x.image, caption: t(x.imageCaption || x.image.alt) }] : []
   const viewer = [
     ...lead,
     ...day.filter((s) => s.image).map((s) => ({ ...s.image, caption: `${t(s.label)}. ${t(s.note)}` })),
     ...moments.map((m) => ({ ...m.image, caption: t(m.caption) })),
+    ...press.map((m) => ({ ...m.image, caption: t(m.caption) })),
   ]
   const open = photos.open ? photos.state.view ?? 0 : null
   const openAt = (i) => photos.show({ view: i })
@@ -130,7 +134,7 @@ export default function Exhibition() {
       {(story.intro || day.length > 0) && (
         <section aria-labelledby="day-title" className="cv-auto wrap py-24 md:py-36">
           <div className="grid grid-cols-12 gap-x-6 gap-y-6">
-            <SplitText as="h2" id="day-title" className="display col-span-12 text-[clamp(2.4rem,1.4rem+3.2vw,4.4rem)] md:col-span-6" text="The opening day" />
+            <SplitText as="h2" id="day-title" className="display col-span-12 text-[clamp(2.4rem,1.4rem+3.2vw,4.4rem)] md:col-span-6" text="About the show" />
             {story.intro && (
               <p className="col-span-12 max-w-[48ch] self-end text-[1.02rem] md:col-span-5 md:col-start-8">
                 {t(story.intro)}
@@ -152,13 +156,14 @@ export default function Exhibition() {
         <section aria-labelledby="moments-title" className="cv-auto room-clay">
           <div className="wrap py-24 md:py-36">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <SplitText as="h2" id="moments-title" className="display text-[clamp(2.4rem,1.4rem+3.2vw,4.4rem)]" text="Moments" />
+              <SplitText as="h2" id="moments-title" className="display text-[clamp(2.4rem,1.4rem+3.2vw,4.4rem)]" text="Photographs" />
               <p className="caption">{moments.length === 1 ? t('1 photograph') : t('{n} photographs', { n: moments.length })}</p>
             </div>
-            <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-20 md:grid-cols-12 md:gap-x-6">
+            <ul className={`mt-14 md:mt-20 ${many ? 'columns-2 gap-x-4 md:columns-3 md:gap-x-6' : 'grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-12 md:gap-x-6'}`}>
               {moments.map((m, i) => {
                 // One or two photographs: side by side at their own proportions, not the album spread.
-                const l = moments.length < 3 ? { cls: `col-span-2 md:col-span-6 ${moments.length === 1 ? 'md:col-start-4' : ''}`, ratio: 'natural' } : MOMENT_LAYOUT[i % MOMENT_LAYOUT.length]
+                // Many (a whole set from the day): in columns, each whole at its own proportions.
+                const l = many ? { cls: 'mb-10 break-inside-avoid', ratio: 'natural' } : moments.length < 3 ? { cls: `col-span-2 md:col-span-6 ${moments.length === 1 ? 'md:col-start-4' : ''}`, ratio: 'natural' } : MOMENT_LAYOUT[i % MOMENT_LAYOUT.length]
                 return (
                   <Reveal as="li" key={i} delay={(i % 3) * 0.08} className={l.cls}>
                     <button type="button" onClick={() => openAt(lead.length + day.filter((s) => s.image).length + i)} className="group block w-full cursor-zoom-in text-left" aria-label={t('View {title} full screen', { title: t(m.caption) })}>
@@ -173,7 +178,24 @@ export default function Exhibition() {
                 )
               })}
             </ul>
+            <Link to="/gallery?show=exhibitions" className="arrow-link mt-14 flex w-fit md:mt-20">{t('All exhibition photographs')}</Link>
           </div>
+        </section>
+      )}
+
+      {press.length > 0 && (
+        <section aria-labelledby="press-title" className="cv-auto wrap py-24 md:py-36">
+          <SplitText as="h2" id="press-title" className="display text-[clamp(2.4rem,1.4rem+3.2vw,4.4rem)]" text="In the press" />
+          <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-20 md:grid-cols-3 md:gap-x-6">
+            {press.map((m, i) => (
+              <Reveal as="li" key={m.image.id} delay={i * 0.08} className={i === press.length - 1 && press.length % 2 ? 'col-span-2 mx-auto w-1/2 md:col-span-1 md:w-full' : ''}>
+                <button type="button" onClick={() => openAt(viewer.length - press.length + i)} className="block w-full cursor-zoom-in text-left" aria-label={t('View {title} full screen', { title: t(m.caption) })}>
+                  <ArtImage image={m.image} ratio="natural" sizes="(min-width: 768px) 30vw, 50vw" />
+                  <span className="caption mt-3 block">{t(m.caption)}</span>
+                </button>
+              </Reveal>
+            ))}
+          </ul>
         </section>
       )}
 

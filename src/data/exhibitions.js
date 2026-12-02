@@ -23,6 +23,7 @@
                day      [{ time?, label, note, image?, sample? }], in order, shown as a timeline
                moments  [{ image, caption }], the photographs of the day
                words    [{ text, by }], from the visitors' book or the press
+  press    - [{ image, caption }]: pages from newspapers and magazines about the show
   approx   - true when only the month is known: dates read "April 2012"
   imageCaption - the caption under the header picture (else "The invitation")
   sampleNote   - what the note above the story says is still sample or unconfirmed
@@ -75,9 +76,40 @@ export const exhibitions = [
     map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
     show: 'Sculpture',
     text: 'The Art of Sculpture: a group exhibition of sculpture by Kiran Adate, Sushma Walavalkar Adate, Kiran Shigvan and Karuna Shigvan.',
-    works: [],
+    works: ['eternal-orbit'],
     image: { id: 'kiran/poster-dynamic-divine', alt: 'Poster for Dynamic Divine, The Art of Sculpture, a group exhibition of sculpture at the Jehangir Art Gallery, Mumbai, 25 to 31 August 2026' },
     imageCaption: 'The poster',
+    // The studio's photographs of the show and three press pages (sent 2026-12-02). Works are named
+    // only where the press or the site says whose they are; people are not named (to confirm).
+    story: {
+      moments: [
+        { image: { id: 'kiran/dynamic-divine-lamp', alt: 'The lamp lit to open Dynamic Divine at the Jehangir Art Gallery' }, caption: 'The lamp is lit to open the exhibition.' },
+        { image: { id: 'kiran/dynamic-divine-hall', alt: 'The Auditorium Hall of the Jehangir Art Gallery with the sculptures of Dynamic Divine' }, caption: 'The Auditorium Hall during the show.' },
+        { image: { id: 'kiran/dynamic-divine-eternal-orbit', alt: 'Two visitors beside Eternal Orbit, a stainless steel sculpture by Kiran Adate' }, caption: 'Eternal Orbit, stainless steel, by Kiran Adate.' },
+        { image: { id: 'kiran/dynamic-divine-emotions', alt: 'Emotions, a black marble sculpture of two figures in an embrace by Kiran Adate' }, caption: 'Emotions, carved by hand in black marble, by Kiran Adate.' },
+        { image: { id: 'kiran/dynamic-divine-guests', alt: 'Artists and guests standing together in the hall beside a bronze' }, caption: 'Artists and guests in the hall.' },
+        { image: { id: 'kiran/dynamic-divine-flowers', alt: 'A group of guests with flowers for the artists' }, caption: 'Flowers for the artists.' },
+        { image: { id: 'kiran/dynamic-divine-setting-up', alt: 'Placing the sculptures on their plinths in the hall' }, caption: 'Placing the works in the hall.' },
+        { image: { id: 'kiran/dynamic-divine-marble', alt: 'Two visitors beside a black marble sculpture' }, caption: 'Beside a black marble sculpture.' },
+        { image: { id: 'kiran/dynamic-divine-marble-close', alt: 'A black marble sculpture with a carved grey figure, close' }, caption: 'Black marble, close.' },
+        { image: { id: 'kiran/dynamic-divine-friends', alt: 'Friends of the artists with flowers in the hall' }, caption: 'Friends of the show.' },
+        { image: { id: 'kiran/dynamic-divine-dancing', alt: 'Two visitors beside Dynamic Dancing, a bronze by Sushma Walavalkar Adate' }, caption: 'Dynamic Dancing, bronze, by Sushma Walavalkar Adate.' },
+        { image: { id: 'kiran/dynamic-divine-dancing-guests', alt: 'Three visitors beside Dynamic Dancing' }, caption: 'Visitors at Dynamic Dancing.' },
+        { image: { id: 'kiran/dynamic-divine-artists', alt: 'Two people beside a black marble sculpture' }, caption: 'Beside a black marble sculpture, at the opening.' },
+        { image: { id: 'kiran/dynamic-divine-visitors', alt: 'Visitors walking among the sculptures' }, caption: 'Visitors among the sculptures.' },
+        { image: { id: 'kiran/dynamic-divine-ring', alt: 'A steel figure inside a ring, with two visitors in the hall' }, caption: 'A figure in a ring of steel.' },
+        { image: { id: 'kiran/dynamic-divine-mesh', alt: 'Guests on either side of a standing figure made of steel mesh' }, caption: 'Guests beside a figure in steel mesh.' },
+        { image: { id: 'kiran/dynamic-divine-seated', alt: 'Three guests beside a sculpture of seated figures' }, caption: 'Guests beside a work of seated figures.' },
+        { image: { id: 'kiran/dynamic-divine-bronzes', alt: 'Visitors talking beside two bronzes of animals' }, caption: 'Talking by the bronzes.' },
+        { image: { id: 'kiran/dynamic-divine-bronze-close', alt: 'A small bronze of entwined figures on a wooden base' }, caption: 'A small bronze, close.' },
+      ],
+    },
+    // Pages from the art press about the show.
+    press: [
+      { image: { id: 'kiran/press-art-affairs-2026', alt: 'Art Affairs, Art News, August 2026: Dynamic Divine, a group exhibition of sculptures' }, caption: 'Art Affairs, August 2026' },
+      { image: { id: 'kiran/press-art-blogazine-2026', alt: 'Art Blogazine, 24 August 2026: Dynamic Divine, a group exhibition of sculptures in the Jehangir Art Gallery' }, caption: 'Art Blogazine, 24 August 2026' },
+      { image: { id: 'kiran/press-art-gazette-2026', alt: 'Art Gazette, 28 August 2026: Dynamic Divine, a group exhibition of sculptures' }, caption: 'Art Gazette, 28 August 2026' },
+    ],
   },
 
   {
