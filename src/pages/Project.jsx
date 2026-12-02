@@ -15,7 +15,7 @@ import NotFound from './NotFound'
 import useOverlay from '../hooks/useOverlay'
 import { disciplineBySlug } from '../data/disciplines'
 import { projectBySlug, projectsFor, workPath } from '../data/projects'
-import { exhibitions, yearOf } from '../data/exhibitions'
+import { exhibitions, yearOf, placeOf } from '../data/exhibitions'
 import { artist, site, whatsappLink } from '../data/site'
 import { useT } from '../i18n'
 
@@ -176,7 +176,7 @@ export default function Project() {
                 {shownIn.map((x) => (
                   <li key={x.slug} className="border-b border-stone py-2">
                     <Link to={`/exhibitions/${x.slug}`} className="hover:text-geru">
-                      <span className="label-title text-[1.14em]">{t(x.title)}</span>, {t(x.venue)}, {t(x.city)}{yearOf(x) ? `, ${yearOf(x)}` : ''}
+                      <span className="label-title text-[1.14em]">{t(x.title)}</span>, {placeOf(x, t)}{yearOf(x) ? `, ${yearOf(x)}` : ''}
                     </Link>
                   </li>
                 ))}

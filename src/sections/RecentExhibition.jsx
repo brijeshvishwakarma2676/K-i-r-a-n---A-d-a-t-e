@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import ArtImage from '../components/ArtImage'
 import { ClipReveal, SplitText } from '../components/Motion'
-import { dateRange, featuredExhibition, statusOf } from '../data/exhibitions'
+import { dateRange, featuredExhibition, statusOf, placeOf } from '../data/exhibitions'
 import { projectBySlug, workPath } from '../data/projects'
 import { useLang, useT } from '../i18n'
 import { useToday } from '../lib/useToday'
@@ -33,7 +33,7 @@ export default function RecentExhibition() {
           <p className="mt-5 text-[1.02rem]">
             {t(x.kind)}
             <br />
-            {t(x.venue)}, {t(x.city)}
+            {placeOf(x, t)}
             <br />
             <span className="text-ink-soft">{dateRange(x, lang)}</span>
           </p>

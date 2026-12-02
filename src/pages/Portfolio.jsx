@@ -84,7 +84,7 @@ export default function Portfolio() {
         <div className="text-[9.5pt]">
           <Record title="Education" rows={[[artist.education.year, `${artist.education.course}, ${artist.education.school}`]]} />
           <Record title="Public works" rows={artist.publicWorks.map((w) => [w.year, `${projectBySlug[w.slug].title}, ${w.place}`])} />
-          <Record title="Exhibitions" rows={exhibitions.map((x) => [yearOf(x) || '', `${x.title}, ${x.kind.toLowerCase()}, ${x.venue}, ${x.city}`])} />
+          <Record title="Exhibitions" rows={exhibitions.map((x) => [yearOf(x) || '', `${x.title}, ${x.kind.toLowerCase()}, ${[x.venue, x.city].filter(Boolean).join(', ')}`])} />
           <Record title="Press" rows={artist.press.map((x) => [x.year, `${x.title}. ${x.outlet}`])} />
           <Record title="Studio" rows={[[site.since, `${site.studio}, ${site.basedIn}; workshop at Nalasopara`]]} />
         </div>
@@ -206,7 +206,7 @@ export default function Portfolio() {
           </div>
         </div>
         <div className="flex flex-col justify-end gap-6 text-[10pt]">
-          {[site.office, site.workshop].map((a) => (
+          {[site.address].map((a) => (
             <address key={a.label} className="not-italic">
               <p className="caption">{a.label}</p>
               {a.lines.map((l) => <p key={l}>{l}</p>)}

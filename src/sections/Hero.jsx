@@ -18,7 +18,7 @@ import { useT } from '../i18n'
 import { ease, easeInOut } from '../components/Motion'
 import { site } from '../data/site'
 import { projectBySlug, workPath } from '../data/projects'
-import { dateRange, featuredExhibition, statusOf } from '../data/exhibitions'
+import { dateRange, featuredExhibition, statusOf, placeOf } from '../data/exhibitions'
 import { useMedia, useReducedMotion } from '../lib/media'
 import { useToday } from '../lib/useToday'
 
@@ -168,7 +168,7 @@ export default function Hero() {
               <span className="caption block">{t(showStatus === 'current' ? 'Now showing' : 'Opening soon')}</span>
               <span className="mt-1 block text-[0.98rem] leading-snug">
                 <span className="label-title text-[1.15rem] group-hover:text-geru">{t(show.title)}</span>
-                <span className="block text-ink-soft">{t(show.venue)}, {t(show.city)}. {dateRange(show)}</span>
+                <span className="block text-ink-soft">{placeOf(show, t)}. {dateRange(show)}</span>
               </span>
             </Link>
           )}

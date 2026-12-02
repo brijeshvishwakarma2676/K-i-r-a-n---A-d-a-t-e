@@ -11,7 +11,7 @@ import { useT } from '../i18n'
   Where to see the work: a surveyor's chart of western and central India (a plain latitude and
   longitude grid, no borders) with the workshop near Mumbai and each public work, joined by the
   road each piece travelled. Below, a card per work with its place and a link to directions.
-  Positions come from artist.publicWorks and site.workshop in src/data/site.js.
+  Positions come from artist.publicWorks and site.address in src/data/site.js.
 */
 const box = { lonMin: 72, lonMax: 80.5, latMin: 18.4, latMax: 22.2 }
 const W = 850
@@ -29,7 +29,7 @@ function km(a, b) {
 export default function PublicWorksMap({ className = '' }) {
   const t = useT()
   const reduce = useReducedMotion()
-  const home = site.workshop
+  const home = site.address
   const works = artist.publicWorks.map((w) => ({ ...w, p: projectBySlug[w.slug] }))
   const far = Math.max(...works.map((w) => km(home, w)))
 

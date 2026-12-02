@@ -31,8 +31,8 @@ export const site = {
   metaDescription:
     'Kiran Adate, contemporary sculptor in Mumbai trained at Sir J.J. School of Art: figures, devotional and abstract works in stone, bronze and stainless steel.',
 
-  email: 'inventfineart.mum@gmail.com',
-  emailAlt: 'inventfineart@gmail.com', // CONFIRM: still in use?
+  // Kiran Adate's own email and address, from his resume (2 Sep 2025): the only ones shown (2026-12-02).
+  email: 'kiranadate@gmail.com',
   phones: [
     { label: '+91 93232 10327', tel: '+919323210327' },
     { label: '+91 96196 60089', tel: '+919619660089' },
@@ -40,17 +40,12 @@ export const site = {
   ],
   whatsapp: 'https://wa.me/919323210327', // CONFIRM: which number has WhatsApp
 
-  office: {
-    label: 'Office',
-    lines: ['No. 14, Jay Bharat Zip Sangh', 'Vadar Pada, Kandivali East', 'Mumbai 400101, Maharashtra'],
-    map: 'https://www.google.com/maps/search/?api=1&query=19.1982543,72.8644545',
-  },
-  workshop: {
-    label: 'Studio and workshop',
-    // CONFIRM: the source says Thane; Nalasopara is now in Palghar district
-    lines: ['Opp. Jag Mata Mandir, Wagholi Road', 'Nalasopara West', 'Thane 401203, Maharashtra'],
-    map: 'https://www.google.com/maps/search/?api=1&query=19.4196725,72.7856904',
-    lat: 19.42,
+  address: {
+    label: 'Address',
+    lines: ['A-001, Bldg. no. 82, 3rd Road', 'Sriprastha Complex', 'Nalasopara West 401203'],
+    area: 'Nalasopara West', // named in running text ("at Nalasopara West, near Mumbai")
+    map: 'https://www.google.com/maps/search/?api=1&query=Sriprastha+Complex,+Nalasopara+West,+401203',
+    lat: 19.42, // Nalasopara West, for the map of public works
     lon: 72.79,
   },
   visits: 'Studio visits by appointment.',
@@ -140,7 +135,7 @@ export const artist = {
   // His major commissions: those with a page (slug) and his own text, then the project references in his
   // resume (2 Dec 2026), which have no photographs yet. year '' where not yet known.
   majorCommissions: [
-    { year: 2025, title: 'Stainless steel sculpture, 5 m high', place: 'KRC, Worli, Mumbai' },
+    { year: '2024–25', slug: 'spiral', place: 'K Raheja Corp, Worli, Mumbai' },
     { year: 2024, title: 'GRC water-body wall features', place: 'Nano Grand Central Park, Thane' },
     { year: 2022, title: 'Chhatrapati Shivaji Maharaj statue', place: 'for the Maratha Battalion, Jhansi' },
     { year: 2019, title: 'Representing Strength of the Indian Navy, wall mural', place: 'Navy Nagar, Mumbai' },
@@ -162,15 +157,21 @@ export const artist = {
     { year: 2004, text: 'Award for Sculpture, Annual Art Exhibition, Sir J.J. School of Art' },
     { year: 2003, text: 'Mayo Memorial Award, for “Family”, a sculpture in stone' },
   ],
-  // His works are in these collections (his resume; spellings corrected: Singhania, Economic Laws Practice).
+  // Collections (2026-12-02): who has Kiran Adate's work, and which work: his clients and collectors.
+  // Each entry names the works made for them (`slug` for a work with a page, else `title` and `year`).
+  // Shown as a section of its own on About.
   collections: [
-    'Mrs. Sangita Jindal, Chairman, JSW Group of Companies',
-    'Mr. Vijay Darda, Chairman, Lokmat Group',
-    'Dr. Vijaypat Singhania, Raymond Group',
-    'Mr. Aditya Vikram Ramesh Somani, Director, Everest Industries Ltd',
-    'Mr. Rohan Shah, Founder & Managing Partner, Economic Laws Practice',
-    'Mr. Ramesh Jayswal, Managing Director, JNIL',
+    { name: 'Mr. Vijay Darda and Lokmat Media', works: [{ slug: 'nine-sacred-rivers' }, { slug: 'gossip' }, { slug: 'statue-of-freedom-of-press' }, { slug: 'sculpture-of-hawker' }] },
+    { name: 'K Raheja Corp', works: [{ slug: 'spiral' }] },
+    { name: 'SBI Capital Markets', works: [{ slug: 'soaring-higher' }] },
+    { name: 'NECO, Nagpur', works: [{ slug: 'ribbon-in-a-reception-lobby' }] },
+    { name: 'Mr. Abhinandan Lodha', works: [{ slug: 'running-figure' }] },
+    { name: 'Indian Navy', works: [{ title: 'Representing Strength of the Indian Navy, wall mural', year: 2019 }] },
+    { name: 'Maratha Battalion, Indian Army', works: [{ title: 'Chhatrapati Shivaji Maharaj statue', year: 2022 }] },
   ],
+  // Also collectors, from his resume (spellings corrected: Singhania). Which works they have is not
+  // known yet (CONTENT-TO-CONFIRM.md); when it is, move each into `collections` with its works.
+  privateCollections: ['Mrs. Sangita Jindal', 'Dr. Vijaypat Singhania', 'Mr. Aditya Vikram Ramesh Somani', 'Mr. Rohan Shah', 'Mr. Ramesh Jayswal'],
   publicWorks: [
     // lat/lon place each work on the chart on the About page (town level, not exact); `map` opens
     // the place in Google Maps by name.

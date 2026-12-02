@@ -8,7 +8,7 @@ import { ClipReveal, Reveal, SplitText } from '../components/Motion'
 import Invitation from '../sections/Invitation'
 import NotFound from './NotFound'
 import useOverlay from '../hooks/useOverlay'
-import { dateOf, dateRange, exhibitions, statusOf } from '../data/exhibitions'
+import { dateOf, dateRange, exhibitions, statusOf, placeOf } from '../data/exhibitions'
 import { projectBySlug } from '../data/projects'
 import { useLang, useT } from '../i18n'
 import { useToday } from '../lib/useToday'
@@ -67,7 +67,7 @@ export default function Exhibition() {
     x.start && { term: status === 'past' ? 'Shown' : 'On view', value: <>{dateRange(x, lang)}{x.hours && <span className="block text-ink-soft">{t('Daily, {hours}', { hours: x.hours })}</span>}</> },
     {
       term: 'Venue',
-      value: <>{t(x.venue)}<span className="block text-ink-soft">{x.address || t(x.city)}</span>{x.map && <a href={x.map} target="_blank" rel="noreferrer" className="text-link mt-1 inline-block text-[0.9rem]">{t('Directions')} ↗</a>}</>,
+      value: <>{t(x.venue || x.city)}{(x.address || x.venue) && <span className="block text-ink-soft">{x.address || t(x.city)}</span>}{x.map && <a href={x.map} target="_blank" rel="noreferrer" className="text-link mt-1 inline-block text-[0.9rem]">{t('Directions')} ↗</a>}</>,
     },
     x.show && { term: 'The show', value: <>{t(x.show)}<span className="block text-ink-soft">{t(x.kind)}</span></> },
   ].filter(Boolean)
@@ -76,7 +76,7 @@ export default function Exhibition() {
     <>
       <Seo
         title={x.title}
-        description={`${x.title}: ${x.kind.toLowerCase()} at ${x.venue}, ${x.city}${x.start ? `, ${dateRange(x)}` : ''}. ${x.text || ''}`}
+        description={`${x.title}: ${x.kind.toLowerCase()} at ${placeOf(x)}${x.start ? `, ${dateRange(x)}` : ''}. ${x.text || ''}`}
         noindex={sample}
         jsonLd={[exhibitionLd(x), breadcrumbLd([{ name: 'Exhibitions', path: '/exhibitions' }, { name: x.title, path: `/exhibitions/${x.slug}` }])]}
       />
@@ -88,7 +88,7 @@ export default function Exhibition() {
             <p className="caption">{t(x.kind)}{x.start && ` · ${x.start.slice(0, 4)}`}</p>
             <SplitText as="h1" className="display mt-3 text-[clamp(3.2rem,1.6rem+6.5vw,8.5rem)] font-light italic leading-[0.88]" text={x.title} immediate delay={0.25} />
             <p className="mt-8 text-[1.05rem]">
-              {t(x.venue)}, {t(x.city)}
+              {placeOf(x, t)}
               <br />
               {x.start && <span className="text-ink-soft">{dateRange(x, lang)}</span>}
             </p>

@@ -35,17 +35,21 @@ items still need the owner's confirmation or input before launch.
   founder of Invent Fine Art, with over two decades of expertise…" (home and About), the awards
   (2003–2019, also one line on the home page), the collections, the project references (KRC Worli 2025,
   Nano Grand Central Park Thane 2024, Shivaji Maharaj statue Jhansi 2022, Indian Navy mural 2019), the
-  Annual Art Exhibition 2005 ("Depend", black marble) and the Monsoon Show at Bajaj Art Gallery 2004.
+  (The Annual Art Exhibition 2005 and the Monsoon Show at Bajaj Art Gallery 2004, from the resume, were
+  taken off on 2026-12-02: the Exhibitions page shows exactly Kiran Adate's own list of nine.)
   **Where the resumes and his other texts disagree, confirm which is right:**
   - Nine Sacred Rivers: his write-up says Prerna Sthal, **Nagpur, 2018**; the resume says "Statue of Holy
     Rivers of India at Memorial to late Jawaharlal Darda at **Yavatmal, 2020**". The site follows the write-up.
   - Soaring Higher: the plaque says **2023**, the resume **2024**. The site says 2023.
   - Monsoon Show: his list says Jehangir Art Gallery **2005**, the resume Bajaj Art Gallery **2004**.
-    Both are on the site; are they two shows?
+    The site follows his list (Jehangir, 2005).
+  - Maharashtra State Art Exhibition 2014: which venue in Mumbai?
   - Collections: the resume calls Dr. Vijaypat Singhania "Chairman of Raymond Group"; the site says
     "Raymond Group" (he led it until 2000). "Economic Low Practice" is written Economic Laws Practice.
-  - The resume's email is kiranadate@gmail.com; the site uses inventfineart.mum@gmail.com. Which should
-    enquiries go to? (His home address in the resume is not put on the site.)
+  - Contact (2026-12-02): the site now shows only his own email (kiranadate@gmail.com) and his
+    address from the resume (A-001, Bldg. no. 82, 3rd Road, Sriprastha Complex, Nalasopara West
+    401203), as asked. The studio's emails (inventfineart.mum@ / inventfineart@gmail.com) and the
+    Kandivali office and Wagholi Road workshop addresses are no longer shown. Phones are unchanged.
 - **Exhibitions from Kiran Adate's list (2026-12-02)** are all on the site, each with its own page:
   Monsoon Show 2005, Journey of Life 2012 (solo), Vision of Art 2016, Life – Journey of Emotions 2023
   (solo), Dynamic Divine 2026, Arpanam (charity, for farmers, P. L. Deshpande Academy, Dadar) and the
@@ -268,9 +272,7 @@ The site is presented under Kiran Adate's name, with Invent Fine Art as the stud
 |---|---|---|
 | Founding year | 2008 (old home page; the old about page says 2009) | `src/data/site.js` `since` |
 | Certification | "ISO 9001 certified" (the old site says ISO 9001:2008, withdrawn in 2018) | `src/data/site.js` |
-| Second email | inventfineart@gmail.com: still in use? | `src/data/site.js` |
 | WhatsApp number | +91 93232 10327: is it the WhatsApp number? | `src/data/site.js` |
-| Workshop district | "Thane 401203" as on the old site; Nalasopara is now in Palghar district | `src/data/site.js` |
 | Client list | the 34 names from the old site (2017): current, and may it be published? | `src/data/site.js` `commissions` |
 
 ## Works (`src/data/projects.js`)

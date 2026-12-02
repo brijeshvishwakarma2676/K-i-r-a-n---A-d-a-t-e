@@ -9,6 +9,7 @@ import Monument from '../sections/Monument'
 import SelectedWorks from '../sections/SelectedWorks'
 import InStone from '../sections/InStone'
 import RecentExhibition from '../sections/RecentExhibition'
+import Recognition from '../sections/Recognition'
 import Studio from '../sections/Studio'
 import PressBand from '../sections/PressBand'
 import InPlace from '../sections/InPlace'
@@ -41,6 +42,8 @@ export default function Home() {
       </div>
       <div className="cv-auto"><SelectedWorks /></div>
       <div className="cv-auto"><RecentExhibition /></div>
+      {/* Kiran Adate with the people his work is made for, and his clients (2026-12-02) */}
+      <div className="cv-auto"><Recognition /></div>
       <div className="cv-auto"><Studio /></div>
       <div className="cv-auto"><PressBand /></div>
       <div className="cv-auto"><InPlace /></div>

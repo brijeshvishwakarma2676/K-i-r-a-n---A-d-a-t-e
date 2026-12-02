@@ -51,7 +51,7 @@ export default function Footer() {
             <div className="col-span-2 sm:col-span-1">
               <h2 className="caption mb-4">{t('Studio')}</h2>
               <p className="text-[0.9rem] leading-relaxed text-bone/85">
-                {t('{place}, near {city}', { place: site.workshop.lines[1], city: site.basedIn })}
+                {t('{place}, near {city}', { place: site.address.area, city: site.basedIn })}
               </p>
               <p className="caption mt-5 max-w-[24ch]">
                 {t('The studio’s architectural and garden work is on')}{' '}

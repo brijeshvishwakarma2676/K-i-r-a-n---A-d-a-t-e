@@ -244,12 +244,12 @@ export default function Contact() {
               </dd>
             </div>
             <div>
-              <dt className="caption">{t('Studio')}</dt>
+              <dt className="caption">{t('Address')}</dt>
               <dd className="mt-1.5 text-[1rem]">
                 <address className="not-italic">
-                  {site.workshop.lines.map((l) => <span key={l} className="block">{t(l)}</span>)}
+                  {site.address.lines.map((l) => <span key={l} className="block">{t(l)}</span>)}
                 </address>
-                <a href={site.workshop.map} target="_blank" rel="noreferrer" className="text-link mt-2 inline-block text-[0.9rem]">{t('Open in Maps')}</a>
+                <a href={site.address.map} target="_blank" rel="noreferrer" className="text-link mt-2 inline-block text-[0.9rem]">{t('Open in Maps')}</a>
                 <p className="caption mt-2">{t(site.visits)}</p>
               </dd>
             </div>

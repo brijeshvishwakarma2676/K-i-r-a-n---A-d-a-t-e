@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import Seo, { breadcrumbLd } from '../components/Seo'
 import ArtImage from '../components/ArtImage'
+import AmbientVideo, { AmbientPause } from '../components/AmbientVideo'
 import Lightbox from '../components/Lightbox'
 import { SplitText } from '../components/Motion'
 import Invitation from '../sections/Invitation'
@@ -34,7 +35,7 @@ function collect() {
   }
   for (const p of projects) {
     for (const im of [p.cover, ...p.gallery]) add(im, im.caption || p.title, workPath(p), p.title, p.discipline)
-    if (p.ownMaking) for (const m of p.making || []) if (m.image) add(m.image, `${p.title}: ${m.label}, ${m.date}`, workPath(p), p.title, p.discipline)
+    if (p.ownMaking) for (const m of p.making || []) if (m.image) add(m.image, `${p.title}: ${[m.label, m.date].filter(Boolean).join(', ')}`, workPath(p), p.title, p.discipline)
   }
   for (const x of exhibitions) {
     const to = `/exhibitions/${x.slug}`
@@ -50,6 +51,18 @@ export default function Gallery() {
   const ready = useHydrated()
   const [params, setParams] = useSearchParams()
   const grid = useRef(null)
+  // The film: paused by the visitor (held, so scrolling back does not restart it) and its sound.
+  const film = useRef(null)
+  const [paused, setPaused] = useState(false)
+  const [muted, setMuted] = useState(true)
+  const toggleSound = () => {
+    const v = film.current?.querySelector('video')
+    if (!v) return
+    v.muted = !muted
+    if (!v.muted && paused) setPaused(false) // turning the sound on also plays it
+    if (!v.muted) v.play?.().catch(() => {})
+    setMuted(v.muted)
+  }
   const photos = useOverlay('photo')
 
   const shows = [
@@ -93,9 +106,33 @@ export default function Gallery() {
       <header className="wrap pb-12 pt-[calc(var(--header-h)+4rem)] md:pt-[calc(var(--header-h)+6rem)]">
         <div className="grid grid-cols-12 gap-x-6 gap-y-8">
           <SplitText as="h1" className="display col-span-12 text-[clamp(4rem,2rem+9vw,11rem)] font-light leading-[0.82] md:col-span-7" text="Gallery" immediate delay={0.3} />
-          <p className="col-span-12 max-w-[42ch] self-end text-[1.02rem] md:col-span-4 md:col-start-9">
-            {t('Every photograph in one place: the works, their making, and the exhibitions.')}
-          </p>
+          <div className="col-span-12 self-end md:col-span-4 md:col-start-9">
+            <p className="max-w-[42ch] text-[1.02rem]">{t('Every photograph in one place: the works, their making, and the exhibitions.')}</p>
+            {/* A short walk among the works (Kiran Adate's own video, 2 Dec 2026): upright, so a narrow
+                frame. It plays by itself, muted and looping, only while on screen, with nothing drawn
+                over it (AmbientVideo: not at all with reduced motion or data saver, the still instead). */}
+            <figure ref={film} className="mt-8 w-[min(15rem,60vw)]">
+              <AmbientPause.Provider value={paused}>
+                <AmbientVideo
+                  src="/film/among-the-works.mp4"
+                  poster="/film/among-the-works.webp"
+                  className="block aspect-[464/832] w-full bg-stone object-cover"
+                />
+              </AmbientPause.Provider>
+              {/* Pause and sound sit under the film, never over it */}
+              <figcaption className="mt-3 flex items-center justify-between gap-3">
+                <span className="caption">{t('A walk among the works')}</span>
+                <span className="flex shrink-0 gap-1">
+                  <button type="button" onClick={() => setPaused((p) => !p)} aria-label={t(paused ? 'Play the film' : 'Pause the film')} className="flex h-9 w-9 items-center justify-center border border-stone text-ink-soft transition-colors hover:border-ink hover:text-ink">
+                    {paused ? <Play size={14} strokeWidth={1.5} /> : <Pause size={14} strokeWidth={1.5} />}
+                  </button>
+                  <button type="button" onClick={toggleSound} aria-label={t(muted ? 'Turn the sound on' : 'Turn the sound off')} className="flex h-9 w-9 items-center justify-center border border-stone text-ink-soft transition-colors hover:border-ink hover:text-ink">
+                    {muted ? <VolumeX size={14} strokeWidth={1.5} /> : <Volume2 size={14} strokeWidth={1.5} />}
+                  </button>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
         <div role="group" aria-label={t('Show photographs of')} className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-b border-stone md:mt-20">
@@ -134,7 +171,7 @@ export default function Gallery() {
                     </div>
                   </div>
                 </button>
-                <Link to={x.to} className="caption mt-2 block leading-snug hover:text-geru">{t(x.title)}</Link>
+                <Link to={x.to} className="caption mt-2 block leading-snug hover:text-geru">{t(x.caption)}</Link>
               </li>
             )
           })}

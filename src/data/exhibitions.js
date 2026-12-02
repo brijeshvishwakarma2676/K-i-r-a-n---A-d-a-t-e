@@ -37,27 +37,28 @@
 const placeholder = (alt, kind, material, seed, variant, ratio = '3/2') => ({ alt, ratio, plate: { kind, material, seed, variant } })
 
 export const exhibitions = [
-  // From Kiran Adate's own list (2 Dec 2026); exact dates, images and works shown to come.
-  // From his resume (2 Dec 2026): the student shows.
+  // From Kiran Adate's own list (2 Dec 2026), which is the whole list shown; exact dates, images and
+  // works shown to come.
   {
-    slug: 'annual-art-exhibition-2005',
-    title: 'Annual Art Exhibition',
+    slug: 'bombay-art-society-2013',
+    title: 'Bombay Art Society Annual Exhibition',
     kind: 'Group exhibition',
-    venue: 'Sir J.J. School of Art',
+    venue: 'The Bombay Art Society',
     city: 'Mumbai',
-    start: '2005',
-    end: '2005',
-    text: 'His sculpture “Depend”, in black marble, was shown; he was awarded for sculpture at the Annual Art Exhibition that year.',
+    start: '2013',
+    end: '2013',
+    text: 'Kiran Adate was awarded for sculpture by The Bombay Art Society in 2013.',
     works: [],
   },
   {
-    slug: 'monsoon-show-bajaj-2004',
-    title: 'Monsoon Show',
+    slug: 'maharashtra-state-art-2014',
+    title: 'Maharashtra State Art Exhibition',
     kind: 'Group exhibition',
-    venue: 'Bajaj Art Gallery',
+    venue: '',
     city: 'Mumbai',
-    start: '2004',
-    end: '2004',
+    start: '2014',
+    end: '2014',
+    text: 'The annual exhibition; Kiran Adate was awarded for sculpture at the Maharashtra State Art Exhibition in 2014.',
     works: [],
   },
   {
@@ -239,6 +240,9 @@ export function dateRange(x, lang = 'en') {
 
 // One day: "17 May 2016"
 export const dateOf = (iso, lang = 'en') => fmt(iso, { day: 'numeric', month: 'long', year: 'numeric' }, lang)
+
+// Where a show was: venue and city, or the city alone when the venue is not known.
+export const placeOf = (x, t = (v) => v) => [x.venue, x.city].filter(Boolean).map((v) => t(v)).join(', ')
 
 export const yearOf = (x) => (x.start ? Number(x.start.slice(0, 4)) : null)
 

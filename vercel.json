@@ -24,6 +24,15 @@
       ]
     },
     {
+      "source": "/film/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "source": "/ambient/(.*)",
       "headers": [
         {
@@ -80,6 +89,16 @@
     {
       "source": "/NINE-SACRED-RIVERS",
       "destination": "/works/sculpture/nine-sacred-rivers",
+      "permanent": true
+    },
+    {
+      "source": "/spiral",
+      "destination": "/works/sculpture/spiral",
+      "permanent": true
+    },
+    {
+      "source": "/SPIRAL",
+      "destination": "/works/sculpture/spiral",
       "permanent": true
     },
     {
@@ -1100,6 +1119,16 @@
     {
       "source": "/NECO",
       "destination": "/works/sculpture/ribbon-in-a-reception-lobby",
+      "permanent": true
+    },
+    {
+      "source": "/raheja",
+      "destination": "/works/sculpture/spiral",
+      "permanent": true
+    },
+    {
+      "source": "/RAHEJA",
+      "destination": "/works/sculpture/spiral",
       "permanent": true
     },
     {

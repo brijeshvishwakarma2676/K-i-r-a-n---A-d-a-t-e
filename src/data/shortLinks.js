@@ -24,6 +24,7 @@ const ALIASES = {
   'nine-rivers': 'nine-sacred-rivers',
   'art-of-fluidity': 'ribbon-in-a-reception-lobby',
   neco: 'ribbon-in-a-reception-lobby',
+  raheja: 'spiral',
   'prerna-sthal': 'nine-sacred-rivers',
 }
 

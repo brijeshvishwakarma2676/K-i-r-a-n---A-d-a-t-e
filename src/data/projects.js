@@ -56,7 +56,7 @@ const RAW = [
   // SCULPTURE
   // Kiran Adate's own works, from his profile (2026): titles, sizes, materials and texts are his.
   { slug: 'freedom', process: 'metal', title: 'Freedom', discipline: 'sculpture', group: 'figures', medium: 'Stainless steel 316', dimensions: 'H 102 × W 78 × L 36 in',
-    views: ['Freedom', 'Freedom, in the gallery', 'Freedom on show, with Couple and Eternal Orbit behind'], images: ['kiran/freedom', 'kiran/freedom-gallery', 'kiran/freedom-on-show'],
+    views: ['Freedom', 'Freedom on show, with Couple and Eternal Orbit behind'], images: ['kiran/freedom', 'kiran/freedom-on-show'],
     description: [
       'Freedom is the expression of liberation, hope, and the courage to rise beyond limitations. The human figure, with its arms extended towards the sky, embodies openness, confidence, and an unrestrained spirit. The intricate wire structure symbolizes the complexity of human experiences, while the upward-reaching gesture reflects the desire to break boundaries and embrace endless possibilities.',
     ] },
@@ -66,13 +66,13 @@ const RAW = [
       'The sculpture symbolizes human ambition, strength, and the pursuit of infinite possibilities. The upward-reaching figure represents determination to overcome limitations, while the circular ring signifies infinity, unity, and continuity. The reflective stainless steel surface connects the artwork with its surroundings, celebrating the harmony between human potential and the universe.',
     ] },
   { slug: 'extraction-of-negative-energy', process: 'metal', title: 'Extraction of Negative Energy', discipline: 'sculpture', group: 'figures', medium: 'Stainless steel 316', dimensions: 'H 62 × W 42 × D 24 in',
-    views: ['Extraction of Negative Energy', 'Extraction of Negative Energy, in the gallery', 'Extraction of Negative Energy, another view'],
-    images: ['kiran/extraction-of-negative-energy', 'kiran/extraction-of-negative-energy-front', 'kiran/extraction-of-negative-energy-side'],
+    views: ['Extraction of Negative Energy', 'Extraction of Negative Energy, another view'],
+    images: ['kiran/extraction-of-negative-energy', 'kiran/extraction-of-negative-energy-side'],
     description: [
       'This sculpture represents the act of pulling out negative energy from within. The contorted human figure and the radiating wires symbolize an intense, invisible force extracting negativity, emotional burdens, and inner conflicts. The dynamic posture captures the struggle and release of this energy, expressing a journey from inner tension toward liberation, balance, and renewal.',
     ] },
   { slug: 'eternal-orbit', process: 'steel', title: 'Eternal Orbit', discipline: 'sculpture', group: 'abstract', medium: 'Stainless steel 316 + wooden base', dimensions: 'H 48 × D 16 in',
-    views: ['Eternal Orbit', 'Eternal Orbit, from the side', 'Eternal Orbit, in the gallery'], images: ['kiran/eternal-orbit', 'kiran/eternal-orbit-side', 'kiran/eternal-orbit-gallery'],
+    views: ['Eternal Orbit', 'Eternal Orbit, from the side'], images: ['kiran/eternal-orbit', 'kiran/eternal-orbit-side'],
     description: [
       'A celebration of balance, continuity, and the eternal rhythm of life. The flowing metallic forms create an infinite loop, while the suspended spheres represent moments, energies, or individuals moving within the larger cycle of existence. The sculpture explores the relationship between motion and stillness, individuality and unity. The intertwined curves symbolize the continuous journey of life, while the reflective spheres mirror the world around them—suggesting that we are all connected within an ever-changing cycle.',
     ] },
@@ -82,18 +82,18 @@ const RAW = [
       'This abstract kinetic sculpture explores the delicate relationship between movement and balance. Suspended at a single point of balance, its geometric forms create a dynamic interplay of tension, motion, and stability, expressing harmony within constant changes.',
     ] },
   { slug: 'hugging', process: 'stone', title: 'Hugging', discipline: 'sculpture', group: 'figures', medium: 'Black marble, one monolithic stone block', dimensions: 'H 29 × W 9 × L 16 in',
-    views: ['Hugging', 'Hugging, from the front', 'Hugging, from the side'], images: ['kiran/hugging', 'kiran/hugging-front', 'kiran/hugging-side'],
+    views: ['Hugging', 'Hugging, from the side'], images: ['kiran/hugging', 'kiran/hugging-side'],
     description: [
       '“The Emotion of Human Nature”',
       'This sculpture celebrates the universal human need for love, connection, and emotional security. The embracing figures express warmth, trust, and togetherness through their intertwined forms and gentle curves. Carved in stone, the sculpture captures an intimate moment where words become unnecessary, and emotions speak through touch. It reflects the essence of human nature—the desire to give love, receive comfort, and find strength in one another.',
     ] },
   { slug: 'spectator', process: 'stone', title: 'Spectator', discipline: 'sculpture', group: 'figures', medium: 'Black marble, one monolithic stone block', dimensions: 'H 35 × W 9 × L 14 in',
-    views: ['Spectator', 'Spectator, from the front'], images: ['kiran/spectator', 'kiran/spectator-front'],
+    views: ['Spectator'], images: ['kiran/spectator'],
     description: [
       'Carved from a single monolithic block of black marble, Spectator embodies the silent presence of an observer. Its layered textures and faceless form symbolize the complexity of human experiences and the emotions hidden beneath the surface. The sculpture invites reflection on the fine line between watching life unfold and actively participating in it.',
     ] },
   { slug: 'couple', process: 'cast', title: 'Couple', discipline: 'sculpture', group: 'figures', medium: 'Bronze', dimensions: 'H 30 × W 8 × L 19 in',
-    views: ['Couple', 'Couple, from the front'], images: ['kiran/couple', 'kiran/couple-front'],
+    views: ['Couple'], images: ['kiran/couple'],
     description: [
       'The sculpture represents the emotional bond between two individuals, symbolizing love, trust, and togetherness. Their close embrace and contrasting textures reflect the beauty of human relationships and the unspoken connection that unites two souls.',
     ] },
@@ -222,6 +222,23 @@ const RAW = [
     description: [
       'Fruit at many times its natural size, welded in the workshop from scrap metal. A bunch of grapes nearly as long as a man is tall, every grape a shell of small steel rings, with wire tendrils and leaves of fine rod; a pineapple drawn in arcs of wire under a crown of leaves; a star fruit standing whole beside a star-shaped slice of itself; and a fruit cut open to show its inside, the cut face a sunburst of rods.',
       'What was thrown away comes back as something to eat, at a size that makes it a landmark.',
+    ] },
+  // Kiran Adate's own text, word for word (sent 2026-12-02), with his workshop photographs of its making.
+  { slug: 'spiral', process: 'steel', title: 'Spiral', discipline: 'sculpture', group: 'abstract', featured: true,
+    medium: 'Stainless steel SS 316, mirror finish', dimensions: 'About 5 m tall', year: '2024–25', location: 'K Raheja Corp, Worli, Mumbai',
+    views: ['Spiral, at Worli, Mumbai'], images: ['kiran/spiral'],
+    makingIntro: 'From the first curved panels in the workshop to the finished spiral at Worli.',
+    making: [
+      { date: '', label: 'Forming', note: 'The curved panels of the spirals are cut and bent in the workshop.', id: 'kiran/spiral-forming' },
+      { date: '', label: 'Joining', note: 'The panels are fitted together and welded, curve by curve.', id: 'kiran/spiral-joining' },
+      { date: '', label: 'Polishing', note: 'The joined spiral is ground and polished to a mirror.', id: 'kiran/spiral-polishing' },
+      { date: '2024–25', label: 'In place', note: 'At Worli, Mumbai, opposite the Doordarshan Building.', id: 'kiran/spiral' },
+    ],
+    description: [
+      "A striking five-metre-tall stainless steel sculpture crafted in SS 316, featuring a highly polished mirror finish. The artwork comprises three interwoven spiral forms, seamlessly nested within one another to create a dynamic sense of movement, rhythm and visual harmony.",
+      "Engineered to achieve a remarkable single-point balance, the sculpture reflects a beautiful interplay of form, precision and structural ingenuity.",
+      "Commissioned by K Raheja Corp, the sculpture is located in Worli, Mumbai, opposite the Doordarshan Building.",
+      "Created during 2024–25, this project was a particularly rewarding experience, combining artistic vision with exceptional engineering and craftsmanship.",
     ] },
   // Kiran Adate's own text, word for word (sent 2026-12-01).
   { slug: 'gossip', process: 'steel', title: 'Gossip', discipline: 'sculpture', group: 'abstract', medium: 'Stainless steel 316', location: 'Yavatmal House, Nagpur',
@@ -406,6 +423,7 @@ const RAW = [
 const PORTFOLIO = [
   // Sculpture: Kiran Adate's own works from his profile first, then the public works and stone pieces
   'nine-sacred-rivers',
+  'spiral',
   'gossip',
   'freedom',
   'running-figure',

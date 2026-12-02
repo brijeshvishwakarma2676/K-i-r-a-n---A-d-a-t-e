@@ -3,7 +3,7 @@ import Seo, { breadcrumbLd, exhibitionLd } from '../components/Seo'
 import ArtImage from '../components/ArtImage'
 import { ClipReveal, SplitText } from '../components/Motion'
 import Invitation from '../sections/Invitation'
-import { dateRange, exhibitions, statusOf, yearOf } from '../data/exhibitions'
+import { dateRange, exhibitions, statusOf, yearOf, placeOf } from '../data/exhibitions'
 import { projectBySlug, workPath } from '../data/projects'
 import { useLang, useT } from '../i18n'
 import { useToday } from '../lib/useToday'
@@ -58,7 +58,7 @@ export default function Exhibitions() {
               <p className="mt-5 text-[1.02rem]">
                 {t(x.kind)}
                 <br />
-                {t(x.venue)}, {t(x.city)}
+                {placeOf(x, t)}
                 <br />
                 <span className="text-ink-soft">{dateRange(x, lang)}</span>
               </p>
@@ -84,7 +84,7 @@ export default function Exhibitions() {
                       <Link to={`/exhibitions/${x.slug}`} className="hover:text-geru">{t(x.title)}</Link>
                     </h3>
                     <p className="mt-2 text-[0.98rem]">
-                      {t(x.venue)}, {t(x.city)}.{x.start && <> <span className="text-ink-soft">{dateRange(x, lang)}</span></>}
+                      {placeOf(x, t)}.{x.start && <> <span className="text-ink-soft">{dateRange(x, lang)}</span></>}
                     </p>
                     <p className="mt-3 max-w-[48ch] text-[0.95rem] text-ink-soft">{t(x.text)}</p>
                     <ShownWorks x={x} />

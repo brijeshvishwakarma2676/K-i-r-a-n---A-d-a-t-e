@@ -5,11 +5,12 @@ import ArtImage from '../components/ArtImage'
 import AmbientVideo from '../components/AmbientVideo'
 import { ClipReveal, Parallax, Reveal, ScrollWords, SplitText } from '../components/Motion'
 import Invitation from '../sections/Invitation'
+import Collections from '../sections/Collections'
 import PressClippings from '../components/PressClippings'
 import { artist, site } from '../data/site'
 import { useLang, useT } from '../i18n'
 import { materials } from '../data/disciplines'
-import { dateRange, exhibitions } from '../data/exhibitions'
+import { dateRange, exhibitions, placeOf } from '../data/exhibitions'
 import { projectBySlug, workPath } from '../data/projects'
 
 // A work at full width between the statement and the materials.
@@ -84,6 +85,9 @@ export default function About() {
         </div>
       </div></section>
 
+      {/* The collections his work is in, given a section of their own (2026-12-02) */}
+      <div className="cv-auto pt-24 md:pt-32"><Collections /></div>
+
       <section aria-label={t('On site')} className="cv-auto">
         <ClipReveal>
           <Parallax amount={5} className="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]">
@@ -138,7 +142,7 @@ export default function About() {
           <div className="col-span-12 md:col-span-7 md:col-start-6">
             <SplitText as="h2" id="workshop-title" className="display text-[clamp(2.2rem,1.4rem+2.8vw,3.8rem)]" text="The workshop" />
             <Reveal as="p" className="mt-6 max-w-[52ch] text-[1.04rem]">
-              {t('The work is made in the workshop of {studio}, the studio {name} leads, at {place}, near {city}. Studio visits are by appointment.', { studio: site.studio, name: site.name, place: site.workshop.lines[1], city: site.basedIn })}
+              {t('The work is made in the workshop of {studio}, the studio {name} leads, at {place}, near {city}. Studio visits are by appointment.', { studio: site.studio, name: site.name, place: site.address.area, city: site.basedIn })}
             </Reveal>
           </div>
         </div>
@@ -159,7 +163,7 @@ export default function About() {
             <CvList title={t('Education')} rows={[{ year: artist.education.year, text: `${t(artist.education.course)}, ${t(artist.education.school)}` }]} />
             <CvList
               title={t('Major commissions')}
-              rows={[...artist.majorCommissions].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)).map((w) => ({
+              rows={[...artist.majorCommissions].sort((a, b) => (parseInt(b.year) || 0) - (parseInt(a.year) || 0)).map((w) => ({
                 year: w.year,
                 text: (
                   <>
@@ -197,7 +201,7 @@ export default function About() {
                 year: x.start.slice(0, 4),
                 text: (
                   <>
-                    <span className="label-title text-[1.14em]">{t(x.title)}</span>, {t(x.kind).toLowerCase()}, {t(x.venue)}, {t(x.city)}.{x.start?.length > 4 ? ` ${dateRange(x, lang)}` : ''}
+                    <span className="label-title text-[1.14em]">{t(x.title)}</span>, {t(x.kind).toLowerCase()}, {placeOf(x, t)}.{x.start?.length > 4 ? ` ${dateRange(x, lang)}` : ''}
                   </>
                 ),
               }))}
@@ -207,12 +211,6 @@ export default function About() {
               <PressClippings items={artist.press} className="mt-4" />
             </div>
             <div>
-              <h3 className="caption">{t('Collections')}</h3>
-              <ul className="mb-16 mt-3">
-                {artist.collections.map((c) => (
-                  <li key={c} className="border-b border-stone py-2.5 text-[0.98rem] first:border-t">{t(c)}</li>
-                ))}
-              </ul>
               <h3 className="caption">{t('Selected commissions')}</h3>
               <ul className="mt-3 columns-1 gap-x-8 sm:columns-2">
                 {artist.commissions.map((c) => (
