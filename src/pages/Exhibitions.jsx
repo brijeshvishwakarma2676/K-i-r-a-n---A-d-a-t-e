@@ -3,7 +3,7 @@ import Seo, { breadcrumbLd, exhibitionLd } from '../components/Seo'
 import ArtImage from '../components/ArtImage'
 import { ClipReveal, SplitText } from '../components/Motion'
 import Invitation from '../sections/Invitation'
-import { dateRange, exhibitions, statusOf, yearOf, placeOf } from '../data/exhibitions'
+import { dateRange, exhibitions, statusOf, yearOf, placeOf, hasStory } from '../data/exhibitions'
 import { projectBySlug, workPath } from '../data/projects'
 import { useLang, useT } from '../i18n'
 import { useToday } from '../lib/useToday'
@@ -88,7 +88,7 @@ export default function Exhibitions() {
                     </p>
                     <p className="mt-3 max-w-[48ch] text-[0.95rem] text-ink-soft">{t(x.text)}</p>
                     <ShownWorks x={x} />
-                    <Link to={`/exhibitions/${x.slug}`} className="arrow-link mt-6 flex w-fit text-[1.1rem]">{t(x.story ? 'The opening day' : 'About the exhibition')}</Link>
+                    <Link to={`/exhibitions/${x.slug}`} className="arrow-link mt-6 flex w-fit text-[1.1rem]">{t(hasStory(x) ? 'The opening day' : 'About the exhibition')}</Link>
                   </div>
                   {x.image && (
                     <Link to={`/exhibitions/${x.slug}`} className="col-span-8 block sm:col-span-6 md:col-span-4 md:col-start-9" aria-label={t('{title}: the opening day', { title: t(x.title) })}>

@@ -218,7 +218,7 @@ export default function Hero() {
               aria-roledescription={SHOW_WORK ? 'slide' : undefined}
               aria-label={SHOW_WORK ? t('{n} of {total}, {name}', { n: 1, total: 2, name: SCENES[0] }) : undefined}
               style={reduce ? undefined : { x: figureX, y: wide ? sinkY : nameY }}
-              className="absolute inset-0 md:inset-auto md:bottom-0 md:right-[5vw] md:h-[min(90svh,62vw)] lg:right-[7vw]"
+              className="absolute inset-0 md:inset-auto md:bottom-0 md:right-[5vw] md:h-[min(90svh,62vw)] md:portrait:h-[min(64svh,82vw)] lg:right-[7vw]"
               exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.8, ease } }}
             >
               {/* Warm light breathing behind the figure */}

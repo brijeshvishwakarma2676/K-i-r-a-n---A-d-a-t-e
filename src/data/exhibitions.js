@@ -244,6 +244,33 @@ export const dateOf = (iso, lang = 'en') => fmt(iso, { day: 'numeric', month: 'l
 // Where a show was: venue and city, or the city alone when the venue is not known.
 export const placeOf = (x, t = (v) => v) => [x.venue, x.city].filter(Boolean).map((v) => t(v)).join(', ')
 
+/*
+  Sample content stays in the data (the structure of a page, ready for the real material) but is not
+  shown while SHOW_SAMPLE is false: no placeholder pictures, no "Name to come", no sample texts.
+  Set it to true to preview a page with its sample parts. `visible(x)` is what a page may show.
+*/
+export const SHOW_SAMPLE = false
+export function visible(x) {
+  const story = x.story || {}
+  const real = (item) => SHOW_SAMPLE || !item.sample
+  const photo = (image) => SHOW_SAMPLE || Boolean(image?.id) // a placeholder picture has no photograph id
+  const isSample = !!x.sample && !SHOW_SAMPLE // the page's own story texts are sample while x.sample
+  const day = (story.day || []).filter(real).map((s) => (photo(s.image) ? s : { ...s, image: undefined }))
+  return {
+    sample: !!x.sample && SHOW_SAMPLE,
+    intro: isSample ? null : story.intro,
+    day: day.length > 1 ? day : [], // a single step is not a story
+    moments: (story.moments || []).filter((m) => real(m) && photo(m.image)),
+    words: isSample ? [] : story.words || [],
+    guests: (x.guests || []).filter(real),
+  }
+}
+// Whether a show has a story of its own day to tell (photographs or a timeline) once sample parts are hidden.
+export const hasStory = (x) => {
+  const v = visible(x)
+  return v.day.length > 0 || v.moments.length > 0
+}
+
 export const yearOf = (x) => (x.start ? Number(x.start.slice(0, 4)) : null)
 
 // The exhibition to feature on the home page: a current one, else the next upcoming, else the latest.

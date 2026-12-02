@@ -8,7 +8,7 @@ import { ClipReveal, Reveal, SplitText } from '../components/Motion'
 import Invitation from '../sections/Invitation'
 import NotFound from './NotFound'
 import useOverlay from '../hooks/useOverlay'
-import { dateOf, dateRange, exhibitions, statusOf, placeOf } from '../data/exhibitions'
+import { dateOf, dateRange, exhibitions, placeOf, statusOf, visible } from '../data/exhibitions'
 import { projectBySlug } from '../data/projects'
 import { useLang, useT } from '../i18n'
 import { useToday } from '../lib/useToday'
@@ -45,10 +45,13 @@ export default function Exhibition() {
   const x = exhibitions.find((e) => e.slug === slug)
   if (!x) return <NotFound />
 
-  const story = x.story || {}
-  const sample = !!x.sample
-  const day = story.day || []
-  const moments = story.moments || []
+  // Only what may be shown: sample parts are hidden while SHOW_SAMPLE is off (exhibitions.js).
+  const shown = visible(x)
+  const story = { intro: shown.intro, words: shown.words }
+  const sample = shown.sample
+  const day = shown.day
+  const moments = shown.moments
+  const guests = shown.guests
   const works = x.works.map((s) => projectBySlug[s]).filter(Boolean)
   // The viewer shows the header picture, then the photographs of the day: the timeline's, then the moments.
   const lead = x.image ? [{ ...x.image, caption: t(x.imageCaption || x.image.alt) }] : []
@@ -60,7 +63,7 @@ export default function Exhibition() {
   const open = photos.open ? photos.state.view ?? 0 : null
   const openAt = (i) => photos.show({ view: i })
   const status = statusOf(x, today)
-  const chief = x.guests?.find((g) => g.chief)
+  const chief = guests.find((g) => g.chief)
   const facts = [
     x.opening && { term: 'Opening', value: <>{dateOf(x.opening.date, lang)}{x.opening.time && <>, {x.opening.time}</>}</> },
     chief && { term: 'Chief guest', value: <>{chief.name}<span className="block text-ink-soft">{t(chief.role.replace(/^Chief guest, /, ''))}</span></> },
@@ -77,7 +80,7 @@ export default function Exhibition() {
       <Seo
         title={x.title}
         description={`${x.title}: ${x.kind.toLowerCase()} at ${placeOf(x)}${x.start ? `, ${dateRange(x)}` : ''}. ${x.text || ''}`}
-        noindex={sample}
+        noindex={!!x.sample && sample}
         jsonLd={[exhibitionLd(x), breadcrumbLd([{ name: 'Exhibitions', path: '/exhibitions' }, { name: x.title, path: `/exhibitions/${x.slug}` }])]}
       />
 
@@ -174,12 +177,12 @@ export default function Exhibition() {
         </section>
       )}
 
-      {x.guests?.length > 0 && (
+      {guests.length > 0 && (
         <section aria-labelledby="guests-title" className="cv-auto wrap py-24 md:py-36">
           <div className="grid grid-cols-12 gap-x-6 gap-y-10">
             <SplitText as="h2" id="guests-title" className="display col-span-12 text-[clamp(2.4rem,1.4rem+3.2vw,4.4rem)] md:col-span-4" text="Guests" />
             <ul className="col-span-12 md:col-span-8">
-              {x.guests.map((g, i) => (
+              {guests.map((g, i) => (
                 <Reveal as="li" key={i} className="grid grid-cols-12 gap-x-6 border-b border-stone py-6 first:border-t">
                   <p className={`label-title col-span-12 text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] leading-tight sm:col-span-6 ${g.sample ? 'text-ink-soft' : ''}`}>
                     {t(g.name)}

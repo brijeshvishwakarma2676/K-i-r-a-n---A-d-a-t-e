@@ -1,9 +1,10 @@
 // Photographs of the studio's work, copied from the optimised set in site-v4 (public/img).
 // id -> { w, h: original size, color: dominant colour shown while loading, files: { width: url } }
 // To add a photo: put WebP files in public/img and add an entry here, then use its id in projects.js.
+// portrait/kiran-adate-resume: the photograph from his resume (2 Sep 2025), on About (2026-12-02).
 // The client's own photographs (ids kiran/…) come from clientImages.js, made by scripts/import-client-images.py.
 import { clientImages } from './clientImages.js'
-const studioImages = {"portrait/kiran-adate-seated":{"w":1340,"h":1700,"color":"#ECE9E3","files":{"480":"/img/portrait/kiran-adate-seated-480.webp","800":"/img/portrait/kiran-adate-seated-800.webp","1340":"/img/portrait/kiran-adate-seated-1340.webp"}},"portrait/kiran-adate":{"w":1074,"h":1465,"color":"#ECE9E3","files":{"480":"/img/portrait/kiran-adate-480.webp","800":"/img/portrait/kiran-adate-800.webp","1074":"/img/portrait/kiran-adate-1074.webp"}},
+const studioImages = {"portrait/kiran-adate-resume":{"w":635,"h":944,"color":"#88818c","files":{"480":"/img/portrait/kiran-adate-resume-480.webp","635":"/img/portrait/kiran-adate-resume-635.webp"}},"portrait/kiran-adate-seated":{"w":1340,"h":1700,"color":"#ECE9E3","files":{"480":"/img/portrait/kiran-adate-seated-480.webp","800":"/img/portrait/kiran-adate-seated-800.webp","1340":"/img/portrait/kiran-adate-seated-1340.webp"}},"portrait/kiran-adate":{"w":1074,"h":1465,"color":"#ECE9E3","files":{"480":"/img/portrait/kiran-adate-480.webp","800":"/img/portrait/kiran-adate-800.webp","1074":"/img/portrait/kiran-adate-1074.webp"}},
   "gallery/sculptures/67":{"w":966,"h":1288,"color":"#586868","files":{"480":"/img/gallery/sculptures/67-480.14264204.webp","960":"/img/gallery/sculptures/67-960.14264204.webp"}},
   "gallery/sculptures/68":{"w":966,"h":1288,"color":"#a8a8a8","files":{"480":"/img/gallery/sculptures/68-480.ca6dc708.webp","960":"/img/gallery/sculptures/68-960.ca6dc708.webp"}},
   "gallery/sculptures/69":{"w":966,"h":1288,"color":"#586878","files":{"480":"/img/gallery/sculptures/69-480.7bc4df2d.webp","960":"/img/gallery/sculptures/69-960.7bc4df2d.webp"}},

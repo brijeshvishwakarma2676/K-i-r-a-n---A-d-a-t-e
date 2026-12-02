@@ -6,22 +6,21 @@ import AmbientVideo from '../components/AmbientVideo'
 import { ClipReveal, Parallax, Reveal, ScrollWords, SplitText } from '../components/Motion'
 import Invitation from '../sections/Invitation'
 import Collections from '../sections/Collections'
+import Journey from '../sections/Journey'
 import PressClippings from '../components/PressClippings'
 import { artist, site } from '../data/site'
-import { useLang, useT } from '../i18n'
+import { useT } from '../i18n'
 import { materials } from '../data/disciplines'
-import { dateRange, exhibitions, placeOf } from '../data/exhibitions'
-import { projectBySlug, workPath } from '../data/projects'
 
 // A work at full width between the statement and the materials.
 const siteImage = { id: 'kiran/freedom-of-press-night-close', alt: 'Statue of Freedom of Press, Butibori, Nagpur, at night', position: '50% 18%' }
 const workshopImage = { id: 'kiran/hawker-workshop', alt: 'Building up the Sculpture of Hawker in the workshop, 2007' }
-
-const shows = [...exhibitions].sort((a, b) => (a.start < b.start ? 1 : -1))
+// The page opens with Kiran Adate himself: the photograph from his resume (2026-12-02). The close-up
+// of carving with a pointing machine (artist.portrait) moved to The workshop.
+const portraitImage = { id: 'portrait/kiran-adate-resume', alt: 'Kiran Adate', position: '50% 30%' }
 
 export default function About() {
   const t = useT()
-  const { lang } = useLang()
   return (
     <>
       <Seo
@@ -44,14 +43,14 @@ export default function About() {
           <p className="caption mt-4">
             {t('Founder of {studio}, Mumbai, since {year}.', { studio: site.studio, year: site.since })}
           </p>
-          <Reveal as="figure" delay={0.6} className="mt-auto max-w-[32ch] pt-12">
-            <blockquote className="lede">“{t(artist.lead)}”</blockquote>
-            <figcaption className="caption mt-4">{t(artist.statementSource)}</figcaption>
+          {/* His own one-line introduction, from his resume (the statement's first line is below) */}
+          <Reveal as="figure" delay={0.6} className="mt-auto max-w-[44ch] pt-12">
+            <blockquote className="lede text-[clamp(1.35rem,1.05rem+1vw,1.85rem)]">“{t(artist.shortBio)}”</blockquote>
+            <figcaption className="caption mt-4">{site.name}</figcaption>
           </Reveal>
         </div>
         <figure className="col-span-10 col-start-3 sm:col-span-7 sm:col-start-6 md:col-span-4 md:col-start-9">
-          <ArtImage image={artist.portrait} ratio="3/4" priority sizes="(min-width: 768px) 33vw, 85vw" />
-          <figcaption className="caption mt-3">{t(artist.portrait.alt)}</figcaption>
+          <ArtImage image={portraitImage} ratio="3/4" priority sizes="(min-width: 768px) 33vw, 85vw" />
         </figure>
       </header>
 
@@ -135,11 +134,15 @@ export default function About() {
 
       <section aria-labelledby="workshop-title" className="cv-auto bg-paper py-28 md:py-40">
         <div className="wrap grid grid-cols-12 gap-x-6 gap-y-12">
-          <figure className="col-span-12 sm:col-span-8 md:col-span-4">
-            <ArtImage image={workshopImage} ratio="3/4" sizes="(min-width: 768px) 33vw, 100vw" />
-            <figcaption className="caption mt-3">{t(workshopImage.alt)}</figcaption>
-          </figure>
-          <div className="col-span-12 md:col-span-7 md:col-start-6">
+          <div className="col-span-12 grid grid-cols-2 gap-4 md:col-span-6 md:gap-6">
+            {[workshopImage, artist.portrait].map((img, i) => (
+              <figure key={img.id} className={i ? 'mt-[18%]' : ''}>
+                <ArtImage image={img} ratio="3/4" sizes="(min-width: 768px) 25vw, 50vw" />
+                <figcaption className="caption mt-3">{t(img.alt)}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="col-span-12 md:col-span-5 md:col-start-8">
             <SplitText as="h2" id="workshop-title" className="display text-[clamp(2.2rem,1.4rem+2.8vw,3.8rem)]" text="The workshop" />
             <Reveal as="p" className="mt-6 max-w-[52ch] text-[1.04rem]">
               {t('The work is made in the workshop of {studio}, the studio {name} leads, at {place}, near {city}. Studio visits are by appointment.', { studio: site.studio, name: site.name, place: site.address.area, city: site.basedIn })}
@@ -151,7 +154,7 @@ export default function About() {
       <section aria-labelledby="record-title" className="cv-auto wrap py-28 md:py-40">
         <div className="grid grid-cols-12 gap-x-6 gap-y-12">
           <div className="col-span-12 md:col-span-4">
-            <SplitText as="h2" id="record-title" className="display text-[clamp(2.2rem,1.4rem+2.8vw,3.8rem)]" text="Record" />
+            <SplitText as="h2" id="record-title" className="display text-[clamp(2.2rem,1.4rem+2.8vw,3.8rem)]" text="Journey" />
             <Link to="/exhibitions" className="text-link mt-8 inline-block text-[0.95rem]">{t('Exhibitions')}</Link>
             {[site.pdfs.profile, site.pdfs.portfolio].map((pdf, i) => (
               <a key={pdf.href} href={pdf.href} download className={`arrow-link flex w-fit ${i ? 'mt-4' : 'mt-8'}`}>
@@ -160,52 +163,8 @@ export default function About() {
             ))}
           </div>
           <div className="col-span-12 space-y-16 md:col-span-7 md:col-start-6">
-            <CvList title={t('Education')} rows={[{ year: artist.education.year, text: `${t(artist.education.course)}, ${t(artist.education.school)}` }]} />
-            <CvList
-              title={t('Major commissions')}
-              rows={[...artist.majorCommissions].sort((a, b) => (parseInt(b.year) || 0) - (parseInt(a.year) || 0)).map((w) => ({
-                year: w.year,
-                text: (
-                  <>
-                    {w.slug ? (
-                      <Link to={workPath(projectBySlug[w.slug])} className="label-title text-[1.14em] hover:text-geru">{t(projectBySlug[w.slug].title)}</Link>
-                    ) : (
-                      <span className="label-title text-[1.14em]">{t(w.title)}</span>
-                    )}
-                    , {t(w.place)}
-                  </>
-                ),
-              }))}
-            />
-            <CvList title={t('Awards and honours')} rows={artist.awards.map((a) => ({ year: a.year, text: t(a.text) }))} />
-            <CvList
-              title={t('Public works')}
-              rows={artist.publicWorks.map((w) => ({
-                year: w.year,
-                text: (
-                  <>
-                    <Link to={workPath(projectBySlug[w.slug])} className="label-title text-[1.14em] hover:text-geru">{t(projectBySlug[w.slug].title)}</Link>, {t(w.place)}
-                  </>
-                ),
-              }))}
-            />
-            <CvList
-              title={t('Studio')}
-              rows={[
-                { year: site.since, text: t('{studio} founded in {city}', { studio: site.studio, city: site.basedIn }) },
-              ]}
-            />
-            <CvList
-              title={t('Exhibitions')}
-              rows={shows.map((x) => ({
-                year: x.start.slice(0, 4),
-                text: (
-                  <>
-                    <span className="label-title text-[1.14em]">{t(x.title)}</span>, {t(x.kind).toLowerCase()}, {placeOf(x, t)}.{x.start?.length > 4 ? ` ${dateRange(x, lang)}` : ''}
-                  </>
-                ),
-              }))}
-            />
+            {/* Education, studio, awards, works and exhibitions as one timeline (2026-12-02) */}
+            <Journey />
             <div>
               <h3 className="caption">{t('Press')}</h3>
               <PressClippings items={artist.press} className="mt-4" />
@@ -224,22 +183,5 @@ export default function About() {
 
       <Invitation />
     </>
-  )
-}
-
-function CvList({ title, rows }) {
-  if (!rows.length) return null
-  return (
-    <div>
-      <h3 className="caption">{title}</h3>
-      <ol className="mt-3">
-        {rows.map((r, i) => (
-          <li key={i} className="grid grid-cols-[4.5rem_1fr] gap-6 border-b border-stone py-3 first:border-t">
-            <span className="text-[0.95rem] tabular-nums text-ink-soft">{r.year}</span>
-            <span className="text-[1rem]">{r.text}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
   )
 }
