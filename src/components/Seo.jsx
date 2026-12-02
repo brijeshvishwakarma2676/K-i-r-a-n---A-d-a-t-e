@@ -198,6 +198,19 @@ export const exhibitionLd = (x) => ({
   url: `${site.url}/exhibitions/${x.slug}`,
 })
 
+// A film on YouTube, for search engines' video results.
+export const videoLd = (f) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: f.title,
+  description: `${f.title}. A film by ${f.by}.`,
+  thumbnailUrl: `${site.url}${f.poster.src}`,
+  uploadDate: f.date,
+  duration: f.duration,
+  embedUrl: `https://www.youtube.com/embed/${f.youtube}`,
+  contentUrl: `https://www.youtube.com/watch?v=${f.youtube}`,
+})
+
 // "4:00 pm" -> "16:00"
 function to24(time) {
   const m = /(\d+):(\d+)\s*(am|pm)/i.exec(time)

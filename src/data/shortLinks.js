@@ -20,7 +20,6 @@ const ALIASES = {
   hawker: 'sculpture-of-hawker',
   'freedom-of-press': 'statue-of-freedom-of-press',
   gandhi: 'gandhi-statue',
-  saraswati: 'saraswati-with-veena',
   'nine-rivers': 'nine-sacred-rivers',
   'art-of-fluidity': 'ribbon-in-a-reception-lobby',
   neco: 'ribbon-in-a-reception-lobby',

@@ -38,7 +38,8 @@ export const allDisciplines = [
       { slug: 'abstract', name: 'Abstract & contemporary' },
       { slug: 'nature', name: 'Garden & nature' },
     ],
-    cover: pic('kiran/two-torsos', 'Two torsos, a stone sculpture by Kiran Adate, 2012', '50% 40%'),
+    // Header photos are not the covers of works listed below them, so no photo shows twice on the page.
+    cover: pic('kiran/expectant-couple-front', 'Expectant couple, a stone sculpture by Kiran Adate, in the stone yard', '50% 40%'),
     context: pic('kiran/hawker-detail', 'Sculpture of Hawker by Kiran Adate, detail against the sky', '50% 35%'),
   },
   {
@@ -64,8 +65,9 @@ export const allDisciplines = [
       { slug: 'murals', name: 'Murals' },
       { slug: 'wall-features', name: 'Wall features' },
     ],
-    cover: pic('gallery/wall_murals/34', 'Carved relief wall, full length, by Kiran Adate'),
-    context: pic('gallery/wall_murals/9', 'Metal leaf wall installation, by Kiran Adate'),
+    // Not the covers of the works listed below (each photo once on a page).
+    cover: pic('kiran/soaring-higher-bird', 'Soaring Higher, a stainless steel mural by Kiran Adate: the soaring bird'),
+    context: pic('kiran/flowing-wall-room', 'Flowing wall installation in a bedroom, by Kiran Adate'),
   },
   {
     slug: 'planters',

@@ -91,9 +91,14 @@ export default function Exhibitions() {
                     <ShownWorks x={x} />
                     {!hasStory(x) && <Link to={`/exhibitions/${x.slug}`} className="arrow-link mt-6 flex w-fit text-[1.1rem]">{t('About the exhibition')}</Link>}
                   </div>
-                  {x.image && (
+                  {(x.film || x.image) && (
                     <Link to={`/exhibitions/${x.slug}`} className="col-span-8 block sm:col-span-6 md:col-span-4 md:col-start-9" aria-label={t('{title}: photographs', { title: t(x.title) })}>
-                      <ArtImage image={x.image} ratio="4/3" sizes="(min-width: 768px) 25vw, 66vw" />
+                      {/* A show with a film: its landscape still (the title reads whole); else the poster */}
+                      {x.film ? (
+                        <img src={x.film.poster.src} srcSet={x.film.poster.srcSet} sizes="(min-width: 768px) 25vw, 66vw" alt={x.film.title} loading="lazy" decoding="async" className="aspect-video w-full bg-stone object-cover" />
+                      ) : (
+                        <ArtImage image={x.image} ratio="4/3" sizes="(min-width: 768px) 25vw, 66vw" />
+                      )}
                     </Link>
                   )}
                 </li>

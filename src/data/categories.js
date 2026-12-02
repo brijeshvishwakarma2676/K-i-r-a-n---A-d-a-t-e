@@ -47,10 +47,6 @@ const CATEGORY_OF = {
   'fruits-from-scrap-metal': 'steel',
   'sculpture-of-hawker': 'steel',
   'lion-of-machine-parts': 'steel',
-  'rhinoceros-in-metal-mesh': 'steel',
-  'figure-with-kites': 'steel',
-  'leaping-figure': 'steel',
-  'abstract-ring-form': 'steel',
 
   // Stone: material given as stone or marble
   hugging: 'stone',
@@ -62,6 +58,7 @@ const CATEGORY_OF = {
   'stone-column': 'stone',
   'stylised-ganesha': 'stone', // pale stone on a marble plinth (description and photograph)
   'nine-sacred-rivers': 'stone', // confirmed by the studio (2026-12-02)
+  'embracing-couple': 'stone', // moved to Stone on the studio's word (2026-12-02)
 
   // Others: bronze and cast works (Couple and the Portrait statue: not stone, Kiran Adate, 2026-12-02)
   couple: 'others',
@@ -70,12 +67,9 @@ const CATEGORY_OF = {
   'buddha-head': 'others',
   'gandhi-statue': 'others',
   // Others: material not known yet (to confirm: CONTENT-TO-CONFIRM.md)
-  'saraswati-with-veena': 'others',
   'twisted-ribbon-form': 'others',
-  'columns-of-climbing-figures': 'others',
   'wall-of-climbing-figures': 'others',
   'reclining-ganesha': 'others',
-  'embracing-couple': 'others',
   'runner-around-a-column': 'others',
   'tall-standing-figure': 'others',
   // Murals and wall features: by their material where it is given (Soaring Higher, stainless

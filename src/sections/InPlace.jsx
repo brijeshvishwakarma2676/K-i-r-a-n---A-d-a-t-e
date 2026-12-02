@@ -19,10 +19,7 @@ export const sited = [
   ['running-figure', 0],
   ['spiral', 0],
   ['runner-around-a-column', 0],
-  ['columns-of-climbing-figures', 0],
-  ['carved-relief-wall-full-length', 0],
   ['polished-oval-with-an-opening', 0],
-  ['metal-leaf-wall-installation', 0],
   ['tall-standing-figure', 0],
 ]
 

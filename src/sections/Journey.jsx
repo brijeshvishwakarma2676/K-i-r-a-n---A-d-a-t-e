@@ -47,7 +47,9 @@ const JOURNEY = entries()
 const KIND_ORDER = ['Education', 'Studio', 'Work', 'Award']
 const rank = (e) => (KIND_ORDER.includes(e.kind) ? KIND_ORDER.indexOf(e.kind) : 1.5) // exhibitions after works
 
-export default function Journey() {
+// `shown`: ids of photographs the page already shows elsewhere; those works get no thumbnail here,
+// so no photograph appears twice on a page.
+export default function Journey({ shown = new Set() }) {
   const t = useT()
   const { lang } = useLang()
   return (
@@ -58,7 +60,7 @@ export default function Journey() {
           <ul className="space-y-5">
             {[...items].sort((a, b) => rank(a) - rank(b)).map((e) => (
               <li key={`${e.kind}-${e.title}`} className="flex items-start gap-4">
-                {e.project && (
+                {e.project && !shown.has(e.project.cover?.id) && (
                   <Link to={workPath(e.project)} className="block w-14 shrink-0 sm:w-16" tabIndex={-1} aria-hidden="true">
                     <ArtImage image={e.project.cover} ratio="1/1" sizes="64px" tag={false} />
                   </Link>

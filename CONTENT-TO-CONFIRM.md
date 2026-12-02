@@ -11,6 +11,31 @@ items still need the owner's confirmation or input before launch.
   an event on 3 to 6 December (Delhi or Gujarat). Send its name, venue and dates today and it goes
   on the home page and the Exhibitions page as "Upcoming", with its own page.
 
+## New stone works (added 2026-12-02)
+
+- Five stone works are on the Works page under Stone sculpture. **Emotions** is named by the press;
+  the others have working titles from the photographs. What are their real names, stone, size and year?
+  - **Mother and child**: expectant mother in black marble, a small ribbed grey figure behind her
+    (also shown at Dynamic Divine)
+  - **Family**: tall black marble group of figures (also shown at Dynamic Divine)
+  - **Couple in grey and gold**: expectant mother in grey stone, held by a gold-ribbed figure
+  - **Ribbed torso**: faceless torso with copper and silver ribs. Is it stone?
+- Two photos sent with them are Hugging, already on the site; they were not added again.
+
+## Removed on request (2026-12-02)
+
+- Eleven works are off the site, with their photographs and short links: Figure with kites, Leaping
+  figure, Abstract ring form, Rhinoceros in metal mesh, Saraswati with veena, Columns of climbing
+  figures, Carved relief wall (full length), Figurative relief panel (GRC), Relief frieze wall (GRC),
+  Floral relief panel, Metal leaf wall installation. They are in git history if any comes back.
+
+## Films of the exhibitions (added 2026-12-02)
+
+- Two YouTube films are on the exhibition pages: Art Circle Media's film of Dynamic Divine, and
+  Kala Samvad's film of Life – Journey of Emotions (2023).
+- **2023 show:** its dates (11 to 17 April 2023) and "second solo show" are from the description of
+  Kala Samvad's film. Are they right?
+
 ## Dynamic Divine photographs (added 2026-12-02)
 
 - 19 photographs of the show and 3 press pages (Art Affairs, Art Blogazine, Art Gazette) are on
@@ -162,7 +187,8 @@ texts, sizes and materials. Only these slips were corrected; please confirm:
   material of these is not known, so they are in Others until confirmed; please say for each if it
   is stone, steel, bronze, fibre (FRP) or something else: Saraswati with veena,
   Twisted ribbon form, Columns of climbing figures, Wall of climbing figures, Reclining Ganesha,
-  Embracing couple, Runner around a column, Tall standing figure.
+  Runner around a column, Tall standing figure. (Embracing couple: moved to Stone sculpture on the
+  studio's word, 2026-12-02.)
   Placed in Stone sculpture on the studio's word (2026-12-02): Nine Sacred Rivers, Portrait statue,
   and Couple, whose material the profile gives as Bronze: which is right?
   Sorted from their photographs, also to confirm: Stylised Ganesha as stone; Figure in flight,

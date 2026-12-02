@@ -382,6 +382,56 @@
       "permanent": true
     },
     {
+      "source": "/emotions",
+      "destination": "/works/sculpture/emotions",
+      "permanent": true
+    },
+    {
+      "source": "/EMOTIONS",
+      "destination": "/works/sculpture/emotions",
+      "permanent": true
+    },
+    {
+      "source": "/mother-and-child",
+      "destination": "/works/sculpture/mother-and-child",
+      "permanent": true
+    },
+    {
+      "source": "/MOTHER-AND-CHILD",
+      "destination": "/works/sculpture/mother-and-child",
+      "permanent": true
+    },
+    {
+      "source": "/family",
+      "destination": "/works/sculpture/family",
+      "permanent": true
+    },
+    {
+      "source": "/FAMILY",
+      "destination": "/works/sculpture/family",
+      "permanent": true
+    },
+    {
+      "source": "/couple-in-grey-and-gold",
+      "destination": "/works/sculpture/couple-in-grey-and-gold",
+      "permanent": true
+    },
+    {
+      "source": "/COUPLE-IN-GREY-AND-GOLD",
+      "destination": "/works/sculpture/couple-in-grey-and-gold",
+      "permanent": true
+    },
+    {
+      "source": "/ribbed-torso",
+      "destination": "/works/sculpture/ribbed-torso",
+      "permanent": true
+    },
+    {
+      "source": "/RIBBED-TORSO",
+      "destination": "/works/sculpture/ribbed-torso",
+      "permanent": true
+    },
+    {
       "source": "/expectant-couple",
       "destination": "/works/sculpture/expectant-couple",
       "permanent": true
@@ -492,36 +542,6 @@
       "permanent": true
     },
     {
-      "source": "/rhinoceros-in-metal-mesh",
-      "destination": "/works/sculpture/rhinoceros-in-metal-mesh",
-      "permanent": true
-    },
-    {
-      "source": "/RHINOCEROS-IN-METAL-MESH",
-      "destination": "/works/sculpture/rhinoceros-in-metal-mesh",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-027",
-      "destination": "/works/sculpture/rhinoceros-in-metal-mesh",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-027",
-      "destination": "/works/sculpture/rhinoceros-in-metal-mesh",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-028",
-      "destination": "/works/sculpture/rhinoceros-in-metal-mesh",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-028",
-      "destination": "/works/sculpture/rhinoceros-in-metal-mesh",
-      "permanent": true
-    },
-    {
       "source": "/stylised-ganesha",
       "destination": "/works/sculpture/stylised-ganesha",
       "permanent": true
@@ -602,36 +622,6 @@
       "permanent": true
     },
     {
-      "source": "/figure-with-kites",
-      "destination": "/works/sculpture/figure-with-kites",
-      "permanent": true
-    },
-    {
-      "source": "/FIGURE-WITH-KITES",
-      "destination": "/works/sculpture/figure-with-kites",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-035",
-      "destination": "/works/sculpture/figure-with-kites",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-035",
-      "destination": "/works/sculpture/figure-with-kites",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-036",
-      "destination": "/works/sculpture/figure-with-kites",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-036",
-      "destination": "/works/sculpture/figure-with-kites",
-      "permanent": true
-    },
-    {
       "source": "/buddha-head",
       "destination": "/works/sculpture/buddha-head",
       "permanent": true
@@ -649,26 +639,6 @@
     {
       "source": "/IFA-SC-064",
       "destination": "/works/sculpture/buddha-head",
-      "permanent": true
-    },
-    {
-      "source": "/leaping-figure",
-      "destination": "/works/sculpture/leaping-figure",
-      "permanent": true
-    },
-    {
-      "source": "/LEAPING-FIGURE",
-      "destination": "/works/sculpture/leaping-figure",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-019",
-      "destination": "/works/sculpture/leaping-figure",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-019",
-      "destination": "/works/sculpture/leaping-figure",
       "permanent": true
     },
     {
@@ -742,26 +712,6 @@
       "permanent": true
     },
     {
-      "source": "/saraswati-with-veena",
-      "destination": "/works/sculpture/saraswati-with-veena",
-      "permanent": true
-    },
-    {
-      "source": "/SARASWATI-WITH-VEENA",
-      "destination": "/works/sculpture/saraswati-with-veena",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-002",
-      "destination": "/works/sculpture/saraswati-with-veena",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-002",
-      "destination": "/works/sculpture/saraswati-with-veena",
-      "permanent": true
-    },
-    {
       "source": "/sliced-figures-on-a-rock",
       "destination": "/works/sculpture/sliced-figures-on-a-rock",
       "permanent": true
@@ -782,26 +732,6 @@
       "permanent": true
     },
     {
-      "source": "/columns-of-climbing-figures",
-      "destination": "/works/sculpture/columns-of-climbing-figures",
-      "permanent": true
-    },
-    {
-      "source": "/COLUMNS-OF-CLIMBING-FIGURES",
-      "destination": "/works/sculpture/columns-of-climbing-figures",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-006",
-      "destination": "/works/sculpture/columns-of-climbing-figures",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-006",
-      "destination": "/works/sculpture/columns-of-climbing-figures",
-      "permanent": true
-    },
-    {
       "source": "/wall-of-climbing-figures",
       "destination": "/works/sculpture/wall-of-climbing-figures",
       "permanent": true
@@ -819,26 +749,6 @@
     {
       "source": "/IFA-SC-056",
       "destination": "/works/sculpture/wall-of-climbing-figures",
-      "permanent": true
-    },
-    {
-      "source": "/abstract-ring-form",
-      "destination": "/works/sculpture/abstract-ring-form",
-      "permanent": true
-    },
-    {
-      "source": "/ABSTRACT-RING-FORM",
-      "destination": "/works/sculpture/abstract-ring-form",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-sc-013",
-      "destination": "/works/sculpture/abstract-ring-form",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-SC-013",
-      "destination": "/works/sculpture/abstract-ring-form",
       "permanent": true
     },
     {
@@ -902,106 +812,6 @@
       "permanent": true
     },
     {
-      "source": "/carved-relief-wall-full-length",
-      "destination": "/works/murals/carved-relief-wall-full-length",
-      "permanent": true
-    },
-    {
-      "source": "/CARVED-RELIEF-WALL-FULL-LENGTH",
-      "destination": "/works/murals/carved-relief-wall-full-length",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-mu-031",
-      "destination": "/works/murals/carved-relief-wall-full-length",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-MU-031",
-      "destination": "/works/murals/carved-relief-wall-full-length",
-      "permanent": true
-    },
-    {
-      "source": "/metal-leaf-wall-installation",
-      "destination": "/works/murals/metal-leaf-wall-installation",
-      "permanent": true
-    },
-    {
-      "source": "/METAL-LEAF-WALL-INSTALLATION",
-      "destination": "/works/murals/metal-leaf-wall-installation",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-mu-008",
-      "destination": "/works/murals/metal-leaf-wall-installation",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-MU-008",
-      "destination": "/works/murals/metal-leaf-wall-installation",
-      "permanent": true
-    },
-    {
-      "source": "/figurative-relief-panel",
-      "destination": "/works/murals/figurative-relief-panel",
-      "permanent": true
-    },
-    {
-      "source": "/FIGURATIVE-RELIEF-PANEL",
-      "destination": "/works/murals/figurative-relief-panel",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-grc-009",
-      "destination": "/works/murals/figurative-relief-panel",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-GRC-009",
-      "destination": "/works/murals/figurative-relief-panel",
-      "permanent": true
-    },
-    {
-      "source": "/relief-frieze-wall",
-      "destination": "/works/murals/relief-frieze-wall",
-      "permanent": true
-    },
-    {
-      "source": "/RELIEF-FRIEZE-WALL",
-      "destination": "/works/murals/relief-frieze-wall",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-grc-008",
-      "destination": "/works/murals/relief-frieze-wall",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-GRC-008",
-      "destination": "/works/murals/relief-frieze-wall",
-      "permanent": true
-    },
-    {
-      "source": "/floral-relief-panel",
-      "destination": "/works/murals/floral-relief-panel",
-      "permanent": true
-    },
-    {
-      "source": "/FLORAL-RELIEF-PANEL",
-      "destination": "/works/murals/floral-relief-panel",
-      "permanent": true
-    },
-    {
-      "source": "/ifa-mu-023",
-      "destination": "/works/murals/floral-relief-panel",
-      "permanent": true
-    },
-    {
-      "source": "/IFA-MU-023",
-      "destination": "/works/murals/floral-relief-panel",
-      "permanent": true
-    },
-    {
       "source": "/metal-figures-wall-and-floor",
       "destination": "/works/murals/metal-figures-wall-and-floor",
       "permanent": true
@@ -1049,16 +859,6 @@
     {
       "source": "/GANDHI",
       "destination": "/works/sculpture/gandhi-statue",
-      "permanent": true
-    },
-    {
-      "source": "/saraswati",
-      "destination": "/works/sculpture/saraswati-with-veena",
-      "permanent": true
-    },
-    {
-      "source": "/SARASWATI",
-      "destination": "/works/sculpture/saraswati-with-veena",
       "permanent": true
     },
     {

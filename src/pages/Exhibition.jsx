@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router'
-import Seo, { breadcrumbLd, exhibitionLd } from '../components/Seo'
+import Seo, { breadcrumbLd, exhibitionLd, videoLd } from '../components/Seo'
 import ArtImage from '../components/ArtImage'
 import Lightbox from '../components/Lightbox'
 import MakingTimeline from '../components/MakingTimeline'
 import ProjectCard from '../components/ProjectCard'
+import YouTubeFilm from '../components/YouTubeFilm'
 import { ClipReveal, Reveal, SplitText } from '../components/Motion'
 import Invitation from '../sections/Invitation'
 import NotFound from './NotFound'
@@ -50,11 +51,14 @@ export default function Exhibition() {
   const story = { intro: shown.intro, words: shown.words }
   const sample = shown.sample
   const day = shown.day
-  const moments = shown.moments
   const guests = shown.guests
-  const press = x.press || []
-  const many = moments.length > MOMENT_LAYOUT.length
   const works = x.works.map((s) => projectBySlug[s]).filter(Boolean)
+  // A photograph appears once on a page: a moment already shown as the header picture, in the
+  // timeline, earlier among the moments or on a card under "Works shown" is left out of the moments.
+  const used = new Set([x.image?.id, ...day.map((s) => s.image?.id), ...works.map((w) => w.cover?.id)])
+  const moments = shown.moments.filter((m) => !used.has(m.image.id) && used.add(m.image.id))
+  const press = (x.press || []).filter((m) => !used.has(m.image.id) && used.add(m.image.id))
+  const many = moments.length > MOMENT_LAYOUT.length
   // The viewer shows the header picture, then the photographs of the day (the timeline's, then the
   // moments), then the press pages.
   const lead = x.image ? [{ ...x.image, caption: t(x.imageCaption || x.image.alt) }] : []
@@ -85,7 +89,7 @@ export default function Exhibition() {
         title={x.title}
         description={`${x.title}: ${x.kind.toLowerCase()} at ${placeOf(x)}${x.start ? `, ${dateRange(x)}` : ''}. ${x.text || ''}`}
         noindex={!!x.sample && sample}
-        jsonLd={[exhibitionLd(x), breadcrumbLd([{ name: 'Exhibitions', path: '/exhibitions' }, { name: x.title, path: `/exhibitions/${x.slug}` }])]}
+        jsonLd={[exhibitionLd(x), ...(x.film ? [videoLd(x.film)] : []), breadcrumbLd([{ name: 'Exhibitions', path: '/exhibitions' }, { name: x.title, path: `/exhibitions/${x.slug}` }])]}
       />
 
       <header className="wrap pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-24 md:pt-[calc(var(--header-h)+5rem)]">
@@ -180,6 +184,19 @@ export default function Exhibition() {
             </ul>
             <Link to="/gallery?show=exhibitions" className="arrow-link mt-14 flex w-fit md:mt-20">{t('All exhibition photographs')}</Link>
           </div>
+        </section>
+      )}
+
+      {x.film && (
+        <section aria-labelledby="film-title" className="cv-auto wrap py-24 md:py-36">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SplitText as="h2" id="film-title" className="display text-[clamp(2.4rem,1.4rem+3.2vw,4.4rem)]" text="The film" />
+            <a href={`https://www.youtube.com/watch?v=${x.film.youtube}`} target="_blank" rel="noreferrer" className="text-link text-[0.9rem]">{t('Watch on YouTube')} ↗</a>
+          </div>
+          <Reveal className="mt-14 md:mt-20 md:w-[80%]">
+            <YouTubeFilm film={x.film} />
+            <p className="caption mt-3">{t('A film of the exhibition by {by}', { by: x.film.by })}</p>
+          </Reveal>
         </section>
       )}
 

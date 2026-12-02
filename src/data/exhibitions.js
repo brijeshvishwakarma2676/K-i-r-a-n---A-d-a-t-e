@@ -76,7 +76,7 @@ export const exhibitions = [
     map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
     show: 'Sculpture',
     text: 'The Art of Sculpture: a group exhibition of sculpture by Kiran Adate, Sushma Walavalkar Adate, Kiran Shigvan and Karuna Shigvan.',
-    works: ['eternal-orbit'],
+    works: ['freedom', 'couple', 'eternal-orbit', 'emotions', 'mother-and-child', 'family'],
     image: { id: 'kiran/poster-dynamic-divine', alt: 'Poster for Dynamic Divine, The Art of Sculpture, a group exhibition of sculpture at the Jehangir Art Gallery, Mumbai, 25 to 31 August 2026' },
     imageCaption: 'The poster',
     // The studio's photographs of the show and three press pages (sent 2026-12-02). Works are named
@@ -87,7 +87,7 @@ export const exhibitions = [
         { image: { id: 'kiran/dynamic-divine-hall', alt: 'The Auditorium Hall of the Jehangir Art Gallery with the sculptures of Dynamic Divine' }, caption: 'The Auditorium Hall during the show.' },
         { image: { id: 'kiran/dynamic-divine-eternal-orbit', alt: 'Two visitors beside Eternal Orbit, a stainless steel sculpture by Kiran Adate' }, caption: 'Eternal Orbit, stainless steel, by Kiran Adate.' },
         { image: { id: 'kiran/dynamic-divine-emotions', alt: 'Emotions, a black marble sculpture of two figures in an embrace by Kiran Adate' }, caption: 'Emotions, carved by hand in black marble, by Kiran Adate.' },
-        { image: { id: 'kiran/dynamic-divine-guests', alt: 'Artists and guests standing together in the hall beside a bronze' }, caption: 'Artists and guests in the hall.' },
+        { image: { id: 'kiran/dynamic-divine-guests', alt: 'Artists and guests standing together beside Couple, a sculpture by Kiran Adate' }, caption: 'Artists and guests beside Couple, by Kiran Adate.' },
         { image: { id: 'kiran/dynamic-divine-flowers', alt: 'A group of guests with flowers for the artists' }, caption: 'Flowers for the artists.' },
         { image: { id: 'kiran/dynamic-divine-setting-up', alt: 'Placing the sculptures on their plinths in the hall' }, caption: 'Placing the works in the hall.' },
         { image: { id: 'kiran/dynamic-divine-marble', alt: 'Two visitors beside a black marble sculpture' }, caption: 'Beside a black marble sculpture.' },
@@ -98,11 +98,22 @@ export const exhibitions = [
         { image: { id: 'kiran/dynamic-divine-artists', alt: 'Two people beside a black marble sculpture' }, caption: 'Beside a black marble sculpture, at the opening.' },
         { image: { id: 'kiran/dynamic-divine-visitors', alt: 'Visitors walking among the sculptures' }, caption: 'Visitors among the sculptures.' },
         { image: { id: 'kiran/dynamic-divine-ring', alt: 'A steel figure inside a ring, with two visitors in the hall' }, caption: 'A figure in a ring of steel.' },
-        { image: { id: 'kiran/dynamic-divine-mesh', alt: 'Guests on either side of a standing figure made of steel mesh' }, caption: 'Guests beside a figure in steel mesh.' },
+        // The same photograph as on the Freedom page, so the same id (the Gallery shows it once).
+        { image: { id: 'kiran/freedom-on-show', alt: 'Guests on either side of Freedom, a stainless steel figure by Kiran Adate' }, caption: 'Guests beside Freedom, stainless steel, by Kiran Adate.' },
         { image: { id: 'kiran/dynamic-divine-seated', alt: 'Three guests beside a sculpture of seated figures' }, caption: 'Guests beside a work of seated figures.' },
         { image: { id: 'kiran/dynamic-divine-bronzes', alt: 'Visitors talking beside two bronzes of animals' }, caption: 'Talking by the bronzes.' },
         { image: { id: 'kiran/dynamic-divine-bronze-close', alt: 'A small bronze of entwined figures on a wooden base' }, caption: 'A small bronze, close.' },
       ],
+    },
+    // A film of the show by Art Circle Media, on YouTube (3 min 9 s, 28 August 2026). Its still is
+    // kept on this site (public/film), so the page fetches nothing from YouTube until play is pressed.
+    film: {
+      youtube: 'naBKF0OHUWE',
+      title: 'Dynamic Divine, a group exhibition of sculpture at the Jehangir Art Gallery',
+      by: 'Art Circle Media',
+      date: '2026-08-28',
+      duration: 'PT3M9S',
+      poster: { src: '/film/dynamic-divine-film-1280.webp', srcSet: '/film/dynamic-divine-film-640.webp 640w, /film/dynamic-divine-film-1280.webp 1280w' },
     },
     // Pages from the art press about the show.
     press: [
@@ -113,16 +124,28 @@ export const exhibitions = [
   },
 
   {
+    // Dates and "second solo show" from the description of Kala Samvad's film of it (to confirm).
     slug: 'life-journey-of-emotions-2023',
     title: 'Life – Journey of Emotions',
     kind: 'Solo exhibition',
     venue: 'Jehangir Art Gallery',
     city: 'Mumbai',
-    start: '2023',
-    end: '2023',
+    start: '2023-04-11',
+    end: '2023-04-17',
     address: '161 M.G. Road, Kala Ghoda, Mumbai 400 023',
     map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
+    show: 'Sculpture',
+    text: 'Kiran Adate’s second solo sculpture exhibition at the Jehangir Art Gallery.',
     works: [],
+    // A film of the show by Kala Samvad, on YouTube (7 min 7 s, 17 April 2023).
+    film: {
+      youtube: '-80Wdv9pl1k',
+      title: 'Life – Journey of Emotions, an exhibition of sculpture by Kiran Adate',
+      by: 'Kala Samvad',
+      date: '2023-04-17',
+      duration: 'PT7M7S',
+      poster: { src: '/film/life-journey-of-emotions-film-1280.webp', srcSet: '/film/life-journey-of-emotions-film-640.webp 640w, /film/life-journey-of-emotions-film-1280.webp 1280w' },
+    },
   },
   {
     slug: 'monsoon-show-2005',

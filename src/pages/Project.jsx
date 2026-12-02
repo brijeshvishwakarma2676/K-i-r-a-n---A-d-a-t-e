@@ -65,15 +65,25 @@ export default function Project() {
   const next = siblings[(idx + 1) % siblings.length]
   const sameGroup = siblings.filter((x) => x.slug !== p.slug && x.group && x.group === p.group)
   const related = (sameGroup.length >= 3 ? sameGroup : siblings.filter((x) => x.slug !== p.slug)).slice(0, 3)
-  const images = [p.cover, ...p.gallery]
+  // A photograph appears once on a page: in the first place that claims it, in this order: the
+  // cover, the walk-around, the before-and-after slider, the making steps, the further views. A
+  // walk-around or slider with a photograph already shown is left out; a making step keeps its
+  // words without the photograph.
+  const claimed = new Set([p.cover?.id])
+  const claim = (im) => !!im && !claimed.has(im.id) && !!claimed.add(im.id)
+  const free = (ims) => ims.every((im) => im && !claimed.has(im.id))
+  const turnaround = p.turnaround && free(p.turnaround.map((v) => v.image)) ? p.turnaround : null
+  turnaround?.forEach((v) => claim(v.image))
+  const beforeAfter = p.beforeAfter && free([p.beforeAfter.before.image, p.beforeAfter.after.image]) ? p.beforeAfter : null
+  if (beforeAfter) [beforeAfter.before.image, beforeAfter.after.image].forEach(claim)
+  const making = p.making?.map((s) => (s.image && !claim(s.image) ? { ...s, image: null } : s))
+  const further = p.gallery.filter(claim)
   // Photographs of the making open in the same viewer, after the views of the finished work.
-  const makingImages = (p.making || []).filter((s) => s.image).map((s) => s.image)
+  const makingImages = (making || []).filter((s) => s.image).map((s) => s.image)
   // The viewer shows the making photographs with their caption in the visitor's language.
-  const makingShown = (p.making || []).filter((s) => s.image).map((s) => ({ ...s.image, caption: `${[t(s.label), t(s.date)].filter(Boolean).join(', ')}. ${t(s.note)}` }))
+  const makingShown = (making || []).filter((s) => s.image).map((s) => ({ ...s.image, caption: `${[t(s.label), t(s.date)].filter(Boolean).join(', ')}. ${t(s.note)}` }))
+  const images = [p.cover, ...(turnaround || []).map((v) => v.image), ...further]
   const viewer = [...images, ...makingShown]
-  // Photos shown in the walk-around are not repeated among the further views.
-  const turnIds = new Set((p.turnaround || []).map((t) => t.image.id))
-  const further = p.gallery.filter((im) => !turnIds.has(im.id))
   const shownIn = exhibitions.filter((x) => x.works.includes(p.slug))
   const press = artist.press.filter((x) => x.work === p.slug)
   const publicWork = artist.publicWorks.find((w) => w.slug === p.slug)
@@ -191,11 +201,11 @@ export default function Project() {
         </header>
       </div>
 
-      {p.gallery.length > 0 && (
+      {(turnaround || further.length > 0) && (
         <section aria-label={t('More views')} className="cv-auto room-dark"><div className="wrap py-24 md:py-32">
-          {p.turnaround && (
+          {turnaround && (
             <div className="mb-24 grid grid-cols-12 gap-x-6 gap-y-10 md:mb-32">
-              <Turnaround views={p.turnaround.map((v) => ({ ...v, label: t(v.label) }))} title={t(p.title)} className="col-span-12 md:col-span-6 lg:col-span-5 lg:col-start-2" />
+              <Turnaround views={turnaround.map((v) => ({ ...v, label: t(v.label) }))} title={t(p.title)} className="col-span-12 md:col-span-6 lg:col-span-5 lg:col-start-2" />
               <div className="col-span-12 self-center md:col-span-5 md:col-start-8">
                 <SplitText as="h2" className="display text-[clamp(2.2rem,1.4rem+2.6vw,3.8rem)]" text="Walk around it" />
                 <p className="mt-6 max-w-[40ch] text-[1.02rem]">{t('A sculpture has no front. Drag across the photograph, or choose a view, to walk around the {title}.', { title: p.title })}</p>
@@ -220,21 +230,21 @@ export default function Project() {
         </div></section>
       )}
 
-      {p.making && (
+      {making && (
         <section aria-labelledby="making-title" className="cv-auto wrap py-24 md:py-36">
           <div className="grid grid-cols-12 gap-x-6 gap-y-6">
             <SplitText as="h2" id="making-title" className="display col-span-12 text-[clamp(2.4rem,1.4rem+3.2vw,4.4rem)] md:col-span-6" text={p.makingTitle} />
             {p.makingIntro && <p className="col-span-12 max-w-[46ch] self-end text-[1.02rem] md:col-span-5 md:col-start-8">{t(p.makingIntro)}</p>}
           </div>
-          {p.beforeAfter && (
+          {beforeAfter && (
             <BeforeAfter
-              before={{ ...p.beforeAfter.before, label: t(p.beforeAfter.before.label) }}
-              after={{ ...p.beforeAfter.after, label: t(p.beforeAfter.after.label) }}
+              before={{ ...beforeAfter.before, label: t(beforeAfter.before.label) }}
+              after={{ ...beforeAfter.after, label: t(beforeAfter.after.label) }}
               title={t(p.title)}
-              className={`mt-14 md:mt-20 ${photo(p.beforeAfter.before.image)?.h > photo(p.beforeAfter.before.image)?.w ? 'max-w-[34rem]' : 'max-w-[60rem]'}`}
+              className={`mt-14 md:mt-20 ${photo(beforeAfter.before.image)?.h > photo(beforeAfter.before.image)?.w ? 'max-w-[34rem]' : 'max-w-[60rem]'}`}
             />
           )}
-          <MakingTimeline steps={p.making} onOpen={(im) => setOpen(images.length + makingImages.indexOf(im))} className="mt-16 md:mt-24" />
+          <MakingTimeline steps={making} onOpen={(im) => setOpen(images.length + makingImages.indexOf(im))} className="mt-16 md:mt-24" />
         </section>
       )}
 
@@ -252,7 +262,7 @@ export default function Project() {
         </div></section>
       )}
 
-      <nav aria-label={t('More works')} className={`wrap grid grid-cols-2 border-y border-stone ${p.gallery.length ? '' : 'mt-24 md:mt-32'}`}>
+      <nav aria-label={t('More works')} className={`wrap grid grid-cols-2 border-y border-stone ${turnaround || further.length ? '' : 'mt-24 md:mt-32'}`}>
         <Link to={workPath(prev)} className="group border-r border-stone py-8 pr-4 md:py-12">
           <span className="caption block">{t('Previous')}</span>
           <span className="label-title mt-2 block text-[clamp(1.4rem,1rem+1.6vw,2.4rem)] leading-tight group-hover:text-geru">{t(prev.title)}</span>

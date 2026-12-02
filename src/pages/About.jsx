@@ -11,12 +11,15 @@ import PressClippings from '../components/PressClippings'
 import { artist, site } from '../data/site'
 import { useT } from '../i18n'
 import { materials } from '../data/disciplines'
+import { projectBySlug } from '../data/projects'
 
 // A work at full width between the statement and the materials.
 const siteImage = { id: 'kiran/freedom-of-press-night-close', alt: 'Statue of Freedom of Press, Butibori, Nagpur, at night', position: '50% 18%' }
 const workshopImage = { id: 'kiran/hawker-workshop', alt: 'Building up the Sculpture of Hawker in the workshop, 2007' }
 // The page opens with Kiran Adate himself: the photograph from his resume (2026-12-02). The close-up
 // of carving with a pointing machine (artist.portrait) moved to The workshop.
+// The works on the map (Where to see the work) show their photograph there, not again in Journey.
+const MAP_PHOTOS = new Set(artist.publicWorks.map((w) => projectBySlug[w.slug]?.cover?.id).filter(Boolean))
 const portraitImage = { id: 'portrait/kiran-adate-resume', alt: 'Kiran Adate', position: '50% 30%' }
 
 export default function About() {
@@ -164,7 +167,7 @@ export default function About() {
           </div>
           <div className="col-span-12 space-y-16 md:col-span-7 md:col-start-6">
             {/* Education, studio, awards, works and exhibitions as one timeline (2026-12-02) */}
-            <Journey />
+            <Journey shown={MAP_PHOTOS} />
             <div>
               <h3 className="caption">{t('Press')}</h3>
               <PressClippings items={artist.press} className="mt-4" />

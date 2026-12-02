@@ -13,11 +13,12 @@ import { useT } from '../i18n'
 */
 const moments = [
   {
-    id: 'kiran/hawker-unveiling',
-    to: '/works/sculpture/sculpture-of-hawker',
-    caption: 'Honoured at the unveiling of the Sculpture of Hawker, in the presence of the Chief Minister of Maharashtra. Nagpur, 6 January 2015.',
+    // Not the Hawker unveiling: Studio, further down the home page, already shows it.
+    id: 'kiran/freedom-of-press-unveiling',
+    to: '/works/sculpture/statue-of-freedom-of-press',
+    caption: 'At the unveiling of the Statue of Freedom of Press by Lokmat Media, Butibori.',
     ratio: '3/2',
-    position: '45% 40%',
+    position: '50% 35%',
     cls: 'md:col-span-7',
   },
   {

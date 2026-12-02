@@ -65,6 +65,10 @@ for (const p of paths) {
   const share = new URL(head.image).pathname
   if (share.startsWith('/share/') && !fs.existsSync(path.join(dist, share)))
     throw new Error(`${p}: no link-preview picture ${share}. Run: python3 -I scripts/make-share-images.py`)
+  // The studio's rule: a page never shows the same photograph twice (in any two places on it).
+  const shown = [...html.matchAll(/<img\b[^>]*?\bsrc="(\/img\/[^"]+?)-\d+(?:\.[0-9a-f]{8})?\.\w+"/g)].map((m) => m[1])
+  const twice = [...new Set(shown.filter((x, i) => shown.indexOf(x) !== i))]
+  if (twice.length) throw new Error(`${p} shows the same photograph twice: ${twice.join(', ')}`)
   const ld = [].concat(head.jsonLd || [])
   const filmLd = ld.find((x) => x.video)
   const video = filmLd && new URL(filmLd.video.contentUrl).pathname
