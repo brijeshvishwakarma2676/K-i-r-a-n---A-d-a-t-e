@@ -114,7 +114,7 @@ export default function About() {
           <ul className="col-span-12 md:col-span-6 md:col-start-7">
             {materials.map((m) => (
               <li key={m.name} className="grid grid-cols-[4.5rem_1fr] items-center gap-5 border-b border-stone py-4 first:border-t">
-                <ArtImage image={{ src: null, alt: `${m.name} surface`, plate: m.plate }} ratio="1/1" tag={false} />
+                <ArtImage image={m.image || { src: null, alt: `${m.name} surface`, plate: m.plate }} ratio="1/1" tag={false} sizes="72px" />
                 <div>
                   <h3 className="display text-[1.5rem] leading-none">{t(m.name)}</h3>
                   <p className="caption mt-1.5">{t(m.note)}</p>

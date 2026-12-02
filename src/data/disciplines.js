@@ -159,9 +159,11 @@ export const disciplineBySlug = Object.fromEntries(disciplines.map((d) => [d.slu
 */
 export const materials = [
   // The first four, and their notes, are from Kiran Adate's profile ("Mediums & material exploration").
-  { name: 'Stainless Steel', note: 'Contemporary abstract forms exploring reflection, light, movement, and urban aesthetics.', plate: { kind: 'texture', variant: 'steel', material: 'steel', seed: 62 } },
-  { name: 'Stone', note: 'Sculptures exploring mass, texture, permanence, and the intrinsic character of natural material.', plate: { kind: 'texture', variant: 'stone', material: 'stone', seed: 63 } },
-  { name: 'Bronze', note: 'Sculptural expressions exploring form, detail, surface, and timeless presence.', plate: { kind: 'texture', variant: 'bronze', material: 'bronze', seed: 61 } },
+  // `image`: a close-up cut from his own photographs where the material is certain (steel from Spiral,
+  // stone from Spectator, bronze from Couple); the others keep a drawn swatch (`plate`) until a photo exists.
+  { name: 'Stainless Steel', image: { id: 'materials/steel', alt: 'Stainless Steel: the surface of Spiral' }, note: 'Contemporary abstract forms exploring reflection, light, movement, and urban aesthetics.', plate: { kind: 'texture', variant: 'steel', material: 'steel', seed: 62 } },
+  { name: 'Stone', image: { id: 'materials/stone', alt: 'Stone: the surface of Spectator' }, note: 'Sculptures exploring mass, texture, permanence, and the intrinsic character of natural material.', plate: { kind: 'texture', variant: 'stone', material: 'stone', seed: 63 } },
+  { name: 'Bronze', image: { id: 'materials/bronze', alt: 'Bronze: the surface of Couple' }, note: 'Sculptural expressions exploring form, detail, surface, and timeless presence.', plate: { kind: 'texture', variant: 'bronze', material: 'bronze', seed: 61 } },
   { name: 'Mixed Media', note: 'Experimentation with materials, textures, and contrasting visual qualities.', plate: { kind: 'texture', variant: 'corten', material: 'corten', seed: 66 } },
   { name: 'FRP', note: 'Fibre-reinforced plastic. Light and strong, for large forms and pieces that stand outdoors.', plate: { kind: 'texture', variant: 'frp', material: 'frp', seed: 64 } },
   { name: 'GRC', note: 'Glassfibre reinforced concrete. Takes fine detail from the mould; used for relief murals.', plate: { kind: 'texture', variant: 'grc', material: 'grc', seed: 65 } },

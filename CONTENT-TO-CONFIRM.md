@@ -31,6 +31,9 @@ items still need the owner's confirmation or input before launch.
   Ganesha, Figure with kites, Buddha head, Leaping figure, Saraswati with veena, Sliced
   figures on a rock, Columns of climbing figures, Wall of climbing figures, Abstract ring form,
   Tall standing figure.
+- **About → Mediums**: Stainless steel, Stone and Bronze now show close-ups cut from his own photographs
+  (Spiral, Spectator, Couple). Mixed media, FRP and GRC still show drawn swatches: send a close-up photo
+  of a work in each (and which work it is) to replace them.
 - **From his two resumes (2026-12-02)**, now on the site: his own line "I am a freelance sculptor and the
   founder of Invent Fine Art, with over two decades of expertise…" (home and About), the awards
   (2003–2019, also one line on the home page), the collections, the project references (KRC Worli 2025,
