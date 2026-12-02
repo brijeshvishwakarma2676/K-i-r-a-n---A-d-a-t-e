@@ -44,6 +44,7 @@ export default function ArtImage({
   className = '',
   sizes = '(min-width: 1024px) 50vw, 100vw',
   priority = false,
+  loading, // 'eager' to start loading now (a strip near the screen: hooks/useNear.js); default lazy
   tag = true,
 }) {
   const ref = useRef(null)
@@ -103,7 +104,7 @@ export default function ArtImage({
           srcSet={srcSet}
           sizes={srcSet ? sizes : undefined}
           alt={image.alt}
-          loading={priority ? 'eager' : 'lazy'}
+          loading={priority ? 'eager' : loading || 'lazy'}
           fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           className={`art-img absolute inset-0 h-full w-full transition-[opacity,scale] duration-[0.5s] ease-gallery ${image.fit === 'contain' ? 'object-contain' : 'object-cover'}`}

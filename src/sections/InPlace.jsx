@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import ArtImage from '../components/ArtImage'
+import useNear from '../hooks/useNear'
 import AmbientVideo from '../components/AmbientVideo'
 import { clip } from '../components/StudyFrames'
 import { disciplineBySlug } from '../data/disciplines'
@@ -12,7 +13,7 @@ import { useT } from '../i18n'
 
 // Works seen where they stand: [work slug, which photo of it]. Only works from the portfolio, and
 // none already shown in Selected works above.
-const sited = [
+export const sited = [
   ['ribbon-in-a-reception-lobby', 0],
   ['soaring-higher', 0], // in the second place, a wide frame (every third card from here is wide)
   ['running-figure', 0],
@@ -31,6 +32,8 @@ const sited = [
 export default function InPlace() {
   const t = useT()
   const track = useRef(null)
+  // Load every card's photo as the strip approaches, not one swipe at a time (hooks/useNear.js)
+  const near = useNear(track)
   const scroll = (dir) => {
     const el = track.current
     if (!el) return
@@ -76,7 +79,7 @@ export default function InPlace() {
               <Link to={workPath(p)} className="group block">
                 <div className="sheen overflow-hidden">
                   <div className="transition-transform duration-[1.2s] ease-gallery group-hover:scale-[1.045]">
-                    <ArtImage image={image} ratio={wide ? '16/10' : '4/5'} sizes={wide ? '(min-width: 768px) 52vw, 86vw' : '(min-width: 768px) 30vw, 72vw'} />
+                    <ArtImage image={image} ratio={wide ? '16/10' : '4/5'} sizes={wide ? '(min-width: 768px) 52vw, 86vw' : '(min-width: 768px) 30vw, 72vw'} loading={near ? 'eager' : 'lazy'} />
                   </div>
                 </div>
                 <p className="mt-4 text-[1.1rem] transition-colors duration-300 group-hover:text-geru">

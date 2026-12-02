@@ -243,6 +243,11 @@ Every page is a file in `dist/`, so no rewrite to `index.html` is needed and unk
   It also carries the cache rules and the short links (kept in step by scripts/prerender.mjs).
 - Other static hosts: serve `dist/` as files, with `404.html` for missing paths.
 
+After each deploy, run `npm run warm` from a computer in India (scripts/warm-cdn.mjs). Vercel's
+nearby data centre starts empty after every deploy, so the first visitor to each photo waits about
+a second for it; the script waits until kiranadate.com serves the new build, then asks for every
+page, photo (AVIF), clip and code file once (about 45 MB, under a minute), so visitors get them fast.
+
 Before launch:
 - Work through `CONTENT-TO-CONFIRM.md`.
 - `site.url` in `src/data/site.js` is set to https://www.inventfineart.com; canonical links, the

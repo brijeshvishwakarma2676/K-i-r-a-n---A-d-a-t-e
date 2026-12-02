@@ -1,5 +1,7 @@
+import { useRef } from 'react'
 import { Link } from 'react-router'
 import ArtImage from '../components/ArtImage'
+import useNear from '../hooks/useNear'
 import { Reveal, SplitText } from '../components/Motion'
 import { projectBySlug, workPath } from '../data/projects'
 import { useT } from '../i18n'
@@ -8,7 +10,7 @@ import { useT } from '../i18n'
 // workshop to its unveiling in Nagpur (the Statue of Freedom of Press already has its own room
 // higher up the page). Photographs are the client's own, dated from the camera.
 const work = projectBySlug['sculpture-of-hawker']
-const steps = [
+export const steps = [
   { id: 'kiran/hawker-frame', label: 'The frame', note: 'The figure and the bicycle as a frame, September 2007' },
   { id: 'kiran/hawker-welding', label: 'Building up', note: 'The body built up over the frame, September 2007', position: '30% 50%' },
   { id: 'kiran/hawker-workshop', label: 'Finishing', note: 'Nearly complete in the workshop, September 2007' },
@@ -18,6 +20,9 @@ const steps = [
 
 export default function Studio() {
   const t = useT()
+  // Load every step's photo as the strip approaches, not one swipe at a time (hooks/useNear.js)
+  const strip = useRef(null)
+  const near = useNear(strip)
   return (
     <section aria-labelledby="studio-title" className="room-clay py-28 md:py-40">
       <div className="wrap">
@@ -31,12 +36,12 @@ export default function Studio() {
           </Reveal>
         </div>
 
-        <ol data-lenis-prevent-horizontal className="no-scrollbar -mx-[var(--gutter)] mt-16 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] md:mx-0 md:mt-24 md:grid md:grid-cols-5 md:overflow-visible md:px-0">
+        <ol ref={strip} data-lenis-prevent-horizontal className="no-scrollbar -mx-[var(--gutter)] mt-16 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] md:mx-0 md:mt-24 md:grid md:grid-cols-5 md:overflow-visible md:px-0">
           {steps.map((s, i) => (
             <Reveal as="li" key={s.id} delay={i * 0.08} className="group w-[68vw] shrink-0 snap-start sm:w-[40vw] md:w-auto">
               <div className="sheen overflow-hidden">
                 <div className="transition-transform duration-[1.2s] ease-gallery group-hover:scale-[1.06]">
-                  <ArtImage image={{ id: s.id, alt: `${t(work.title)}: ${t(s.note)}`, position: s.position }} ratio="3/4" sizes="(min-width: 768px) 20vw, 68vw" />
+                  <ArtImage image={{ id: s.id, alt: `${t(work.title)}: ${t(s.note)}`, position: s.position }} ratio="3/4" sizes="(min-width: 768px) 20vw, 68vw" loading={near ? 'eager' : 'lazy'} />
                 </div>
               </div>
               <p className="caption mt-4 tabular-nums">0{i + 1}</p>
