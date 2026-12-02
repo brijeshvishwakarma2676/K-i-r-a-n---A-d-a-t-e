@@ -162,7 +162,7 @@ export default function Hero() {
 
       <div className="wrap relative z-20 grid grid-cols-12 gap-x-6 pt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1.5rem)] md:pt-[calc(var(--header-h)+4rem)]">
         <div className="enter-fade col-span-12 sm:col-span-8 md:col-span-5 lg:col-span-4" style={{ '--enter-delay': '0.9s' }}>
-          <p className="lede max-w-[18ch]">{t(site.heroLine)}</p>
+          <p className="display whitespace-nowrap text-[1.15rem] italic text-ink-soft md:text-[1.3rem]">{t(site.heroLine)}</p>
           {show && showStatus !== 'past' && (
             <Link to="/exhibitions" className="group mt-7 block max-w-[30ch]">
               <span className="caption block">{t(showStatus === 'current' ? 'Now showing' : 'Opening soon')}</span>

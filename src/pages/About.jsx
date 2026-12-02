@@ -106,6 +106,7 @@ export default function About() {
           <div className="col-span-12 md:col-span-5">
             <SplitText as="h2" id="materials-title" className="display text-[clamp(2.2rem,1.4rem+2.8vw,3.8rem)]" text="Mediums & material exploration" />
             <p className="mt-6 max-w-[46ch] text-[1.04rem]">{t(artist.materialsNote)}</p>
+            <Link to="/material" className="arrow-link mt-8 flex w-fit">{t('Material and light')}</Link>
           </div>
           <ul className="col-span-12 md:col-span-6 md:col-start-7">
             {materials.map((m) => (
@@ -158,15 +159,21 @@ export default function About() {
             <CvList title={t('Education')} rows={[{ year: artist.education.year, text: `${t(artist.education.course)}, ${t(artist.education.school)}` }]} />
             <CvList
               title={t('Major commissions')}
-              rows={artist.majorCommissions.map((w) => ({
+              rows={[...artist.majorCommissions].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)).map((w) => ({
                 year: w.year,
                 text: (
                   <>
-                    <Link to={workPath(projectBySlug[w.slug])} className="label-title text-[1.14em] hover:text-geru">{t(projectBySlug[w.slug].title)}</Link>, {t(w.place)}
+                    {w.slug ? (
+                      <Link to={workPath(projectBySlug[w.slug])} className="label-title text-[1.14em] hover:text-geru">{t(projectBySlug[w.slug].title)}</Link>
+                    ) : (
+                      <span className="label-title text-[1.14em]">{t(w.title)}</span>
+                    )}
+                    , {t(w.place)}
                   </>
                 ),
               }))}
             />
+            <CvList title={t('Awards and honours')} rows={artist.awards.map((a) => ({ year: a.year, text: t(a.text) }))} />
             <CvList
               title={t('Public works')}
               rows={artist.publicWorks.map((w) => ({
@@ -190,7 +197,7 @@ export default function About() {
                 year: x.start.slice(0, 4),
                 text: (
                   <>
-                    <span className="label-title text-[1.14em]">{t(x.title)}</span>, {t(x.kind).toLowerCase()}, {t(x.venue)}, {t(x.city)}. {dateRange(x, lang)}
+                    <span className="label-title text-[1.14em]">{t(x.title)}</span>, {t(x.kind).toLowerCase()}, {t(x.venue)}, {t(x.city)}.{x.start?.length > 4 ? ` ${dateRange(x, lang)}` : ''}
                   </>
                 ),
               }))}
@@ -200,6 +207,12 @@ export default function About() {
               <PressClippings items={artist.press} className="mt-4" />
             </div>
             <div>
+              <h3 className="caption">{t('Collections')}</h3>
+              <ul className="mb-16 mt-3">
+                {artist.collections.map((c) => (
+                  <li key={c} className="border-b border-stone py-2.5 text-[0.98rem] first:border-t">{t(c)}</li>
+                ))}
+              </ul>
               <h3 className="caption">{t('Selected commissions')}</h3>
               <ul className="mt-3 columns-1 gap-x-8 sm:columns-2">
                 {artist.commissions.map((c) => (

@@ -1,12 +1,12 @@
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import Seo, { breadcrumbLd, collectionLd } from '../components/Seo'
 import ProjectCard from '../components/ProjectCard'
 import Masonry from '../components/Masonry'
 import Invitation from '../sections/Invitation'
 import { ease, SplitText } from '../components/Motion'
-import { disciplines } from '../data/disciplines'
-import { projects, projectsFor, stoneWorks, workPath } from '../data/projects'
+import { projects, workPath } from '../data/projects'
+import { CATEGORIES, categoryOf } from '../data/categories'
 import { site } from '../data/site'
 import useHydrated from '../hooks/useHydrated'
 import { useT } from '../i18n'
@@ -35,21 +35,24 @@ const worksLd = [
   breadcrumbLd([{ name: 'Works', path: '/works' }]),
 ]
 
+// The works of each category, in the portfolio's order; worked out once, not on every filter change.
+const worksIn = Object.fromEntries(CATEGORIES.map((c) => [c.slug, projects.filter((p) => categoryOf(p) === c.slug)]))
+// Addresses from before the categories (2026-12-02) still open the matching list.
+const OLD_ADDRESSES = { material: { stone: 'stone' }, kind: { murals: 'others' } }
+
 export default function Works() {
   const t = useT()
-  // The chosen body of work is part of the address (/works?kind=murals): Back from a work returns
+  // The chosen category is part of the address (/works?category=steel): Back from a work returns
   // to it, and the filtered list can be shared. Read once the page is taken over, so the first
   // render matches the pre-rendered page (which shows all works).
   const [params, setParams] = useSearchParams()
   const ready = useHydrated()
-  // Works in stone are a material, not a body of work: /works?material=stone (linked from the home page).
-  const kind = params.get('kind')
-  const filter = !ready ? 'all' : params.get('material') === 'stone' ? 'stone' : disciplines.some((d) => d.slug === kind) ? kind : 'all'
-  const setFilter = (slug) => setParams(slug === 'all' ? {} : slug === 'stone' ? { material: 'stone' } : { kind: slug }, { replace: true, preventScrollReset: true })
+  const asked = params.get('category') || OLD_ADDRESSES.material[params.get('material')] || OLD_ADDRESSES.kind[params.get('kind')]
+  const filter = ready && worksIn[asked] ? asked : 'all'
+  const setFilter = (slug) => setParams(slug === 'all' ? {} : { category: slug }, { replace: true, preventScrollReset: true })
   const options = [
-    { slug: 'all', shortName: 'All', count: projects.length },
-    ...disciplines.map((d) => ({ ...d, count: projectsFor(d.slug).length })),
-    { slug: 'stone', shortName: 'In stone', count: stoneWorks.length },
+    { slug: 'all', name: 'All', count: projects.length },
+    ...CATEGORIES.map((c) => ({ ...c, count: worksIn[c.slug].length })),
   ]
 
   return (
@@ -63,7 +66,7 @@ export default function Works() {
           </p>
         </div>
 
-        <div role="group" aria-label={t('Show works by body of work')} className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-b border-stone md:mt-20">
+        <div role="group" aria-label={t('Show works by category')} className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-b border-stone md:mt-20">
           {options.map((o) => (
             <button
               key={o.slug}
@@ -74,7 +77,7 @@ export default function Works() {
                 filter === o.slug ? 'border-ink italic text-ink' : 'border-transparent text-ink-soft hover:text-ink'
               }`}
             >
-              {t(o.shortName)}
+              {t(o.name)}
               <sup className="font-sans text-[0.68rem] not-italic tabular-nums">{o.count}</sup>
             </button>
           ))}
@@ -84,17 +87,10 @@ export default function Works() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={filter} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease }}>
           {filter === 'all' ? (
-            disciplines.map((d, ci) => <Chapter key={d.slug} d={d} arrangement={arrangements[ci % 2]} />)
-          ) : filter === 'stone' ? (
-            <div className="wrap pb-20 pt-6">
-              <Masonry projects={stoneWorks} />
-            </div>
+            CATEGORIES.map((c, ci) => <Chapter key={c.slug} c={c} arrangement={arrangements[ci % 2]} onAll={() => setFilter(c.slug)} />)
           ) : (
             <div className="wrap pb-20 pt-6">
-              <Masonry projects={projectsFor(filter)} />
-              <Link to={`/works/${filter}`} className="text-link text-[0.95rem]">
-                {t('About {topic}', { topic: t(disciplines.find((d) => d.slug === filter)?.name).toLowerCase() })}
-              </Link>
+              <Masonry projects={worksIn[filter]} />
             </div>
           )}
         </motion.div>
@@ -111,22 +107,20 @@ export default function Works() {
   )
 }
 
-// Each chapter shows five works, featured ones first, and links to the full body of work.
-function Chapter({ d, arrangement }) {
+// Each chapter shows five works of a category, featured ones first, and opens the whole category.
+function Chapter({ c, arrangement, onAll }) {
   const t = useT()
-  const all = projectsFor(d.slug)
+  const all = worksIn[c.slug]
   const list = [...all.filter((p) => p.featured), ...all.filter((p) => !p.featured)].slice(0, arrangement.length)
+  const showAll = () => {
+    onAll()
+    window.scrollTo({ top: 0 })
+  }
   return (
-    <section aria-labelledby={`ch-${d.slug}`} className="wrap border-t border-stone py-20 md:py-28">
+    <section aria-labelledby={`ch-${c.slug}`} className="wrap border-t border-stone py-20 md:py-28">
       <div className="grid grid-cols-12 items-end gap-x-6 gap-y-5">
-        <SplitText as="h2" id={`ch-${d.slug}`} className="display col-span-12 text-[clamp(2.4rem,1.4rem+3vw,4.2rem)] leading-none md:col-span-7" text={d.name} />
-        <div className="col-span-12 md:col-span-4 md:col-start-9">
-          <p className="display text-[1.3rem] italic" style={{ color: d.accent }}>{t(d.headline)}</p>
-          <p className="caption mt-2">{d.materials.map((m) => t(m)).join(', ')}</p>
-          <Link to={`/works/${d.slug}`} className="text-link mt-3 inline-block text-[0.9rem]">
-            {t('About {topic}', { topic: t(d.shortName).toLowerCase() })}
-          </Link>
-        </div>
+        <SplitText as="h2" id={`ch-${c.slug}`} className="display col-span-12 text-[clamp(2.4rem,1.4rem+3vw,4.2rem)] leading-none md:col-span-7" text={c.name} />
+        <p className="caption col-span-12 md:col-span-4 md:col-start-9">{t('{n} works', { n: all.length })}</p>
       </div>
       <div className="mt-14 grid grid-cols-1 gap-x-6 gap-y-14 md:mt-20 md:grid-cols-12 md:gap-y-20">
         {list.map((p, i) => {
@@ -135,9 +129,9 @@ function Chapter({ d, arrangement }) {
         })}
       </div>
       {all.length > list.length && (
-        <Link to={`/works/${d.slug}`} className="arrow-link mt-16 md:mt-20">
-          {t('All {n} works in {topic}', { n: all.length, topic: t(d.shortName).toLowerCase() })}
-        </Link>
+        <button type="button" onClick={showAll} className="arrow-link mt-16 md:mt-20">
+          {t('All {n} works in {topic}', { n: all.length, topic: t(c.name).toLowerCase() })}
+        </button>
       )}
     </section>
   )

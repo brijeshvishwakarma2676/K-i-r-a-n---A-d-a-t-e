@@ -27,6 +27,7 @@ export const routes = [
       { path: 'exhibitions', lazy: page(() => import('./pages/Exhibitions')) },
       { path: 'exhibitions/:slug', lazy: page(() => import('./pages/Exhibition')) },
       { path: 'material', lazy: page(() => import('./pages/Material')) },
+      { path: 'gallery', lazy: page(() => import('./pages/Gallery')) },
       { path: 'about', lazy: page(() => import('./pages/About')) },
       { path: 'contact', lazy: page(() => import('./pages/Contact')) },
       // Short links (src/data/shortLinks.js): /freedom, /IFA-SC-041, /sculpture… lead to their page;

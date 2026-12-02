@@ -176,7 +176,7 @@ export default function Project() {
                 {shownIn.map((x) => (
                   <li key={x.slug} className="border-b border-stone py-2">
                     <Link to={`/exhibitions/${x.slug}`} className="hover:text-geru">
-                      <span className="label-title text-[1.14em]">{t(x.title)}</span>, {t(x.venue)}, {t(x.city)}, {yearOf(x)}
+                      <span className="label-title text-[1.14em]">{t(x.title)}</span>, {t(x.venue)}, {t(x.city)}{yearOf(x) ? `, ${yearOf(x)}` : ''}
                     </Link>
                   </li>
                 ))}

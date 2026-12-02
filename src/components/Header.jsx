@@ -100,6 +100,7 @@ export default function Header() {
                     {({ isActive }) => (
                       <>
                         {t(item.label)}
+                        {item.isNew && <sup className="ml-1 text-[0.6rem] uppercase tracking-[0.08em] text-geru">{t('New')}</sup>}
                         <span
                           className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-current transition-transform duration-500 ease-gallery ${
                             isActive ? 'scale-x-100' : 'scale-x-0'
@@ -209,6 +210,7 @@ function MobileMenu({ onClose }) {
                 className={({ isActive }) => `display block py-3 text-[2.8rem] leading-none ${isActive ? 'italic text-geru' : ''}`}
               >
                 {t(item.label)}
+                {item.isNew && <sup className="ml-2 font-sans text-[0.75rem] not-italic uppercase tracking-[0.08em] text-geru">{t('New')}</sup>}
               </NavLink>
             </motion.li>
           ))}

@@ -185,7 +185,7 @@ export const exhibitionLd = (x) => ({
   '@type': 'ExhibitionEvent',
   name: x.title,
   description: x.text || `${x.kind}, ${x.venue}, ${x.city}`,
-  startDate: x.opening?.time ? `${x.start}T${to24(x.opening.time)}+05:30` : x.start,
+  ...(x.start && { startDate: x.opening?.time ? `${x.start}T${to24(x.opening.time)}+05:30` : x.start }),
   ...(x.end && { endDate: x.end }),
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',

@@ -28,7 +28,7 @@ const ALIASES = {
 }
 
 // The site's own top-level pages: a short link may never take one of these names.
-const PAGES = ['works', 'exhibitions', 'material', 'about', 'contact', 'portfolio']
+const PAGES = ['works', 'exhibitions', 'material', 'gallery', 'about', 'contact', 'portfolio']
 
 const table = {}
 function add(key, to) {

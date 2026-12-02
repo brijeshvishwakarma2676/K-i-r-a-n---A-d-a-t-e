@@ -3,7 +3,8 @@
   Source: the exhibition poster on the old inventfineart.com (gallery/other_products/10).
   Add each new exhibition, sculpture camp or art fair here; the newest appears first.
 
-  Dates are ISO strings (YYYY-MM-DD). Whether a show is upcoming, current or past is worked
+  Dates are ISO strings (YYYY-MM-DD), or the year alone ('2023') when only that is known, or ''
+  when the show is not dated yet (it is listed under "Undated"). Whether a show is upcoming, current or past is worked
   out from today's date, so nothing needs to change when an exhibition opens or closes.
 
   kind     - 'Solo exhibition' | 'Group exhibition' | 'Sculpture camp' | 'Residency' | 'Art fair'
@@ -36,11 +37,92 @@
 const placeholder = (alt, kind, material, seed, variant, ratio = '3/2') => ({ alt, ratio, plate: { kind, material, seed, variant } })
 
 export const exhibitions = [
+  // From Kiran Adate's own list (2 Dec 2026); exact dates, images and works shown to come.
+  // From his resume (2 Dec 2026): the student shows.
   {
-    // A solo exhibition at the Jehangir Art Gallery, around April 2012 (told by Brijesh, 1 Dec 2026);
-    // the photograph is dated 21 April 2012 by the camera. Title and exact dates to come.
+    slug: 'annual-art-exhibition-2005',
+    title: 'Annual Art Exhibition',
+    kind: 'Group exhibition',
+    venue: 'Sir J.J. School of Art',
+    city: 'Mumbai',
+    start: '2005',
+    end: '2005',
+    text: 'His sculpture “Depend”, in black marble, was shown; he was awarded for sculpture at the Annual Art Exhibition that year.',
+    works: [],
+  },
+  {
+    slug: 'monsoon-show-bajaj-2004',
+    title: 'Monsoon Show',
+    kind: 'Group exhibition',
+    venue: 'Bajaj Art Gallery',
+    city: 'Mumbai',
+    start: '2004',
+    end: '2004',
+    works: [],
+  },
+  {
+    slug: 'dynamic-divine-2026',
+    title: 'Dynamic Divine',
+    kind: 'Group exhibition',
+    venue: 'Jehangir Art Gallery',
+    city: 'Mumbai',
+    start: '2026',
+    end: '2026',
+    address: '161 M.G. Road, Kala Ghoda, Mumbai 400 023',
+    map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
+    works: [],
+  },
+  {
+    slug: 'life-journey-of-emotions-2023',
+    title: 'Life – Journey of Emotions',
+    kind: 'Solo exhibition',
+    venue: 'Jehangir Art Gallery',
+    city: 'Mumbai',
+    start: '2023',
+    end: '2023',
+    address: '161 M.G. Road, Kala Ghoda, Mumbai 400 023',
+    map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
+    works: [],
+  },
+  {
+    slug: 'monsoon-show-2005',
+    title: 'Monsoon Show',
+    kind: 'Group exhibition',
+    venue: 'Jehangir Art Gallery',
+    city: 'Mumbai',
+    start: '2005',
+    end: '2005',
+    address: '161 M.G. Road, Kala Ghoda, Mumbai 400 023',
+    map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
+    works: [],
+  },
+  {
+    slug: 'arpanam',
+    title: 'Arpanam',
+    kind: 'Charity exhibition',
+    venue: 'P. L. Deshpande Academy, Dadar',
+    city: 'Mumbai',
+    start: '',
+    end: '',
+    text: 'A charity exhibition dedicated to farmers.',
+    works: [],
+  },
+  {
+    slug: 'les-tresors-curated-show',
+    title: 'Masters & Contemporary Artists',
+    kind: 'Curated group exhibition',
+    venue: 'One International Center, Dadar',
+    city: 'Mumbai',
+    start: '',
+    end: '',
+    text: 'A curated group show of masters and contemporary artists by Les Trésors Art Gallery.',
+    works: [],
+  },
+  {
+    // Solo show "Journey of Life", Jehangir Art Gallery, 2012 (Kiran Adate's list, 2 Dec 2026); the
+    // photographs are dated 21 April 2012 by the camera, so the month is shown. Exact dates to come.
     slug: 'jehangir-art-gallery-2012',
-    title: 'Jehangir Art Gallery, 2012',
+    title: 'Journey of Life',
     kind: 'Solo exhibition',
     venue: 'Jehangir Art Gallery',
     city: 'Mumbai',
@@ -50,7 +132,7 @@ export const exhibitions = [
     address: '161 M.G. Road, Kala Ghoda, Mumbai 400 023',
     map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
     show: 'Sculpture',
-    text: 'A solo exhibition of Kiran Adate’s sculpture at the Jehangir Art Gallery, Mumbai, in April 2012.',
+    text: 'Journey of Life, a solo exhibition of Kiran Adate’s sculpture at the Jehangir Art Gallery, Mumbai.',
     works: [],
     image: { id: 'kiran/exhibition-2012', position: '50% 28%', alt: 'Dr. Vijaypat Singhania beside a stone sculpture by Kiran Adate at the Jehangir Art Gallery, April 2012' },
     imageCaption: 'Dr. Vijaypat Singhania, former Chairman of the Raymond Group, beside a stone sculpture by Kiran Adate at the exhibition, 21 April 2012.',
@@ -63,8 +145,6 @@ export const exhibitions = [
         },
       ],
     },
-    sample: true,
-    sampleNote: 'The exhibition’s title and exact dates are still to be confirmed; the photograph is dated 21 April 2012.',
   },
   {
     slug: 'vision-of-art',
@@ -120,6 +200,7 @@ export const exhibitions = [
 const today = () => new Date().toISOString().slice(0, 10)
 
 export function statusOf(x, now = today()) {
+  if (!x.start) return 'past' // not dated yet
   if (now < x.start) return 'upcoming'
   if (now > x.end) return 'past'
   return 'current'
@@ -144,6 +225,8 @@ function fmt(iso, opts, lang = 'en') {
 
 // "17 to 23 May 2016", "16 October to 20 December 2026", or with both years across a new year
 export function dateRange(x, lang = 'en') {
+  if (!x.start) return ''
+  if (x.start.length === 4) return x.start // only the year is known
   if (x.approx) return fmt(x.start, { month: 'long', year: 'numeric' }, lang)
   const [ys, ms] = [x.start.slice(0, 4), x.start.slice(5, 7)]
   const [ye, me] = [x.end.slice(0, 4), x.end.slice(5, 7)]
@@ -157,7 +240,7 @@ export function dateRange(x, lang = 'en') {
 // One day: "17 May 2016"
 export const dateOf = (iso, lang = 'en') => fmt(iso, { day: 'numeric', month: 'long', year: 'numeric' }, lang)
 
-export const yearOf = (x) => Number(x.start.slice(0, 4))
+export const yearOf = (x) => (x.start ? Number(x.start.slice(0, 4)) : null)
 
 // The exhibition to feature on the home page: a current one, else the next upcoming, else the latest.
 export function featuredExhibition(now = today()) {
@@ -166,6 +249,8 @@ export function featuredExhibition(now = today()) {
   return (
     sorted.find((x) => statusOf(x, now) === 'current') ||
     [...sorted].reverse().find((x) => statusOf(x, now) === 'upcoming') ||
+    // else the latest past show that has a picture to show (a bare year-only listing is not featured)
+    sorted.find((x) => x.image) ||
     sorted[0]
   )
 }

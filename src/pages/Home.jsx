@@ -24,11 +24,21 @@ export default function Home() {
       <Seo jsonLd={jsonLd} />
       <Hero />
       <div className="cv-auto room-dark">
-        {/* The monument first, then his words under it (asked for by Kiran Adate, 2026-12-01) */}
+        {/* The monument first, then his words on it (asked for by Kiran Adate, 2026-12-01) */}
         <Monument />
         <Statement />
       </div>
       <div className="cv-auto"><InStone /></div>
+      {/* The Sculpture of Hawker in a section of its own, before Steel sculpture (2026-12-02) */}
+      <div className="cv-auto pb-28 md:pb-40">
+        <Monument
+          slug="sculpture-of-hawker"
+          view={4}
+          aspect="aspect-[3/4]"
+          narrow
+          text="The country’s first sculpture of a hawker, welded in the workshop in 2007 and unveiled at Samvidhan Square, Nagpur, in January 2015."
+        />
+      </div>
       <div className="cv-auto"><SelectedWorks /></div>
       <div className="cv-auto"><RecentExhibition /></div>
       <div className="cv-auto"><Studio /></div>

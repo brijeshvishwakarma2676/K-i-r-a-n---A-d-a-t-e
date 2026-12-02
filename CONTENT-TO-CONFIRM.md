@@ -31,6 +31,29 @@ items still need the owner's confirmation or input before launch.
   Ganesha, Figure with kites, Buddha head, Leaping figure, Saraswati with veena, Sliced
   figures on a rock, Columns of climbing figures, Wall of climbing figures, Abstract ring form,
   Tall standing figure.
+- **From his two resumes (2026-12-02)**, now on the site: his own line "I am a freelance sculptor and the
+  founder of Invent Fine Art, with over two decades of expertise…" (home and About), the awards
+  (2003–2019, also one line on the home page), the collections, the project references (KRC Worli 2025,
+  Nano Grand Central Park Thane 2024, Shivaji Maharaj statue Jhansi 2022, Indian Navy mural 2019), the
+  Annual Art Exhibition 2005 ("Depend", black marble) and the Monsoon Show at Bajaj Art Gallery 2004.
+  **Where the resumes and his other texts disagree, confirm which is right:**
+  - Nine Sacred Rivers: his write-up says Prerna Sthal, **Nagpur, 2018**; the resume says "Statue of Holy
+    Rivers of India at Memorial to late Jawaharlal Darda at **Yavatmal, 2020**". The site follows the write-up.
+  - Soaring Higher: the plaque says **2023**, the resume **2024**. The site says 2023.
+  - Monsoon Show: his list says Jehangir Art Gallery **2005**, the resume Bajaj Art Gallery **2004**.
+    Both are on the site; are they two shows?
+  - Collections: the resume calls Dr. Vijaypat Singhania "Chairman of Raymond Group"; the site says
+    "Raymond Group" (he led it until 2000). "Economic Low Practice" is written Economic Laws Practice.
+  - The resume's email is kiranadate@gmail.com; the site uses inventfineart.mum@gmail.com. Which should
+    enquiries go to? (His home address in the resume is not put on the site.)
+- **Exhibitions from Kiran Adate's list (2026-12-02)** are all on the site, each with its own page:
+  Monsoon Show 2005, Journey of Life 2012 (solo), Vision of Art 2016, Life – Journey of Emotions 2023
+  (solo), Dynamic Divine 2026, Arpanam (charity, for farmers, P. L. Deshpande Academy, Dadar) and the
+  curated show of masters and contemporary artists (One International Center, Dadar). Wanted for each:
+  exact dates, a photograph or the invitation, which of his works were shown. Arpanam and the curated
+  show have no year yet (listed as "Undated"). Spellings to confirm: "Les Trésors" (written "LES
+  TRESORTS"), "dedicated to farmers" (written "Formers"), and the curated show's title (the page uses
+  "Masters & Contemporary Artists"). Is Dynamic Divine still on or already over?
 - **Each exhibition now has its own page** telling the opening day (/exhibitions/vision-of-art).
   Vision of Art's page is SAMPLE content for now (placeholder pictures, "Name to come", sample
   text, kept out of search engines); only the dates, times, place and chief guest are from the
@@ -105,6 +128,17 @@ texts, sizes and materials. Only these slips were corrected; please confirm:
   sizes, materials and texts: Freedom, Beyond Boundaries, Extraction of Negative Energy, Eternal
   Orbit, Kinetic Equilibrium, Hugging, Spectator, Couple. Since 2026-11-24 the texts are his,
   word for word (see above). Please give a year and a place for each if they can be shown.
+- **Works page categories** (2026-12-02): the Works page sorts every work into Steel sculpture,
+  Stone sculpture or Others (murals, wall features and bronze or cast works are in Others). The
+  material of these is not known, so they are in Others until confirmed; please say for each if it
+  is stone, steel, bronze, fibre (FRP) or something else: Saraswati with veena,
+  Twisted ribbon form, Columns of climbing figures, Wall of climbing figures, Reclining Ganesha,
+  Embracing couple, Runner around a column, Tall standing figure.
+  Placed in Stone sculpture on the studio's word (2026-12-02): Nine Sacred Rivers, Portrait statue,
+  Leaning figure with a silver mane, and Couple, whose material the profile gives as Bronze: which is right?
+  Sorted from their photographs, also to confirm: Stylised Ganesha as stone; Figure in flight,
+  Figure with kites, Leaping figure, Abstract ring form, Sculpture of Hawker, Lion of machine parts
+  and Rhinoceros in metal mesh as steel. (The list is in src/data/categories.js.)
 - **Working titles** for installations from the folder (describing what the photos show, no
   places named): Figure in flight; Polished oval with an opening; Ribbon in a reception lobby;
   Column of mirrored cubes; Twisted form on a terrace; Interlocking rings; Tall

@@ -64,7 +64,7 @@ export default function Exhibition() {
   const facts = [
     x.opening && { term: 'Opening', value: <>{dateOf(x.opening.date, lang)}{x.opening.time && <>, {x.opening.time}</>}</> },
     chief && { term: 'Chief guest', value: <>{chief.name}<span className="block text-ink-soft">{t(chief.role.replace(/^Chief guest, /, ''))}</span></> },
-    { term: status === 'past' ? 'Shown' : 'On view', value: <>{dateRange(x, lang)}{x.hours && <span className="block text-ink-soft">{t('Daily, {hours}', { hours: x.hours })}</span>}</> },
+    x.start && { term: status === 'past' ? 'Shown' : 'On view', value: <>{dateRange(x, lang)}{x.hours && <span className="block text-ink-soft">{t('Daily, {hours}', { hours: x.hours })}</span>}</> },
     {
       term: 'Venue',
       value: <>{t(x.venue)}<span className="block text-ink-soft">{x.address || t(x.city)}</span>{x.map && <a href={x.map} target="_blank" rel="noreferrer" className="text-link mt-1 inline-block text-[0.9rem]">{t('Directions')} ↗</a>}</>,
@@ -76,7 +76,7 @@ export default function Exhibition() {
     <>
       <Seo
         title={x.title}
-        description={`${x.title}: ${x.kind.toLowerCase()} at ${x.venue}, ${x.city}, ${dateRange(x)}. ${x.text || ''}`}
+        description={`${x.title}: ${x.kind.toLowerCase()} at ${x.venue}, ${x.city}${x.start ? `, ${dateRange(x)}` : ''}. ${x.text || ''}`}
         noindex={sample}
         jsonLd={[exhibitionLd(x), breadcrumbLd([{ name: 'Exhibitions', path: '/exhibitions' }, { name: x.title, path: `/exhibitions/${x.slug}` }])]}
       />
@@ -85,12 +85,12 @@ export default function Exhibition() {
         <Link to="/exhibitions" className="text-link text-[0.9rem]">← {t('All exhibitions')}</Link>
         <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-10 md:mt-14">
           <div className="col-span-12 self-end md:col-span-7">
-            <p className="caption">{t(x.kind)} · {x.start.slice(0, 4)}</p>
+            <p className="caption">{t(x.kind)}{x.start && ` · ${x.start.slice(0, 4)}`}</p>
             <SplitText as="h1" className="display mt-3 text-[clamp(3.2rem,1.6rem+6.5vw,8.5rem)] font-light italic leading-[0.88]" text={x.title} immediate delay={0.25} />
             <p className="mt-8 text-[1.05rem]">
               {t(x.venue)}, {t(x.city)}
               <br />
-              <span className="text-ink-soft">{dateRange(x, lang)}</span>
+              {x.start && <span className="text-ink-soft">{dateRange(x, lang)}</span>}
             </p>
             {x.text && <p className="mt-6 max-w-[46ch] text-ink-soft">{t(x.text)}</p>}
           </div>

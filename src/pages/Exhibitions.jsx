@@ -74,7 +74,7 @@ export default function Exhibitions() {
         <h2 id="past-title" className="caption border-b border-stone pb-4">{t('Past')}</h2>
         {years.map((y) => (
           <div key={y} className="grid grid-cols-12 gap-x-6 border-b border-stone py-10 md:py-14">
-            <p className="display col-span-12 text-[2.4rem] leading-none tabular-nums text-ink-soft md:col-span-2">{y}</p>
+            <p className="display col-span-12 text-[2.4rem] leading-none tabular-nums text-ink-soft md:col-span-2">{y ?? t('Undated')}</p>
             <ul className="col-span-12 mt-6 space-y-12 md:col-span-10 md:mt-0">
               {past.filter((x) => yearOf(x) === y).map((x) => (
                 <li key={x.slug} className="grid grid-cols-12 gap-x-6 gap-y-5">
@@ -84,11 +84,11 @@ export default function Exhibitions() {
                       <Link to={`/exhibitions/${x.slug}`} className="hover:text-geru">{t(x.title)}</Link>
                     </h3>
                     <p className="mt-2 text-[0.98rem]">
-                      {t(x.venue)}, {t(x.city)}. <span className="text-ink-soft">{dateRange(x, lang)}</span>
+                      {t(x.venue)}, {t(x.city)}.{x.start && <> <span className="text-ink-soft">{dateRange(x, lang)}</span></>}
                     </p>
                     <p className="mt-3 max-w-[48ch] text-[0.95rem] text-ink-soft">{t(x.text)}</p>
                     <ShownWorks x={x} />
-                    <Link to={`/exhibitions/${x.slug}`} className="arrow-link mt-6 flex w-fit text-[1.1rem]">{t('The opening day')}</Link>
+                    <Link to={`/exhibitions/${x.slug}`} className="arrow-link mt-6 flex w-fit text-[1.1rem]">{t(x.story ? 'The opening day' : 'About the exhibition')}</Link>
                   </div>
                   {x.image && (
                     <Link to={`/exhibitions/${x.slug}`} className="col-span-8 block sm:col-span-6 md:col-span-4 md:col-start-9" aria-label={t('{title}: the opening day', { title: t(x.title) })}>

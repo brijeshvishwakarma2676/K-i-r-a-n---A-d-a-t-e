@@ -19,8 +19,8 @@ export const site = {
   studioRole: 'Studio of sculptors, painters and designers',
   tagline: 'Contemporary sculptor. Stone, bronze, stainless steel.', // from the profile's title page (portfolio cover)
   // The home page's opening line (asked for 2026-12-01, in place of the tagline and the workshop line).
-  heroLine: 'Contemporary sculptor & Founder of Invent Fine Art.',
-  heroRole: 'Sculptor', // the small line over the name in the opening
+  heroLine: 'Founder, Invent Fine Art', // beside the portrait in the opening (2026-12-02: a label, not a sentence)
+  heroRole: 'Contemporary sculptor', // the small line over the name in the opening (also About and the home intro)
   basedIn: 'Mumbai',
   since: 2008, // the studio's founding year. CONFIRM: the old home page says 2008, the old about page 2009
   url: 'https://www.inventfineart.com',
@@ -85,11 +85,13 @@ export const site = {
   credit: null, // no website credit in the footer (removed 2026-12-01)
 }
 
+// The main menu (2026-12-02). Material and light is not in it: it opens from the home page's
+// studies, the footer and the About page. `isNew` shows a small "New" beside the label.
 export const nav = [
+  { to: '/about', label: 'About' },
   { to: '/works', label: 'Works' },
   { to: '/exhibitions', label: 'Exhibitions' },
-  { to: '/material', label: 'Material' },
-  { to: '/about', label: 'About' },
+  { to: '/gallery', label: 'Gallery' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -116,7 +118,7 @@ export const artist = {
   lead: 'My artistic journey has evolved through a continuous exploration of form, material, texture, and space.',
   // A short factual line (home page's artist section, portfolio), kept to two sentences.
   shortBio:
-    'Sculptor and designer in Mumbai, founder of Invent Fine Art. Trained at the Sir J.J. School of Art, he began in stone and now works mostly in stainless steel.',
+    'I am a freelance sculptor and the founder of Invent Fine Art, with over two decades of expertise in creating monumental and intricate fine art installations.', // his own words, from his resume
 
   // Kiran Adate's own words, from his text on the Statue of Freedom of Press (sent 2026-12-01), shown
   // on the home page under the statue. His words on the Sculpture of Hawker (Lokmat Times, 7 January
@@ -135,14 +137,39 @@ export const artist = {
     { year: 2015, title: 'समर्पण का शिल्प बनाना चुनौतीपूर्ण', outlet: 'Lokmat Samachar, Nagpur, January 2015', image: 'kiran/press-lokmat-samachar-inside', work: 'sculpture-of-hawker' },
     { year: 2015, title: 'कष्टाला सलाम, त्यागाचा गौरव', outlet: 'Lokmat, Nagpur, 7 January 2015', image: 'kiran/press-lokmat-marathi', work: 'sculpture-of-hawker' },
   ],
-  // His major commissions, each with his own text on its page (sent 2026-12-01); year '' where not yet known.
+  // His major commissions: those with a page (slug) and his own text, then the project references in his
+  // resume (2 Dec 2026), which have no photographs yet. year '' where not yet known.
   majorCommissions: [
-    { year: 2023, slug: 'soaring-higher', place: 'SBI Capital Markets Limited, with The Good Edge' },
+    { year: 2025, title: 'Stainless steel sculpture, 5 m high', place: 'KRC, Worli, Mumbai' },
+    { year: 2024, title: 'GRC water-body wall features', place: 'Nano Grand Central Park, Thane' },
+    { year: 2022, title: 'Chhatrapati Shivaji Maharaj statue', place: 'for the Maratha Battalion, Jhansi' },
+    { year: 2019, title: 'Representing Strength of the Indian Navy, wall mural', place: 'Navy Nagar, Mumbai' },
+    { year: 2023, slug: 'soaring-higher', place: 'SBI Capital Markets Limited, BKC, Mumbai, with The Good Edge' },
     { year: 2018, slug: 'nine-sacred-rivers', place: 'Prerna Sthal, Nagpur, for Shri Vijay Darda' },
     { year: '', slug: 'ribbon-in-a-reception-lobby', place: 'NECO corporate office, Nagpur' },
     { year: '', slug: 'gossip', place: 'Yavatmal House, Nagpur, for Mr. Vijay Darda' },
     { year: '', slug: 'running-figure', place: 'House of Abhinandan Lodha, Dapoli' },
     { year: 2007, slug: 'statue-of-freedom-of-press', place: 'Lokmat Media, Butibori, Nagpur' },
+  ],
+  // From his resume (2 Dec 2026), newest first.
+  awards: [
+    { year: 2019, text: 'The Bombay Art Society Award, Mumbai' },
+    { year: 2019, text: 'Art Society of India Award, Mumbai' },
+    { year: 2016, text: 'National Exhibition of Art Award, Delhi' },
+    { year: 2014, text: 'Award for Sculpture, Maharashtra State Art Exhibition' },
+    { year: 2013, text: 'Award for Sculpture, The Bombay Art Society' },
+    { year: 2005, text: 'Award for Sculpture, Annual Art Exhibition, Mumbai' },
+    { year: 2004, text: 'Award for Sculpture, Annual Art Exhibition, Sir J.J. School of Art' },
+    { year: 2003, text: 'Mayo Memorial Award, for “Family”, a sculpture in stone' },
+  ],
+  // His works are in these collections (his resume; spellings corrected: Singhania, Economic Laws Practice).
+  collections: [
+    'Mrs. Sangita Jindal, Chairman, JSW Group of Companies',
+    'Mr. Vijay Darda, Chairman, Lokmat Group',
+    'Dr. Vijaypat Singhania, Raymond Group',
+    'Mr. Aditya Vikram Ramesh Somani, Director, Everest Industries Ltd',
+    'Mr. Rohan Shah, Founder & Managing Partner, Economic Laws Practice',
+    'Mr. Ramesh Jayswal, Managing Director, JNIL',
   ],
   publicWorks: [
     // lat/lon place each work on the chart on the About page (town level, not exact); `map` opens

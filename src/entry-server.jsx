@@ -35,6 +35,7 @@ export const paths = [
   '/exhibitions',
   ...exhibitions.map((x) => `/exhibitions/${x.slug}`),
   '/material',
+  '/gallery',
   '/about',
   '/contact',
   '/portfolio',

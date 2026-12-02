@@ -41,8 +41,10 @@ export default function Footer() {
             <div>
               <h2 className="caption mb-4">{t('Site')}</h2>
               <ul className="space-y-2 text-[0.9rem]">
-                <li><Link to="/exhibitions" className="text-bone/85 hover:text-bone">{t('Exhibitions')}</Link></li>
                 <li><Link to="/about" className="text-bone/85 hover:text-bone">{t('About')}</Link></li>
+                <li><Link to="/exhibitions" className="text-bone/85 hover:text-bone">{t('Exhibitions')}</Link></li>
+                <li><Link to="/gallery" className="text-bone/85 hover:text-bone">{t('Gallery')}</Link></li>
+                <li><Link to="/material" className="text-bone/85 hover:text-bone">{t('Material and light')}</Link></li>
                 <li><Link to="/contact" className="text-bone/85 hover:text-bone">{t('Contact')}</Link></li>
               </ul>
             </div>

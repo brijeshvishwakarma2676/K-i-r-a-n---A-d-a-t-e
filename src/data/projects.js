@@ -181,8 +181,11 @@ const RAW = [
   { slug: 'figure-in-a-wall-niche', code: 'IFA-SC-034', title: 'Figure in a wall niche', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/43'] },
   { slug: 'figure-with-kites', code: 'IFA-SC-035', codes: ['IFA-SC-035', 'IFA-SC-036'], title: 'Figure with kites', discipline: 'sculpture', group: 'figures', views: ['Figure with kites', 'Figure with kites, side view'], images: ['gallery/sculptures/44', 'gallery/sculptures/45'] },
   { slug: 'sculpture-of-hawker', process: 'metal', code: 'IFA-SC-041', title: 'Sculpture of Hawker', discipline: 'sculpture', group: 'figures', year: '2007–08', location: 'Samvidhan Square, Nagpur', featured: true,
-    views: ['Sculpture of Hawker', 'Sculpture of Hawker, detail', 'Sculpture of Hawker, side view', 'Sculpture of Hawker, from behind'],
-    images: ['kiran/hawker-front', 'kiran/hawker-detail', 'kiran/hawker-side', 'kiran/hawker-back'],
+    // The last view is Kiran Adate's presentation image (asked for in his voice note, 2026-12-01): the
+    // photograph from the gate, edited with a granite pedestal and a clean background. Shown on the home
+    // page; captioned with the title only, as it is not the work as it stands.
+    views: ['Sculpture of Hawker', 'Sculpture of Hawker, detail', 'Sculpture of Hawker, side view', 'Sculpture of Hawker, from behind', 'Sculpture of Hawker'],
+    images: ['kiran/hawker-front', 'kiran/hawker-detail', 'kiran/hawker-side', 'kiran/hawker-back', 'kiran/hawker-pedestal'],
     beforeAfter: { before: { id: 'kiran/hawker-frame', label: 'The frame, 2007' }, after: { id: 'kiran/hawker-front', label: 'Finished' } },
     turnaround: [{ id: 'kiran/hawker-front', label: 'Front' }, { id: 'kiran/hawker-side', label: 'Side' }, { id: 'kiran/hawker-back', label: 'Back' }],
     makingIntro: 'From the first frame in the workshop in September 2007 to the unveiling in Nagpur in January 2015. Dates are from the photographs taken along the way.',

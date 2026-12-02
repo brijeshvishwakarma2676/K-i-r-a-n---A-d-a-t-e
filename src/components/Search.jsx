@@ -43,7 +43,7 @@ export default function Search({ onClose }) {
         hay: fold([p.title, t(p.title), d.name, t(d.name), group, group && t(group), p.medium, p.medium && t(p.medium), p.year, p.location, p.location && t(p.location), p.code, ...(p.codes || [])].join(' ')),
       }
     })
-    const pages = [{ to: '/', label: 'Home' }, ...nav, { to: '/portfolio', label: 'Portfolio' }].map((n) => ({
+    const pages = [{ to: '/', label: 'Home' }, ...nav, { to: '/material', label: 'Material and light' }, { to: '/portfolio', label: 'Portfolio' }].map((n) => ({
       to: n.to,
       title: t(n.label),
       meta: t('Page'),

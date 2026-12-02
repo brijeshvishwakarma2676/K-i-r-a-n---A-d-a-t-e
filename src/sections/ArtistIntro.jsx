@@ -23,6 +23,7 @@ export default function ArtistIntro() {
           <Reveal>
             <p className="mt-8 text-[1.02rem]">{t(artist.shortBio)}</p>
             <p className="mt-4 text-[1.02rem] text-ink-soft">{t(artist.statementFull[0])}</p>
+            <p className="caption mt-6">{t('Awards: The Bombay Art Society, 2013 and 2019 · Art Society of India, 2019 · National Exhibition of Art, Delhi, 2016 · Maharashtra State Art, 2014')}</p>
           </Reveal>
           <Link to="/about" className="text-link mt-8 inline-block text-[0.95rem]">{t('About {name}', { name: site.name })}</Link>
         </div>
