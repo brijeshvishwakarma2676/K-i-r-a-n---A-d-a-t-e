@@ -111,6 +111,17 @@ if (fs.existsSync(vercelFile)) {
     console.log('vercel.json: short links updated (commit it, Vercel reads it before building)')
   }
 }
+// Which commit this build is (`npm run warm` waits until the live site serves the pushed one).
+// Vercel gives the commit in VERCEL_GIT_COMMIT_SHA; elsewhere it is read from git.
+{
+  let sha = process.env.VERCEL_GIT_COMMIT_SHA || ''
+  if (!sha) {
+    try {
+      sha = (await import('node:child_process')).execSync('git rev-parse HEAD', { cwd: path.join(dist, '..'), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+    } catch {}
+  }
+  fs.writeFileSync(path.join(dist, 'build.txt'), `${sha || 'unknown'}\n`)
+}
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`)
 // The service worker (scripts/sw.js): every script and style sheet of this build, and the fonts of
 // the first paint, are stored on the visitor's device when the site is first opened. The language
