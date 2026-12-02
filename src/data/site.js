@@ -23,7 +23,7 @@ export const site = {
   heroRole: 'Contemporary sculptor', // the small line over the name in the opening (also About and the home intro)
   basedIn: 'Mumbai',
   since: 2008, // the studio's founding year. CONFIRM: the old home page says 2008, the old about page 2009
-  url: 'https://www.inventfineart.com',
+  url: 'https://kiranadate.com', // the live domain (www and http redirect here), 2026-12-02
   description:
     'Kiran Adate is a contemporary sculptor in Mumbai, trained at the Sir J.J. School of Art: figures, devotional forms, animals and abstract work in stone, bronze and stainless steel, and relief murals.',
 

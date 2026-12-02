@@ -62,17 +62,24 @@ export const exhibitions = [
     works: [],
   },
   {
+    // From its poster (sent 2026-12-02): "Dynamic Divine – The Art of Sculpture".
     slug: 'dynamic-divine-2026',
     title: 'Dynamic Divine',
     kind: 'Group exhibition',
-    venue: 'Jehangir Art Gallery',
+    venue: 'Jehangir Art Gallery (Auditorium Hall)',
     city: 'Mumbai',
-    start: '2026',
-    end: '2026',
-    address: '161 M.G. Road, Kala Ghoda, Mumbai 400 023',
+    start: '2026-08-25',
+    end: '2026-08-31',
+    hours: '11:00 am to 7:00 pm',
+    address: '161-B, M.G. Road, Kala Ghoda, Mumbai 400 001',
     map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
+    show: 'Sculpture',
+    text: 'The Art of Sculpture: a group exhibition of sculpture by Kiran Adate, Sushma Walavalkar Adate, Kiran Shigvan and Karuna Shigvan.',
     works: [],
+    image: { id: 'kiran/poster-dynamic-divine', alt: 'Poster for Dynamic Divine, The Art of Sculpture, a group exhibition of sculpture at the Jehangir Art Gallery, Mumbai, 25 to 31 August 2026' },
+    imageCaption: 'The poster',
   },
+
   {
     slug: 'life-journey-of-emotions-2023',
     title: 'Life – Journey of Emotions',
@@ -120,26 +127,34 @@ export const exhibitions = [
     works: [],
   },
   {
-    // Solo show "Journey of Life", Jehangir Art Gallery, 2012 (Kiran Adate's list, 2 Dec 2026); the
-    // photographs are dated 21 April 2012 by the camera, so the month is shown. Exact dates to come.
+    // From the printed invitation (sent 2026-12-02): "Life – Journey of Emotions…", Kiran Adate's solo
+    // sculpture exhibition, 18 to 24 April 2012. His list calls the 2012 show "Journey of Life"; the
+    // invitation's own title is used (see CONTENT-TO-CONFIRM.md). The page keeps its address.
     slug: 'jehangir-art-gallery-2012',
-    title: 'Journey of Life',
+    title: 'Life – Journey of Emotions',
     kind: 'Solo exhibition',
     venue: 'Jehangir Art Gallery',
     city: 'Mumbai',
-    start: '2012-04-21',
-    end: '2012-04-21',
-    approx: true,
-    address: '161 M.G. Road, Kala Ghoda, Mumbai 400 023',
+    start: '2012-04-18',
+    end: '2012-04-24',
+    opening: { date: '2012-04-18', time: '6:00 pm' },
+    hours: '11:00 am to 7:00 pm',
+    address: '161-B, M.G. Road, Kala Ghoda, Mumbai 400 005',
     map: 'https://www.google.com/maps/search/?api=1&query=Jehangir+Art+Gallery+Mumbai',
     show: 'Sculpture',
-    text: 'Journey of Life, a solo exhibition of Kiran Adate’s sculpture at the Jehangir Art Gallery, Mumbai.',
+    text: 'Kiran Adate’s solo sculpture exhibition, opened on 18 April 2012 by the chief guest, Devendra Darda, Managing Director of Lokmat.',
     works: [],
-    image: { id: 'kiran/exhibition-2012', position: '50% 28%', alt: 'Dr. Vijaypat Singhania beside a stone sculpture by Kiran Adate at the Jehangir Art Gallery, April 2012' },
-    imageCaption: 'Dr. Vijaypat Singhania, former Chairman of the Raymond Group, beside a stone sculpture by Kiran Adate at the exhibition, 21 April 2012.',
-    guests: [{ name: 'Dr. Vijaypat Singhania', role: 'Former Chairman of the Raymond Group' }],
+    image: { id: 'kiran/invitation-2012', alt: 'Invitation to Life – Journey of Emotions, Kiran Adate’s solo sculpture exhibition at the Jehangir Art Gallery, 18 to 24 April 2012' },
+    guests: [
+      { name: 'Devendra Darda', role: 'Chief guest, Managing Director of Lokmat', chief: true },
+      { name: 'Dr. Vijaypat Singhania', role: 'Former Chairman of the Raymond Group' },
+    ],
     story: {
       moments: [
+        {
+          image: { id: 'kiran/exhibition-2012', position: '50% 28%', alt: 'Dr. Vijaypat Singhania beside a stone sculpture by Kiran Adate at the Jehangir Art Gallery, April 2012' },
+          caption: 'Dr. Vijaypat Singhania, former Chairman of the Raymond Group, beside a stone sculpture by Kiran Adate at the exhibition, 21 April 2012.',
+        },
         {
           image: { id: 'kiran/exhibition-2012-couple', alt: 'Dr. Vijaypat Singhania beside a stone sculpture of two figures in an embrace by Kiran Adate, April 2012' },
           caption: 'Dr. Vijaypat Singhania with a second stone sculpture by Kiran Adate: two figures in an embrace, 21 April 2012.',
@@ -147,6 +162,7 @@ export const exhibitions = [
       ],
     },
   },
+
   {
     slug: 'vision-of-art',
     title: 'Vision of Art',
@@ -157,7 +173,9 @@ export const exhibitions = [
     end: '2016-05-23',
     text: 'A group show of paintings and sculpture, opened on 17 May 2016 by the chief guest, Devendra Darda, Managing Director of Lokmat.',
     works: [],
-    image: { id: 'gallery/other_products/10', alt: 'Poster for Vision of Art, a paintings and sculpture group show at Jehangir Art Gallery, Mumbai, 17 to 23 May 2016', fit: 'contain' },
+    // The printed invitation card (sent 2026-12-02), with his stone sculpture on its front; the earlier
+    // poster from the old site was 'gallery/other_products/10'.
+    image: { id: 'kiran/invitation-vision-of-art', alt: 'Invitation card for Vision of Art, a paintings and sculpture group show at Jehangir Art Gallery, Mumbai, 17 to 23 May 2016, with a stone sculpture by Kiran Adate' },
     // From the poster: the opening, the chief guest, the hours and the address.
     opening: { date: '2016-05-17', time: '4:00 pm' },
     hours: '11:00 am to 7:00 pm',

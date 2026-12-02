@@ -34,6 +34,13 @@ items still need the owner's confirmation or input before launch.
 - **About → Mediums**: Stainless steel, Stone and Bronze now show close-ups cut from his own photographs
   (Spiral, Spectator, Couple). Mixed media, FRP and GRC still show drawn swatches: send a close-up photo
   of a work in each (and which work it is) to replace them.
+- **Ring of perforated blades** (new, 2026-12-02; working title): perforated stainless-steel blades on a
+  round granite base, three enhanced photographs. Real title, place, year, size? The Column of mirrored
+  cubes now shows its enhanced photograph (ladder and site clutter removed).
+- **From the two printed invitations (2026-12-02):** the 2012 solo show is "Life – Journey of Emotions",
+  18 to 24 April 2012, opened by Devendra Darda; the Vision of Art page shows its printed card. His list
+  gave the 2012 title as "Journey of Life" and listed "Life – Journey of Emotions" again for 2023: was the
+  2023 show a second "Life – Journey of Emotions", or called something else? The site keeps 2023 as listed.
 - **Removed at Kiran Adate's request (2026-12-02):** "Leaning figure with a silver mane" (the green
   figure; IFA-SC-048 to 050) is not his work and is off the site, with its photographs. Couple (bronze)
   and the Portrait statue (cast) are no longer under Stone sculpture on the Works page; they are in Others.

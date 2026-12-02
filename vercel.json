@@ -362,6 +362,16 @@
       "permanent": true
     },
     {
+      "source": "/ring-of-perforated-blades",
+      "destination": "/works/sculpture/ring-of-perforated-blades",
+      "permanent": true
+    },
+    {
+      "source": "/RING-OF-PERFORATED-BLADES",
+      "destination": "/works/sculpture/ring-of-perforated-blades",
+      "permanent": true
+    },
+    {
       "source": "/pierced-steel-lanterns",
       "destination": "/works/sculpture/pierced-steel-lanterns",
       "permanent": true

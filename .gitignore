@@ -5,3 +5,6 @@ dist
 dist-ssr
 __pycache__
 client-sources
+
+# Account keys: never commit
+cloudinary.txt
