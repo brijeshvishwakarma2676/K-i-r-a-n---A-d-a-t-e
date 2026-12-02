@@ -167,7 +167,7 @@ export default function Exhibition() {
               {moments.map((m, i) => {
                 // One or two photographs: side by side at their own proportions, not the album spread.
                 // Many (a whole set from the day): in columns, each whole at its own proportions.
-                const l = many ? { cls: 'mb-10 break-inside-avoid', ratio: 'natural' } : moments.length < 3 ? { cls: `col-span-2 md:col-span-6 ${moments.length === 1 ? 'md:col-start-4' : ''}`, ratio: 'natural' } : MOMENT_LAYOUT[i % MOMENT_LAYOUT.length]
+                const l = many ? { cls: 'break-inside-avoid pb-10', ratio: 'natural' } : moments.length < 3 ? { cls: `col-span-2 md:col-span-6 ${moments.length === 1 ? 'md:col-start-4' : ''}`, ratio: 'natural' } : MOMENT_LAYOUT[i % MOMENT_LAYOUT.length]
                 return (
                   <Reveal as="li" key={i} delay={(i % 3) * 0.08} className={l.cls}>
                     <button type="button" onClick={() => openAt(lead.length + day.filter((s) => s.image).length + i)} className="group block w-full cursor-zoom-in text-left" aria-label={t('View {title} full screen', { title: t(m.caption) })}>

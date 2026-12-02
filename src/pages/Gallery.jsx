@@ -159,7 +159,7 @@ export default function Gallery() {
           {shown.map((x, i) => {
             const index = (page - 1) * PER_PAGE + i
             return (
-              <li key={x.image.id} className="mb-6 break-inside-avoid md:mb-8">
+              <li key={x.image.id} className="break-inside-avoid pb-6 md:pb-8">
                 <button
                   type="button"
                   onClick={() => photos.show({ view: index })}

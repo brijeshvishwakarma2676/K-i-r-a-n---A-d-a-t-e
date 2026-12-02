@@ -91,3 +91,15 @@ export function categoryFromFields(p) {
 }
 
 export const categoryOf = (p) => CATEGORY_OF[p.slug] || categoryFromFields(p)
+
+// Works shown first in their category, in this order; the rest follow in the portfolio's order.
+export const FIRST = {
+  stone: ['mother-and-child'], // at the top of Stone on the studio's word (2026-12-02)
+}
+
+// The given works (in the portfolio's order) that are in category `slug`, its FIRST works leading.
+export function worksInCategory(list, slug) {
+  const lead = FIRST[slug] || []
+  const rank = (p) => (lead.includes(p.slug) ? lead.indexOf(p.slug) : lead.length)
+  return list.filter((p) => categoryOf(p) === slug).sort((a, b) => rank(a) - rank(b))
+}

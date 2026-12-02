@@ -26,7 +26,7 @@ function useFirstPaint() {
   return first
 }
 
-const PAGES = { works: 'Works', exhibitions: 'Exhibitions', material: 'Material and light', gallery: 'Gallery', about: 'About', contact: 'Contact', portfolio: 'Portfolio' }
+const PAGES = Object.assign(Object.create(null), { works: 'Works', exhibitions: 'Exhibitions', material: 'Material and light', gallery: 'Gallery', about: 'About', contact: 'Contact', portfolio: 'Portfolio' })
 
 // The name shown on the curtain while the next page comes in.
 function labelFor(pathname) {

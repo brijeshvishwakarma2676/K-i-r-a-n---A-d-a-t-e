@@ -61,7 +61,7 @@ const RAW = [
       'Freedom is the expression of liberation, hope, and the courage to rise beyond limitations. The human figure, with its arms extended towards the sky, embodies openness, confidence, and an unrestrained spirit. The intricate wire structure symbolizes the complexity of human experiences, while the upward-reaching gesture reflects the desire to break boundaries and embrace endless possibilities.',
     ] },
   { slug: 'beyond-boundaries', process: 'metal', title: 'Beyond Boundaries', discipline: 'sculpture', group: 'figures', medium: 'Stainless steel 316', dimensions: 'H 82 × W 42 × L 82 in',
-    views: ['Beyond Boundaries', 'Beyond Boundaries, in the gallery'], images: ['kiran/beyond-boundaries', 'kiran/beyond-boundaries-gallery'],
+    images: ['kiran/beyond-boundaries'],
     description: [
       'The sculpture symbolizes human ambition, strength, and the pursuit of infinite possibilities. The upward-reaching figure represents determination to overcome limitations, while the circular ring signifies infinity, unity, and continuity. The reflective stainless steel surface connects the artwork with its surroundings, celebrating the harmony between human potential and the universe.',
     ] },
@@ -72,7 +72,7 @@ const RAW = [
       'This sculpture represents the act of pulling out negative energy from within. The contorted human figure and the radiating wires symbolize an intense, invisible force extracting negativity, emotional burdens, and inner conflicts. The dynamic posture captures the struggle and release of this energy, expressing a journey from inner tension toward liberation, balance, and renewal.',
     ] },
   { slug: 'eternal-orbit', process: 'steel', title: 'Eternal Orbit', discipline: 'sculpture', group: 'abstract', medium: 'Stainless steel 316 + wooden base', dimensions: 'H 48 × D 16 in',
-    views: ['Eternal Orbit', 'Eternal Orbit, from the side'], images: ['kiran/eternal-orbit', 'kiran/eternal-orbit-side'],
+    images: ['kiran/eternal-orbit'],
     description: [
       'A celebration of balance, continuity, and the eternal rhythm of life. The flowing metallic forms create an infinite loop, while the suspended spheres represent moments, energies, or individuals moving within the larger cycle of existence. The sculpture explores the relationship between motion and stillness, individuality and unity. The intertwined curves symbolize the continuous journey of life, while the reflective spheres mirror the world around them—suggesting that we are all connected within an ever-changing cycle.',
     ] },
@@ -208,7 +208,7 @@ const RAW = [
   // Sent 2026-12-01; working title. Kiran Adate's Dapoli text (House of Abhinandan Lodha), word for word: sent
   // for the Column of mirrored cubes, but it describes this work's setting (laterite, open country); to confirm.
   { slug: 'running-figure', process: 'metal', title: 'Running figure', discipline: 'sculpture', group: 'figures', medium: 'Stainless steel', location: 'House of Abhinandan Lodha, Dapoli, Maharashtra',
-    views: ['Running figure', 'Running figure, from the front'], images: ['kiran/running-figure', 'kiran/running-figure-front'],
+    images: ['kiran/running-figure'],
     description: [
       "This sculpture is crafted in Stainless Steel and was created for the House of Abhinandan Lodha Group. It is located at Dapoli, Maharashtra, and positioned at the main entrance of the project.",
       "Through this sculpture, I wanted to express the dignity, elegance, and harmony of the project with its natural surroundings. The artwork reflects the relationship between nature, freedom, and serenity, creating a strong visual identity for the project entrance. My intention was to capture the essence and character of the development through this sculptural installation.",
@@ -290,7 +290,8 @@ const RAW = [
   // Stone works sent 2026-12-02. Emotions is named by the press (Dynamic Divine, 2026); the other
   // titles are working titles from the photographs until the studio names them (CONTENT-TO-CONFIRM.md).
   { slug: 'emotions', process: 'stone', title: 'Emotions', discipline: 'sculpture', group: 'figures', medium: 'Black marble', views: ['Emotions', 'Emotions, close'], images: ['kiran/dynamic-divine-emotions', 'kiran/emotions-close'] },
-  { slug: 'mother-and-child', process: 'stone', title: 'Mother and child', discipline: 'sculpture', group: 'figures', medium: 'Stone', views: ['Mother and child', 'Mother and child, from the side'], images: ['kiran/mother-and-child', 'kiran/dynamic-divine-marble-close'] },
+  { slug: 'mother-and-child', process: 'stone', title: 'Mother and child', discipline: 'sculpture', group: 'figures', medium: 'Black marble and grey stone', images: ['kiran/mother-and-child'] },
+  { slug: 'expectant-mother', process: 'stone', title: 'Expectant mother', discipline: 'sculpture', group: 'figures', medium: 'Black marble', images: ['kiran/expectant-mother'] },
   { slug: 'family', process: 'stone', title: 'Family', discipline: 'sculpture', group: 'figures', medium: 'Stone', images: ['kiran/family'] },
   { slug: 'couple-in-grey-and-gold', process: 'stone', title: 'Couple in grey and gold', discipline: 'sculpture', group: 'figures', medium: 'Stone', images: ['kiran/grey-and-gold-couple'] },
   { slug: 'ribbed-torso', process: 'stone', title: 'Ribbed torso', discipline: 'sculpture', group: 'figures', medium: 'Stone', images: ['kiran/ribbed-torso'] },
@@ -312,7 +313,7 @@ const RAW = [
   { slug: 'buddha-head', code: 'IFA-SC-064', title: 'Buddha head', discipline: 'sculpture', group: 'devotional', images: ['gallery/sculptures/75'] },
   { slug: 'figure-holding-a-child', code: 'IFA-SC-065', title: 'Figure holding a child', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/76'] },
   { slug: 'tall-standing-figure', code: 'IFA-SC-066', title: 'Tall standing figure', discipline: 'sculpture', group: 'figures', images: ['gallery/sculptures/77'] },
-  { slug: 'lion-of-machine-parts', process: 'metal', code: 'IFA-SC-068', codes: ['IFA-SC-068', 'IFA-SC-067'], title: 'Lion of machine parts', discipline: 'sculpture', group: 'animals', views: ['Lion of machine parts', 'Lion of machine parts, in the workshop'], images: ['gallery/sculptures/80', 'gallery/sculptures/78'] },
+  { slug: 'lion-of-machine-parts', process: 'metal', code: 'IFA-SC-068', codes: ['IFA-SC-068', 'IFA-SC-067'], title: 'Lion of machine parts', discipline: 'sculpture', group: 'animals', views: ['Lion of machine parts', 'Lion of machine parts, in the workshop'], images: ['kiran/lion-of-machine-parts', 'kiran/lion-in-the-workshop'] },
   { slug: 'eagle-and-sword-landmark', code: 'IFA-SC-069', title: 'Eagle and sword landmark', discipline: 'sculpture', group: 'animals', images: ['gallery/sculptures/83'] },
   { slug: 'twisted-ribbon-form', code: 'IFA-SC-070', title: 'Twisted ribbon form', discipline: 'sculpture', group: 'abstract', images: ['gallery/sculptures/84'], featured: true },
   { slug: 'mesh-egg-and-stacked-books', code: 'IFA-SC-071', title: 'Mesh egg and stacked books', discipline: 'sculpture', group: 'abstract', images: ['gallery/sculptures/85'] },
@@ -452,6 +453,7 @@ const PORTFOLIO = [
   'pierced-steel-lanterns',
   'emotions',
   'mother-and-child',
+  'expectant-mother',
   'family',
   'couple-in-grey-and-gold',
   'ribbed-torso',
@@ -508,7 +510,8 @@ const DESCRIBED = {
   'expectant-couple': 'Two figures carved in stone: a woman expecting a child, held close by the man behind her. Ribbed and smooth surfaces set the two apart.',
   'standing-couple': 'A man and a woman stand side by side in stone, one surface ribbed, the other smooth, the two joined at the shoulder.',
   emotions: 'Two figures in black marble hold each other close, the smaller head resting against the taller one.',
-  'mother-and-child': 'An expectant mother in polished black marble, with a small figure in ribbed grey stone holding her from behind.',
+  'mother-and-child': 'A mother in polished black marble, held at the waist by a small child carved in ribbed grey stone.',
+  'expectant-mother': 'An expectant mother in polished black marble, her arm around the child she carries, a finely ribbed form rising behind her shoulder.',
   family: 'A tall group of figures in polished black marble, folded into one another from the head to a small form at the base.',
   'couple-in-grey-and-gold': 'An expectant mother in grey stone, held by a figure ribbed in gold.',
   'ribbed-torso': 'A faceless torso, arms held behind, cut with close horizontal ribs in copper and silver tones.',
@@ -581,7 +584,7 @@ const build = (w) => {
   }
 }
 
-const bySlug = Object.fromEntries(RAW.map((w) => [w.slug, w]))
+const bySlug = Object.assign(Object.create(null), Object.fromEntries(RAW.map((w) => [w.slug, w])))
 const noPhoto = PORTFOLIO.filter((slug) => bySlug[slug] && !bySlug[slug].images.some((id) => images[id]))
 if (noPhoto.length) throw new Error(`These works have no imported photo yet: ${noPhoto.join(', ')}`)
 const missing = PORTFOLIO.filter((slug) => !bySlug[slug])
@@ -591,7 +594,8 @@ if (missing.length) throw new Error(`PORTFOLIO lists unknown works: ${missing.jo
 export const projects = PORTFOLIO.map((slug) => build(bySlug[slug]))
 
 // Every shown work and every unlisted entry, by slug (check `listed === false` before linking to a work page).
-export const projectBySlug = Object.fromEntries([...projects, ...EXTRA.map(build)].map((p) => [p.slug, p]))
+// No prototype: a work slug taken from the address (/works/sculpture/constructor) finds nothing.
+export const projectBySlug = Object.assign(Object.create(null), Object.fromEntries([...projects, ...EXTRA.map(build)].map((p) => [p.slug, p])))
 export const projectsFor = (slug) => projects.filter((p) => p.discipline === slug)
 export const featuredProjects = projects.filter((p) => p.featured)
 // Works carved in stone (marble, granite, sandstone or stone): the home page's "In stone" room

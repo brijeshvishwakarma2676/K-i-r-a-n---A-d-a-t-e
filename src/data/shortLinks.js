@@ -30,7 +30,7 @@ const ALIASES = {
 // The site's own top-level pages: a short link may never take one of these names.
 const PAGES = ['works', 'exhibitions', 'material', 'gallery', 'about', 'contact', 'portfolio']
 
-const table = {}
+const table = Object.create(null) // no prototype: /constructor is not a short link
 function add(key, to) {
   const k = key.toLowerCase()
   if (PAGES.includes(k)) throw new Error(`Short link /${key} would hide the ${k} page`)
@@ -43,7 +43,7 @@ for (const p of projects) {
   add(p.slug, workPath(p))
   for (const code of new Set([p.code, ...(p.codes || [])].filter(Boolean))) add(code, workPath(p))
 }
-const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]))
+const bySlug = Object.assign(Object.create(null), Object.fromEntries(projects.map((p) => [p.slug, p])))
 for (const [alias, slug] of Object.entries(ALIASES)) {
   if (!bySlug[slug]) throw new Error(`Short link /${alias}: no work ${slug}`)
   add(alias, workPath(bySlug[slug]))

@@ -91,7 +91,6 @@ export const exhibitions = [
         { image: { id: 'kiran/dynamic-divine-flowers', alt: 'A group of guests with flowers for the artists' }, caption: 'Flowers for the artists.' },
         { image: { id: 'kiran/dynamic-divine-setting-up', alt: 'Placing the sculptures on their plinths in the hall' }, caption: 'Placing the works in the hall.' },
         { image: { id: 'kiran/dynamic-divine-marble', alt: 'Two visitors beside a black marble sculpture' }, caption: 'Beside a black marble sculpture.' },
-        { image: { id: 'kiran/dynamic-divine-marble-close', alt: 'A black marble sculpture with a carved grey figure, close' }, caption: 'Black marble, close.' },
         { image: { id: 'kiran/dynamic-divine-friends', alt: 'Friends of the artists with flowers in the hall' }, caption: 'Friends of the show.' },
         { image: { id: 'kiran/dynamic-divine-dancing', alt: 'Two visitors beside Dynamic Dancing, a bronze by Sushma Walavalkar Adate' }, caption: 'Dynamic Dancing, bronze, by Sushma Walavalkar Adate.' },
         { image: { id: 'kiran/dynamic-divine-dancing-guests', alt: 'Three visitors beside Dynamic Dancing' }, caption: 'Visitors at Dynamic Dancing.' },

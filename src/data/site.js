@@ -75,6 +75,9 @@ export const site = {
   // No gallery represents the studio. Set { name, city, href } to show a line, or leave null.
   representation: null,
 
+  // The studio's Instagram (added 2026-12-02), in the footer, on Contact and in the studio's search data.
+  instagram: { handle: '@inventfineart', href: 'https://www.instagram.com/inventfineart/' },
+
   social: [{ label: 'YouTube', href: 'https://www.youtube.com/watch?v=cVt-3vbENOQ' }], // the film linked from the old home page
 
   credit: null, // no website credit in the footer (removed 2026-12-01)

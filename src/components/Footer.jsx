@@ -23,29 +23,32 @@ export default function Footer() {
               {site.email}
             </a>
             <p className="mt-3 text-[0.95rem] text-bone/80">
-              <a href={`tel:${site.phones[0].tel}`} className="tabular-nums hover:text-bone">{site.phones[0].label}</a>
+              <a href={`tel:${site.phones[0].tel}`} className="-my-1 inline-block py-1 tabular-nums hover:text-bone">{site.phones[0].label}</a>
+            </p>
+            <p className="mt-1 text-[0.95rem] text-bone/80">
+              <a href={site.instagram.href} target="_blank" rel="noreferrer" className="-my-1 inline-block py-1 hover:text-bone">{t('Instagram')} {site.instagram.handle}</a>
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-6 md:col-start-7">
             <div>
-              <h2 className="caption mb-4">{t('Works')}</h2>
-              <ul className="space-y-2 text-[0.9rem]">
+              <h2 className="caption mb-3">{t('Works')}</h2>
+              <ul className="text-[0.9rem]">
                 {disciplines.map((d) => (
                   <li key={d.slug}>
-                    <Link to={`/works/${d.slug}`} className="text-bone/85 hover:text-bone">{t(d.shortName)}</Link>
+                    <Link to={`/works/${d.slug}`} className="inline-block py-1 text-bone/85 hover:text-bone">{t(d.shortName)}</Link>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="caption mb-4">{t('Site')}</h2>
-              <ul className="space-y-2 text-[0.9rem]">
-                <li><Link to="/about" className="text-bone/85 hover:text-bone">{t('About')}</Link></li>
-                <li><Link to="/exhibitions" className="text-bone/85 hover:text-bone">{t('Exhibitions')}</Link></li>
-                <li><Link to="/gallery" className="text-bone/85 hover:text-bone">{t('Gallery')}</Link></li>
-                <li><Link to="/material" className="text-bone/85 hover:text-bone">{t('Material and light')}</Link></li>
-                <li><Link to="/contact" className="text-bone/85 hover:text-bone">{t('Contact')}</Link></li>
+              <h2 className="caption mb-3">{t('Site')}</h2>
+              <ul className="text-[0.9rem]">
+                <li><Link to="/about" className="inline-block py-1 text-bone/85 hover:text-bone">{t('About')}</Link></li>
+                <li><Link to="/exhibitions" className="inline-block py-1 text-bone/85 hover:text-bone">{t('Exhibitions')}</Link></li>
+                <li><Link to="/gallery" className="inline-block py-1 text-bone/85 hover:text-bone">{t('Gallery')}</Link></li>
+                <li><Link to="/material" className="inline-block py-1 text-bone/85 hover:text-bone">{t('Material and light')}</Link></li>
+                <li><Link to="/contact" className="inline-block py-1 text-bone/85 hover:text-bone">{t('Contact')}</Link></li>
               </ul>
             </div>
             <div className="col-span-2 sm:col-span-1">

@@ -157,7 +157,8 @@ body::after {
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; transition-delay: 0s !important; animation-delay: 0s !important; }
-    .marquee-track, .glow-breathe { animation: none !important; }
+    .marquee-track, .glow-breathe, .figure-sway { animation: none !important; }
+    .figure-shine { display: none; }
   }
 }
 
@@ -310,13 +311,38 @@ body::after {
   /* Slow breathing of the warm light behind the hero work */
   .glow-breathe { animation: breathe 9s ease-in-out infinite; will-change: transform, opacity; }
   /* Off screen, the hero's glow stops, so an idle page asks nothing of the GPU. */
-  [data-live="false"] .glow-breathe { animation-play-state: paused; }
+  [data-live="false"] .glow-breathe, [data-live="false"] .figure-sway, [data-live="false"] .figure-shine::after { animation-play-state: paused; }
+  /* The artist in the hero is never quite still: a slow breath and a few pixels of sway, from the
+     floor up (so the cut edge stays on the floor), once the entrance has played. */
+  .figure-sway { transform-origin: 43% 100%; animation: sway 11s ease-in-out 2.2s infinite; will-change: transform; }
+  /* Now and then a soft band of light crosses the artist. The layer is masked by the cut-out itself
+     (--shine-mask, set inline), so only the figure catches the light, never the wall behind. */
+  .figure-shine {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask: var(--shine-mask) center / 100% 100% no-repeat;
+    mask: var(--shine-mask) center / 100% 100% no-repeat;
+  }
+  .figure-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 36%, rgb(255 255 255 / 0.12) 44%, rgb(255 255 255 / 0.34) 50%, rgb(255 255 255 / 0.12) 56%, transparent 64%);
+    transform: translateX(-110%);
+    animation: shine 9s ease-in-out 3s infinite;
+    will-change: transform;
+  }
 
   /* Sections far from the screen are not rendered until they come near (the browser keeps their
      last known height), which keeps style and paint work small on long pages, and lets fonts and
      lazy photographs used only there wait until they are needed. Every section below a page's
      first screen takes it (Home, About, a work's page). */
   .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+
+  /* The portfolio's A4 sheets, scaled to fit a narrow screen (--sheet-zoom: Portfolio.jsx). */
+  @media screen { .portfolio .sheet { zoom: var(--sheet-zoom, 1); } }
 
   /*
     Reveals (src/lib/reveal.js, used by src/components/Motion.jsx). Each block's finished look is
@@ -455,6 +481,17 @@ html:is(:lang(hi), :lang(mr)) body { line-height: 1.75; }
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-110%); }
+  22%, 100% { transform: translateX(110%); }
+}
+
+@keyframes sway {
+  0%, 50%, 100% { transform: translateX(0) scale(1); }
+  25% { transform: translateX(0.6%) scale(1.012); }
+  75% { transform: translateX(-0.6%) scale(1.012); }
 }
 
 @keyframes breathe {

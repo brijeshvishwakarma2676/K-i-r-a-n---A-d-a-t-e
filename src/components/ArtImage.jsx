@@ -29,6 +29,23 @@ export const srcSetOf = (files, avif = false) =>
     .map(([w, url]) => `${avif ? url.replace(/\.webp$/, '.avif') : url} ${w}w`)
     .join(', ')
 
+/*
+  A photo wider than its frame (object-cover) is drawn wider than the frame: a 3:2 photo in a 4:5
+  frame shows at 1.9 times the frame's width, cropped. `sizes` says how wide the frame is, so it is
+  scaled by that factor here, or the browser picks a file too small and the photo looks soft.
+*/
+export const coverSizes = (sizes, factor) =>
+  factor <= 1.05
+    ? sizes
+    : sizes
+        .split(',')
+        .map((part) => {
+          // "(min-width: 768px) 50vw" or "calc(100vw - 2rem)": the media condition, then the length
+          const [, media, len] = part.trim().match(/^((?:\([^()]*\)\s*(?:and|or)?\s*)*)(.+)$/)
+          return `${media}calc(${len} * ${Math.min(factor, 3).toFixed(2)})`
+        })
+        .join(', ')
+
 export function srcFor(image, max = 1600) {
   const meta = photo(image)
   if (!meta) return image?.src || null
@@ -92,6 +109,7 @@ export default function ArtImage({
     src = srcFor(image)
     srcSet = srcSetOf(meta.files)
   }
+  if (meta && !fill && !natural && image.fit !== 'contain') sizes = coverSizes(sizes, meta.w / meta.h / (w / h))
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${isPlate ? 'grain bg-stone' : ''} ${fill ? 'h-full w-full' : ''} ${className}`} style={style}>

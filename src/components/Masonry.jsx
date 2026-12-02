@@ -11,7 +11,7 @@ export default function Masonry({ projects, showDiscipline = false }) {
           project={p}
           ratio="natural"
           showDiscipline={showDiscipline}
-          className="mb-14 break-inside-avoid md:mb-16"
+          className="break-inside-avoid pb-14 md:pb-16"
           sizes={many ? '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 50vw, 100vw'}
         />
       ))}

@@ -6,7 +6,7 @@ import Masonry from '../components/Masonry'
 import Invitation from '../sections/Invitation'
 import { ease, SplitText } from '../components/Motion'
 import { projects, workPath } from '../data/projects'
-import { CATEGORIES, categoryOf } from '../data/categories'
+import { CATEGORIES, FIRST, worksInCategory } from '../data/categories'
 import { site } from '../data/site'
 import useHydrated from '../hooks/useHydrated'
 import { useT } from '../i18n'
@@ -35,10 +35,11 @@ const worksLd = [
   breadcrumbLd([{ name: 'Works', path: '/works' }]),
 ]
 
-// The works of each category, in the portfolio's order; worked out once, not on every filter change.
-const worksIn = Object.fromEntries(CATEGORIES.map((c) => [c.slug, projects.filter((p) => categoryOf(p) === c.slug)]))
+// The works of each category, in the portfolio's order (a category's FIRST works leading); worked out once, not on every filter change.
+// No prototype, so ?category=constructor (or any address that is not a category) shows all works.
+const worksIn = Object.assign(Object.create(null), Object.fromEntries(CATEGORIES.map((c) => [c.slug, worksInCategory(projects, c.slug)])))
 // Addresses from before the categories (2026-12-02) still open the matching list.
-const OLD_ADDRESSES = { material: { stone: 'stone' }, kind: { murals: 'others' } }
+const OLD_ADDRESSES = { material: Object.assign(Object.create(null), { stone: 'stone' }), kind: Object.assign(Object.create(null), { murals: 'others' }) }
 
 export default function Works() {
   const t = useT()
@@ -107,11 +108,14 @@ export default function Works() {
   )
 }
 
-// Each chapter shows five works of a category, featured ones first, and opens the whole category.
+// Each chapter shows five works of a category, its FIRST works and then featured ones first, and
+// opens the whole category. A FIRST work is shown whole, in its photograph's own proportions.
 function Chapter({ c, arrangement, onAll }) {
   const t = useT()
   const all = worksIn[c.slug]
-  const list = [...all.filter((p) => p.featured), ...all.filter((p) => !p.featured)].slice(0, arrangement.length)
+  const lead = FIRST[c.slug] || []
+  const rank = (p) => (lead.includes(p.slug) ? 0 : p.featured ? 1 : 2)
+  const list = [...all].sort((a, b) => rank(a) - rank(b)).slice(0, arrangement.length)
   const showAll = () => {
     onAll()
     window.scrollTo({ top: 0 })
@@ -125,7 +129,7 @@ function Chapter({ c, arrangement, onAll }) {
       <div className="mt-14 grid grid-cols-1 gap-x-6 gap-y-14 md:mt-20 md:grid-cols-12 md:gap-y-20">
         {list.map((p, i) => {
           const a = arrangement[i % arrangement.length]
-          return <ProjectCard key={p.slug} project={p} ratio={a.ratio} className={a.cls} showDiscipline={false} sizes="(min-width: 768px) 50vw, 100vw" />
+          return <ProjectCard key={p.slug} project={p} ratio={lead.includes(p.slug) ? 'natural' : a.ratio} className={a.cls} showDiscipline={false} sizes="(min-width: 768px) 50vw, 100vw" />
         })}
       </div>
       {all.length > list.length && (

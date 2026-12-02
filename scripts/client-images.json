@@ -236,11 +236,6 @@
    "status": "ready"
   },
   {
-   "src": "/home/brijesh/Downloads/WhatsApp Unknown 2026-12-01 at 9.33.25 PM/WhatsApp Image 2026-12-01 at 9.23.10 PM.jpeg",
-   "id": "kiran/running-figure-front",
-   "status": "ready"
-  },
-  {
    "src": "/home/brijesh/Downloads/SBICAPS/WhatsApp Image 2026-12-01 at 9.33.42 PM.jpeg",
    "id": "kiran/soaring-higher",
    "status": "ready"
@@ -376,18 +371,8 @@
    "status": "ready"
   },
   {
-   "src": "/home/brijesh/Documents/Kiran Adate/042F4E48-079A-4124-9E7D-E3486EDD4940_1_105_c.jpeg",
-   "id": "kiran/beyond-boundaries-gallery",
-   "status": "ready"
-  },
-  {
    "src": "client-sources/profile-pdf/eternal-orbit.jpg",
    "id": "kiran/eternal-orbit",
-   "status": "ready"
-  },
-  {
-   "src": "/home/brijesh/Documents/Kiran Adate/38F8B67C-3FC9-4FF7-BD92-0469ED5ABEC2_1_105_c.jpeg",
-   "id": "kiran/eternal-orbit-side",
    "status": "ready"
   },
   {
@@ -652,8 +637,9 @@
   },
   {
    "src": "/home/brijesh/Downloads/WhatsApp Unknown 2026-12-02 at 3.31.42 PM/WhatsApp Image 2026-12-02 at 3.05.24 PM (1).jpeg",
-   "id": "kiran/dynamic-divine-marble-close",
-   "status": "ready"
+   "id": "kiran/mother-and-child",
+   "status": "ready",
+   "note": "Mother and child at Dynamic Divine (2026-12-02). fix- file: cropped to the sculpture, white balance, gentle contrast and sharpening, one speck on the plinth removed; nothing else changed."
   },
   {
    "src": "/home/brijesh/Downloads/WhatsApp Unknown 2026-12-02 at 3.31.42 PM/WhatsApp Image 2026-12-02 at 3.05.24 PM (2).jpeg",
@@ -748,7 +734,7 @@
   },
   {
    "src": "/home/brijesh/Downloads/WhatsApp Unknown 2026-12-02 at 8.19.21 PM/WhatsApp Image 2026-12-02 at 5.45.14 PM.jpeg",
-   "id": "kiran/mother-and-child",
+   "id": "kiran/expectant-mother",
    "status": "ready",
    "note": "Stone works sent 2026-12-02; titles other than Emotions are working titles (CONTENT-TO-CONFIRM.md)."
   },
@@ -769,6 +755,18 @@
    "id": "kiran/ribbed-torso",
    "status": "ready",
    "note": "Stone works sent 2026-12-02; titles other than Emotions are working titles (CONTENT-TO-CONFIRM.md)."
+  },
+  {
+   "src": "/home/brijesh/Downloads/Mechanical Gear Lion in Workshop.png",
+   "id": "kiran/lion-of-machine-parts",
+   "status": "ready",
+   "note": "Enhanced by the studio (2026-12-02), replacing gallery/sculptures/80. The lion's form matches the original; the workshop behind it is new."
+  },
+  {
+   "src": "/home/brijesh/Downloads/Gearwork Lion in an Industrial Studio.png",
+   "id": "kiran/lion-in-the-workshop",
+   "status": "ready",
+   "note": "Enhanced by the studio (2026-12-02), replacing gallery/sculptures/78. The lion's form matches the original; the plinth is shown as polished granite and the clutter is cleared."
   }
  ]
 }

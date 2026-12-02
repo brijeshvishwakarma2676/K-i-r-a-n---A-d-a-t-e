@@ -61,7 +61,7 @@ export default function Header() {
       aria-label={t('Search the works')}
       aria-keyshortcuts="/ Control+K Meta+K"
       title={`${t('Search the works')} (/)`}
-      className={`p-1.5 transition-colors ${darkTop ? 'text-bone/70 hover:text-bone' : 'text-ink-soft hover:text-ink'} ${cls}`}
+      className={`shrink-0 p-1.5 transition-colors ${darkTop ? 'text-bone/70 hover:text-bone' : 'text-ink-soft hover:text-ink'} ${cls}`}
     >
       <SearchIcon size={18} strokeWidth={1.4} aria-hidden="true" />
     </button>
@@ -77,14 +77,14 @@ export default function Header() {
         transition={{ duration: 0.45, ease }}
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Link to="/" className="group flex items-baseline gap-2.5" aria-label={t('Sculptor {name}', { name: t(site.name) })}>
-            <span className="caption" aria-hidden="true">{t(site.role)}</span>
+          <Link to="/" className="group flex shrink-0 items-baseline gap-2.5 whitespace-nowrap" aria-label={t('Sculptor {name}', { name: t(site.name) })}>
+            <span className="caption max-[359px]:hidden md:max-lg:hidden" aria-hidden="true">{t(site.role)}</span>
             <span className="display latin text-[1.7rem] leading-none" aria-hidden="true">{site.name}</span>
             <span className="caption hidden xl:inline" aria-hidden="true">· {t(site.basedIn)}</span>
           </Link>
 
-          <nav aria-label={t('Main')} className="hidden items-center gap-9 md:flex">
-            <ul className="flex items-center gap-9">
+          <nav aria-label={t('Main')} className="hidden items-center gap-5 md:flex lg:gap-9">
+            <ul className="flex items-center gap-5 lg:gap-9">
               {nav.map((item) => (
                 <li key={item.to}>
                   <NavLink
@@ -120,7 +120,7 @@ export default function Header() {
             {searchButton('-my-1.5')}
             <button
               type="button"
-              className="text-[0.85rem] [font-variation-settings:'wdth'_112]"
+              className="-m-2 p-2 text-[0.85rem] [font-variation-settings:'wdth'_112]"
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => menu.show()}
@@ -156,7 +156,7 @@ function LangSwitch({ dark = false, className = '' }) {
             aria-pressed={lang === l.code}
             aria-label={l.code === 'en' ? 'EN, English' : `${l.short}, ${l.label}`}
             onClick={() => setLang(l.code)}
-            className={`lang-label px-1 py-2 transition-colors ${lang === l.code ? (dark ? 'text-bone' : 'text-ink underline decoration-geru underline-offset-4') : dark ? 'text-bone/60 hover:text-bone' : 'text-ink-soft hover:text-ink'}`}
+            className={`lang-label min-w-7 px-1 py-2 text-center transition-colors ${lang === l.code ? (dark ? 'text-bone' : 'text-ink underline decoration-geru underline-offset-4') : dark ? 'text-bone/60 hover:text-bone' : 'text-ink-soft hover:text-ink'}`}
           >
             {l.short}
           </button>

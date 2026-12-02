@@ -68,7 +68,7 @@ function Crumb({ d, dark }) {
   const t = useT()
   return (
     <nav aria-label={t('Breadcrumb')} className="caption mb-6">
-      <Link to="/works" className={`hover:underline ${dark ? 'text-basalt-soft' : ''}`}>{t('Works')}</Link>
+      <Link to="/works" className={`-my-1.5 inline-block py-1.5 hover:underline ${dark ? 'text-basalt-soft' : ''}`}>{t('Works')}</Link>
       <span aria-hidden="true" className="mx-2">/</span>
       <span aria-current="page">{t(d.shortName)}</span>
     </nav>

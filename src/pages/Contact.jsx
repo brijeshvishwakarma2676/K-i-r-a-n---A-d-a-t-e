@@ -244,6 +244,12 @@ export default function Contact() {
               </dd>
             </div>
             <div>
+              <dt className="caption">{t('Instagram')}</dt>
+              <dd className="mt-1.5">
+                <a href={site.instagram.href} target="_blank" rel="noreferrer" className="text-link block w-fit text-[1.1rem]">{site.instagram.handle}</a>
+              </dd>
+            </div>
+            <div>
               <dt className="caption">{t('Address')}</dt>
               <dd className="mt-1.5 text-[1rem]">
                 <address className="not-italic">

@@ -15,11 +15,20 @@
       ]
     },
     {
-      "source": "/img/(.*)",
+      "source": "/img/((?!portrait/|materials/|gallery/).*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/img/(portrait|materials|gallery)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     },
@@ -399,6 +408,16 @@
     {
       "source": "/MOTHER-AND-CHILD",
       "destination": "/works/sculpture/mother-and-child",
+      "permanent": true
+    },
+    {
+      "source": "/expectant-mother",
+      "destination": "/works/sculpture/expectant-mother",
+      "permanent": true
+    },
+    {
+      "source": "/EXPECTANT-MOTHER",
+      "destination": "/works/sculpture/expectant-mother",
       "permanent": true
     },
     {

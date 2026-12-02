@@ -148,9 +148,9 @@ export default function Project() {
 
         <header className="col-span-12 self-end md:col-span-5 md:col-start-8 md:pb-2 lg:col-span-4 lg:col-start-9">
           <nav aria-label={t('Breadcrumb')} className="caption">
-            <Link to="/works" className="hover:underline">{t('Works')}</Link>
+            <Link to="/works" className="-my-1.5 inline-block py-1.5 hover:underline">{t('Works')}</Link>
             <span aria-hidden="true" className="mx-2">/</span>
-            <Link to={`/works/${d.slug}`} className="hover:underline">{t(d.name)}</Link>
+            <Link to={`/works/${d.slug}`} className="-my-1.5 inline-block py-1.5 hover:underline">{t(d.name)}</Link>
           </nav>
           <h1 className="enter-rise label-title mt-5 text-[clamp(2.4rem,1.4rem+3.2vw,4.6rem)] font-light leading-[0.95]">
             {t(p.title)}
@@ -242,6 +242,7 @@ export default function Project() {
               after={{ ...beforeAfter.after, label: t(beforeAfter.after.label) }}
               title={t(p.title)}
               className={`mt-14 md:mt-20 ${photo(beforeAfter.before.image)?.h > photo(beforeAfter.before.image)?.w ? 'max-w-[34rem]' : 'max-w-[60rem]'}`}
+              sizes={photo(beforeAfter.before.image)?.h > photo(beforeAfter.before.image)?.w ? '(min-width: 600px) 34rem, 94vw' : '(min-width: 1060px) 60rem, 94vw'}
             />
           )}
           <MakingTimeline steps={making} onOpen={(im) => setOpen(images.length + makingImages.indexOf(im))} className="mt-16 md:mt-24" />

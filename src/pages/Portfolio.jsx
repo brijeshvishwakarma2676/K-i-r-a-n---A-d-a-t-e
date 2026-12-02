@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import Seo from '../components/Seo'
 import ArtImage from '../components/ArtImage'
@@ -41,10 +42,21 @@ const indexSheets = Array.from({ length: sheetCount }, (_, i) => rest.slice(i * 
 
 const label = (p) => [disciplineBySlug[p.discipline]?.name, p.medium, p.dimensions, p.year].filter(Boolean).join(', ')
 
+const SHEET_PX = (297 / 25.4) * 96 // an A4 landscape sheet's width in CSS pixels
+
 export default function Portfolio() {
   const year = useToday().slice(0, 4)
+  // On a screen narrower than a sheet (a phone, a tablet), the sheets are scaled down to fit, like a
+  // page preview, instead of running off the side. Printing is not affected (global.css).
+  const main = useRef(null)
+  useEffect(() => {
+    const fit = () => main.current?.style.setProperty('--sheet-zoom', String(Math.min(1, (document.documentElement.clientWidth - 16) / SHEET_PX)))
+    fit()
+    addEventListener('resize', fit)
+    return () => removeEventListener('resize', fit)
+  }, [])
   return (
-    <main className="portfolio bg-[#d5d0c6] py-10 print:bg-transparent print:py-0">
+    <main ref={main} className="portfolio bg-[#d5d0c6] py-10 print:bg-transparent print:py-0">
       <Seo title="Portfolio" description={`Portfolio of ${site.fullName}, ${site.basedIn}: selected works, public works and press.`} />
       <nav aria-label="Portfolio" className="mx-auto mb-8 flex max-w-[297mm] flex-wrap items-center justify-between gap-4 px-4 print:hidden">
         <Link to="/" className="text-link text-[0.95rem]">← {site.fullName}</Link>

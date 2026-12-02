@@ -15,7 +15,9 @@ export default defineConfig(({ isSsrBuild }) => ({
         // Libraries in their own files: they change rarely, so browsers keep them cached
         // between deploys, and the site's own code downloads in parallel with them.
         manualChunks: {
-          react: ['react', 'react-dom', 'react-router'],
+          // react-dom/client is the bulk of React (the part that draws pages); without it here it
+          // lands in the site's own entry file and is downloaded again after every deploy.
+          react: ['react', 'react-dom', 'react-dom/client', 'scheduler', 'react-router'],
           motion: ['framer-motion'],
         },
       },

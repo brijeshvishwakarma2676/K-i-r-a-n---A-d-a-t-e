@@ -152,7 +152,8 @@ export const allDisciplines = [
 
 // The bodies of work shown on the site (archived ones are left out of every list and page).
 export const disciplines = allDisciplines.filter((d) => !d.archived)
-export const disciplineBySlug = Object.fromEntries(disciplines.map((d) => [d.slug, d]))
+// No prototype: /works/toString or /works/constructor finds nothing and shows Not found.
+export const disciplineBySlug = Object.assign(Object.create(null), Object.fromEntries(disciplines.map((d) => [d.slug, d])))
 
 /*
   Materials. GRC and FRP: the studio's own words (old site; meeting 2026-10-24).

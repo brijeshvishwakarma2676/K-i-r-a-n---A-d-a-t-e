@@ -13,10 +13,13 @@ items still need the owner's confirmation or input before launch.
 
 ## New stone works (added 2026-12-02)
 
-- Five stone works are on the Works page under Stone sculpture. **Emotions** is named by the press;
+- Six stone works are on the Works page under Stone sculpture. **Emotions** is named by the press;
   the others have working titles from the photographs. What are their real names, stone, size and year?
-  - **Mother and child**: expectant mother in black marble, a small ribbed grey figure behind her
-    (also shown at Dynamic Divine)
+  - **Mother and child**: mother in black marble, a small ribbed grey child holding her at the waist
+    (shown at Dynamic Divine). First in Stone sculpture on the studio's word; its photograph is the
+    exhibition photo, cropped and lightly enhanced (2026-12-02)
+  - **Expectant mother**: expectant mother in black marble, a ribbed form behind her shoulder. Its
+    photo was first shown as a second view of Mother and child, but it is a different sculpture
   - **Family**: tall black marble group of figures (also shown at Dynamic Divine)
   - **Couple in grey and gold**: expectant mother in grey stone, held by a gold-ribbed figure
   - **Ribbed torso**: faceless torso with copper and silver ribs. Is it stone?

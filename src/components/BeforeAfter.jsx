@@ -8,7 +8,8 @@ import { useT } from '../i18n'
   divider that the visitor drags (or moves with the arrow keys) to compare the raw material with
   the finished piece. `before` and `after` are { image, label }; both photos should share a shape.
 */
-export default function BeforeAfter({ before, after, title, className = '' }) {
+// `sizes`: how wide the comparison is drawn; it is as wide as the page allows, up to its max-width.
+export default function BeforeAfter({ before, after, title, className = '', sizes = '(min-width: 1060px) 60rem, 94vw' }) {
   const t = useT()
   const box = useRef(null)
   const at = useMotionValue(50) // the divider's position, % from the left
@@ -39,9 +40,9 @@ export default function BeforeAfter({ before, after, title, className = '' }) {
         onPointerUp={() => (drag.current = false)}
         onPointerCancel={() => (drag.current = false)}
       >
-        <div className="absolute inset-0"><ArtImage image={after.image} fill sizes="(min-width: 768px) 60vw, 100vw" /></div>
+        <div className="absolute inset-0"><ArtImage image={after.image} fill sizes={sizes} /></div>
         <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
-          <ArtImage image={before.image} fill sizes="(min-width: 768px) 60vw, 100vw" />
+          <ArtImage image={before.image} fill sizes={sizes} />
         </motion.div>
 
         <span className="caption pointer-events-none absolute left-3 top-3 bg-[#1b1a18]/70 px-2.5 py-1.5 !text-[#ECE7DD]">{before.label}</span>

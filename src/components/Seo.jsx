@@ -122,6 +122,7 @@ export function studioLd() {
     name: site.studio,
     url: site.url,
     logo: `${site.url}/favicon.svg`,
+    sameAs: [site.instagram.href],
     description: `${site.studioRole}, led by sculptor ${site.name}, ${site.basedIn}.`,
     foundingDate: String(site.since),
     founder: { '@id': ids.person },

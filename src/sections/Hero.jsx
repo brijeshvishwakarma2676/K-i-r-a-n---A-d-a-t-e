@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Pause, Play } from 'lucide-react'
 import {
@@ -56,6 +56,9 @@ const STAGE_POSITION = { 'kiran/hawker-welding': '30% 50%', 'kiran/hawker-unveil
 // cut out from the photograph (December 2026) and cropped half length, at the waist, so the
 // figure runs off the hero's floor.
 const portrait = { ...images['portrait/kiran-adate-seated'], alt: `Portrait of ${site.name}` }
+// How wide the portrait is drawn (its height is set by the hero, its width follows the photo's
+// 1340:1700 shape): about 65vw on an upright tablet, at most 49vw on a wide screen, 80vw on phones.
+const PORTRAIT_SIZES = '(min-width: 768px) and (orientation: portrait) 66vw, (min-width: 768px) 49vw, 80vw'
 
 export default function Hero() {
   const t = useT()
@@ -78,6 +81,13 @@ export default function Hero() {
 
   // Scene and its timer. `progress` runs 0 to 1 across one scene and drives the indicator line.
   const [scene, setScene] = useState(0)
+  // The shine over the portrait is masked by the very file the browser chose for it (AVIF or WebP,
+  // at the width it picked), so the mask costs no second download. Set once the photo has loaded,
+  // whether that happens before the page is taken over (the ref) or after it (onLoad).
+  const [shineMask, setShineMask] = useState(null)
+  const portraitRef = useCallback((img) => {
+    if (img?.complete && img.naturalWidth) setShineMask(img.currentSrc)
+  }, [])
   const [paused, setPaused] = useState(false)
   // Which stage of the work's life is showing; changes only when a stage begins.
   const [stage, setStage] = useState(0)
@@ -149,7 +159,7 @@ export default function Hero() {
       ref={ref}
       onPointerMove={onMove}
       data-live={inView ? 'true' : 'false'}
-      className="relative isolate flex h-[100svh] min-h-[640px] flex-col overflow-hidden"
+      className="relative isolate flex h-[100svh] min-h-[640px] flex-col overflow-hidden [@media(orientation:landscape)_and_(max-height:500px)]:min-h-[360px]"
       aria-labelledby="hero-title"
       aria-roledescription={SHOW_WORK ? 'carousel' : undefined}
     >
@@ -228,21 +238,26 @@ export default function Hero() {
               />
               {/* The figure rises out of the floor inside this mask */}
               <div className="absolute bottom-0 right-[4vw] h-full overflow-hidden md:relative md:right-0">
+                <div className="figure-sway relative h-full w-max">
                 <picture className="contents">
-                <source type="image/avif" srcSet={srcSetOf(portrait.files, true)} sizes="(min-width: 768px) 46vw, 80vw" />
+                <source type="image/avif" srcSet={srcSetOf(portrait.files, true)} sizes={PORTRAIT_SIZES} />
                 <img
                   src={portrait.files[800]}
                   srcSet={srcSetOf(portrait.files)}
-                  sizes="(min-width: 768px) 46vw, 80vw"
+                  sizes={PORTRAIT_SIZES}
                   width={portrait.w}
                   height={portrait.h}
                   alt={portrait.alt}
                   fetchPriority="high"
+                  ref={portraitRef}
+                  onLoad={(e) => setShineMask(e.currentTarget.currentSrc)}
                   decoding="async"
                   className="enter-up block h-full w-auto max-w-none"
                   style={{ '--enter-from': '100%', '--enter-dur': '1.5s', '--enter-ease': 'var(--ease-gallery-in-out)', '--enter-delay': `${enterDelay}s` }}
                 />
                 </picture>
+                {shineMask && <span aria-hidden="true" className="figure-shine" style={{ '--shine-mask': `url("${shineMask}")` }} />}
+                </div>
               </div>
             </motion.figure>
           ) : (
