@@ -4,9 +4,9 @@ import { AnimatePresence, motion } from 'framer-motion'
 import Seo, { breadcrumbLd, studioLd } from '../components/Seo'
 import { ease, SplitText } from '../components/Motion'
 import { site, whatsappLink } from '../data/site'
-import { projectBySlug } from '../data/projects'
+import { projectBySlug, workPath } from '../data/projects'
 import { submitEnquiry, mailtoFor } from '../utils/enquiry'
-import { T, useT } from '../i18n'
+import { T, useLang, useT } from '../i18n'
 
 const TYPES = ['A work on this site', 'A commission', 'An exhibition or collaboration', 'Press', 'Something else']
 const EMPTY = { name: '', email: '', phone: '', type: '', location: '', message: '' }
@@ -63,6 +63,14 @@ export default function Contact() {
   const [status, setStatus] = useState('idle') // idle | sending | done | failed
   const [result, setResult] = useState(null)
   const formRef = useRef(null)
+  const { lang } = useLang()
+  // When the form was opened, and its hidden field (people never see it; robots fill it in):
+  // both tell a robot's message from a person's (utils/enquiry.js).
+  const startedAt = useRef(0)
+  const trap = useRef(null)
+  useEffect(() => {
+    startedAt.current = Date.now()
+  }, [])
 
   useEffect(() => {
     if (!loaded) return
@@ -99,7 +107,13 @@ export default function Contact() {
     }
     setStatus('sending')
     try {
-      const r = await submitEnquiry(values)
+      const r = await submitEnquiry(values, {
+        work: work ? { title: work.title, url: `${site.url}${workPath(work)}` } : null,
+        lang,
+        page: window.location.href,
+        startedAt: startedAt.current,
+        trap: trap.current?.value,
+      })
       setResult({ ...r, data: values })
       setStatus('done')
     } catch {
@@ -195,6 +209,12 @@ export default function Contact() {
                     {!show('message') && <p id="message-hint" className="caption mt-2">{t('At least 20 characters.')}</p>}
                     <ErrorText id="message-error" msg={show('message')} />
                   </div>
+                </div>
+
+                {/* Hidden from people (and from screen readers and the keyboard); robots fill it in. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor="website">Leave this empty</label>
+                  <input ref={trap} id="website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
                 </div>
 
                 {status === 'failed' && (

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Thank you for writing</title>
+<!--[if !mso]><!-->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<!--<![endif]-->
+<style>
+  @media (max-width: 480px) {
+    .px { padding-left: 24px !important; padding-right: 24px !important; }
+  }
+</style>
+</head>
+<!--
+  EmailJS template: the thank-you to the person who wrote, sent automatically as the Auto-Reply
+  of the "enquiry to the studio" template. See emailjs/README.md. The letter's wording is to be
+  confirmed by Kiran Adate (CONTENT-TO-CONFIRM.md).
+-->
+<body style="margin:0;padding:0;background:#E7E3DA;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your message has reached the studio. I will reply myself, usually within a few days.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#E7E3DA;">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#F1EEE8;border:1px solid #D9D3C7;">
+
+        <!-- Letterhead -->
+        <tr>
+          <td class="px" style="padding:44px 48px 0 48px;">
+            <p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#5D5950;">Sculptor</p>
+            <p style="margin:6px 0 0 0;font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-size:40px;line-height:1;font-weight:300;color:#22211E;">Kiran Adate</p>
+            <p style="margin:8px 0 0 0;font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-size:17px;font-style:italic;color:#5D5950;">Founder of Invent Fine Art</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;">
+              <tr><td style="border-top:1px solid #8A3B26;font-size:0;line-height:0;">&nbsp;</td></tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- The letter -->
+        <tr>
+          <td class="px" style="padding:34px 48px 0 48px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7;color:#22211E;">
+            <p style="margin:0;">Dear {{from_name}},</p>
+            <p style="margin:18px 0 0 0;">Thank you for writing to the studio. Your message has reached me.</p>
+            <p style="margin:14px 0 0 0;">I read every letter myself and will reply, usually within a few days. Studio visits are by appointment.</p>
+            <p style="margin:26px 0 0 0;">With regards,</p>
+            <p style="margin:6px 0 0 0;font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-size:28px;line-height:1.1;font-style:italic;color:#22211E;">Kiran Adate</p>
+          </td>
+        </tr>
+
+        <!-- Their message -->
+        <tr>
+          <td class="px" style="padding:36px 48px 0 48px;">
+            <p style="margin:0 0 10px 0;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#5D5950;">Your message &middot; {{enquiry_type}}</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="border-left:2px solid #D9D3C7;padding:2px 0 2px 18px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.6;color:#5D5950;white-space:pre-line;">{{message}}</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Meanwhile -->
+        <tr>
+          <td class="px" style="padding:34px 48px 0 48px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="border:1px solid #22211E;">
+                  <a href="{{site_url}}/works" style="display:inline-block;padding:12px 24px;font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:1px;color:#22211E;text-decoration:none;">See the works</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Signature -->
+        <tr>
+          <td class="px" style="padding:40px 48px 44px 48px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="border-top:1px solid #D9D3C7;font-size:0;line-height:0;">&nbsp;</td></tr>
+            </table>
+            <p style="margin:18px 0 0 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.8;color:#5D5950;">
+              Kiran Adate, sculptor &middot; Invent Fine Art<br>
+              Nalasopara West, near Mumbai<br>
+              <a href="mailto:{{studio_email}}" style="color:#8A3B26;text-decoration:none;">{{studio_email}}</a> &middot; {{studio_phone}}<br>
+              <a href="{{site_url}}" style="color:#8A3B26;text-decoration:none;">kiranadate.com</a> &middot; <a href="https://www.instagram.com/inventfineart/" style="color:#8A3B26;text-decoration:none;">Instagram</a>
+            </p>
+            <p style="margin:16px 0 0 0;font-family:Helvetica,Arial,sans-serif;font-size:11px;line-height:1.6;color:#8C877C;">You are receiving this because you wrote to the studio through kiranadate.com.</p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

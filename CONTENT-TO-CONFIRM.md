@@ -368,3 +368,17 @@ The site is presented under Kiran Adate's name, with Invent Fine Art as the stud
   under 1,200 px wide.
 - Designer planters (4 on hand), FRP products (none), installation views.
 - The studio, the workshop and the people who make the work.
+
+## Thank-you email to people who write (added 2026-12-03)
+
+The contact form now sends each person who writes a short letter from Kiran (emailjs/auto-reply.html).
+The wording is new, written for the site. Please confirm or rewrite it:
+
+> Dear (name),
+> Thank you for writing to the studio. Your message has reached me.
+> I read every letter myself and will reply, usually within a few days. Studio visits are by appointment.
+> With regards,
+> Kiran Adate
+
+- Is "usually within a few days" right?
+- The signature shows the first phone number (+91 93232 10327). Is that the one to give?

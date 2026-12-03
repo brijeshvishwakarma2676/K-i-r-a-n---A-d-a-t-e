@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>New enquiry</title>
+<!--[if !mso]><!-->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<!--<![endif]-->
+<style>
+  @media (max-width: 480px) {
+    .px { padding-left: 24px !important; padding-right: 24px !important; }
+  }
+</style>
+</head>
+<!--
+  EmailJS template: the enquiry, to the studio. See emailjs/README.md for the subject, To,
+  From name and Reply To settings. Every value in double braces comes from src/utils/enquiry.js and is
+  escaped by EmailJS. The message keeps its line breaks (white-space: pre-line).
+-->
+<body style="margin:0;padding:0;background:#E7E3DA;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{enquiry_type}} from {{from_name}}, {{city}}.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#E7E3DA;">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#F1EEE8;border:1px solid #D9D3C7;">
+
+        <!-- Letterhead -->
+        <tr>
+          <td class="px" style="padding:44px 48px 0 48px;">
+            <p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#5D5950;">Sculptor</p>
+            <p style="margin:6px 0 0 0;font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-size:40px;line-height:1;font-weight:300;color:#22211E;">Kiran Adate</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;">
+              <tr><td style="border-top:1px solid #8A3B26;font-size:0;line-height:0;">&nbsp;</td></tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Heading -->
+        <tr>
+          <td class="px" style="padding:30px 48px 0 48px;">
+            <p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#8A3B26;">New enquiry &middot; {{enquiry_type}}</p>
+            <p style="margin:12px 0 0 0;font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-size:30px;line-height:1.15;font-weight:400;color:#22211E;">A letter from {{from_name}}</p>
+          </td>
+        </tr>
+
+        <!-- The message -->
+        <tr>
+          <td class="px" style="padding:26px 48px 0 48px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="border-left:2px solid #8A3B26;padding:4px 0 4px 20px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65;color:#22211E;white-space:pre-line;">{{message}}</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Reply -->
+        <tr>
+          <td class="px" style="padding:32px 48px 0 48px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="background:#22211E;">
+                  <a href="mailto:{{reply_to}}" style="display:inline-block;padding:13px 26px;font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:1px;color:#F1EEE8;text-decoration:none;">Reply to {{first_name}}</a>
+                </td>
+              </tr>
+            </table>
+            <p style="margin:10px 0 0 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5D5950;">Or press Reply: your answer goes straight to {{reply_to}}.</p>
+          </td>
+        </tr>
+
+        <!-- Details -->
+        <tr>
+          <td class="px" style="padding:34px 48px 0 48px;">
+            <p style="margin:0 0 6px 0;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#5D5950;">The details</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.5;color:#22211E;">
+              <tr>
+                <td width="130" style="padding:10px 0;border-bottom:1px solid #D9D3C7;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5D5950;vertical-align:top;">Name</td>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;">{{from_name}}</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5D5950;vertical-align:top;">Email</td>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;"><a href="mailto:{{reply_to}}" style="color:#8A3B26;text-decoration:none;">{{reply_to}}</a></td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5D5950;vertical-align:top;">Phone</td>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;">{{phone}}</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5D5950;vertical-align:top;">City</td>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;">{{city}}</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5D5950;vertical-align:top;">Writing about</td>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;">{{enquiry_type}}</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5D5950;vertical-align:top;">The work</td>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;"><a href="{{work_url}}" style="color:#8A3B26;text-decoration:none;">{{work_title}}</a></td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5D5950;vertical-align:top;">Site language</td>
+                <td style="padding:10px 0;border-bottom:1px solid #D9D3C7;">{{language}}</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5D5950;vertical-align:top;">Sent</td>
+                <td style="padding:10px 0;">{{sent_at}}</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td class="px" style="padding:40px 48px 44px 48px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="border-top:1px solid #D9D3C7;font-size:0;line-height:0;">&nbsp;</td></tr>
+            </table>
+            <p style="margin:18px 0 0 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:#5D5950;">Sent from the contact form on <a href="{{site_url}}" style="color:#5D5950;">kiranadate.com</a>. The sender has had a short thank-you from this address.</p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
